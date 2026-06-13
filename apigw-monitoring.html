@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Gateway Monitoring | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html" class="active"><span class="topic-name">14. API Gateway Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 14</div>
+    <div class="topic-badge">⭐⭐⭐⭐ Strongly Emphasized</div>
+    <h1>🚦 API Gateway Monitoring</h1>
+    <p class="hero-desc">API Gateway is the front door to your backend services. Monitoring it properly helps you understand API performance, cache effectiveness, error rates, and diagnose exactly where latency originates — in the API Gateway layer or the backend.</p>
+    <span class="importance-tag">🔑 Covers: Latency vs IntegrationLatency · Cache Metrics · Error Rates · Access Logs · CloudWatch Integration</span>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2><span class="h2-icon">⏱️</span> The Most Important Metrics — Latency Deep Dive</h2>
+      <p>Understanding the difference between Latency and IntegrationLatency is one of the most frequently tested API Gateway concepts.</p>
+
+      <div class="flow-wrap">
+        <div class="flow-title">API Gateway Request Flow — Where Time is Spent</div>
+        <div class="flow-row">
+          <div class="flow-box source"><span class="box-icon">📱</span>Client<span class="box-label">Sends request</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">⏱️</span>API GW Processing<span class="box-label">Auth, throttle check, transform</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">🔗</span>Backend Call<span class="box-label">Lambda / HTTP / Mock</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">⏱️</span>API GW Processing<span class="box-label">Response transform, cache store</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box output"><span class="box-icon">📱</span>Client<span class="box-label">Gets response</span></div>
+        </div>
+        <div class="flow-row">
+          <div style="text-align:center; padding: 8px; color:#ff9900; font-weight:700;">
+            ←——————————————— Latency (total time) ———————————————→<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;←————— IntegrationLatency (backend time) —————→
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="grid-item orange">
+          <h4>⏱️ Latency</h4>
+          <p><strong>Definition:</strong> Total time from when API Gateway receives the request to when it sends the response to the client.</p>
+          <p><strong>Includes:</strong> All API Gateway processing + time waiting for backend + response processing.</p>
+          <p><strong>Measures:</strong> The end-to-end response time as experienced by the client.</p>
+          <p><strong>High Latency Signal:</strong> Investigate both API Gateway overhead AND backend performance.</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>🔗 IntegrationLatency</h4>
+          <p><strong>Definition:</strong> Time from when API Gateway sends the request to the backend until it receives the response from the backend.</p>
+          <p><strong>Includes:</strong> Only the backend processing time (Lambda execution, HTTP endpoint response time).</p>
+          <p><strong>Does NOT include:</strong> API Gateway's own processing overhead.</p>
+          <p><strong>High IntegrationLatency:</strong> Backend (Lambda, HTTP) is slow. Focus optimization there.</p>
+        </div>
+      </div>
+
+      <div class="highlight-orange">
+        <h3>🧮 The Math — What It Tells You</h3>
+        <p><strong>API Gateway Overhead = Latency − IntegrationLatency</strong></p>
+        <p>If Latency = 500ms and IntegrationLatency = 480ms → API GW overhead = 20ms (normal). Backend is the problem.</p>
+        <p>If Latency = 500ms and IntegrationLatency = 50ms → API GW overhead = 450ms (abnormal!). Problem is inside API Gateway — check: authorizer, WAF, request transformation, VPC Link latency.</p>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Critical Exam Pattern</div>
+        "Latency is high but IntegrationLatency is low" → The bottleneck is INSIDE API Gateway, not in the backend. Possible causes: Lambda authorizer is slow, request/response mapping templates are complex, WAF is adding latency, VPC Link has connectivity issues.<br><br>
+        "Latency is high AND IntegrationLatency is high" → Backend (Lambda/HTTP) is slow. Optimize your Lambda function or backend API.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">💾</span> API Gateway Cache Metrics</h2>
+      <p>API Gateway can cache backend responses for a configurable TTL. Cache metrics tell you how effectively your cache is working.</p>
+
+      <div class="grid-2">
+        <div class="grid-item green">
+          <h4>✅ CacheHitCount</h4>
+          <p>Number of requests served from the API Gateway cache (no backend call made). High hit count = cache is working = lower cost + lower latency + less load on backend.</p>
+          <p><strong>Goal:</strong> High as possible for cacheable endpoints.</p>
+        </div>
+        <div class="grid-item orange">
+          <h4>❌ CacheMissCount</h4>
+          <p>Number of requests that couldn't be served from cache (backend was called). Could be because: cache is disabled, TTL expired, request has unique parameters, cache was invalidated.</p>
+          <p><strong>High Miss Count means:</strong> Review TTL settings, check what's making requests uncacheable (query parameters, headers).</p>
+        </div>
+      </div>
+
+      <h3>📊 Cache Hit Rate Calculation</h3>
+      <p><strong>Cache Hit Rate = CacheHitCount / (CacheHitCount + CacheMissCount) × 100%</strong></p>
+      <p>A good cache hit rate is 70-90%+. If it's low, consider: increasing TTL, removing dynamic parameters from cache key, enabling caching for more methods.</p>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 API Gateway Cache Configuration</div>
+        Cache must be enabled per stage. Configure TTL (default 300 seconds), cache capacity (0.5GB to 237GB), and which query string parameters/headers to use as cache keys. Only GET and HEAD requests are cached by default (POST can be configured but is unusual).
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">📝</span> Access Logs — Detailed Request Logging</h2>
+      <p>By default, API Gateway only sends metrics to CloudWatch. To get detailed logs of each API request/response, you enable <strong>Access Logging</strong>.</p>
+
+      <h3>What Access Logs Contain</h3>
+      <p>You define the log format using context variables. Example fields you can log:</p>
+      <div class="code-block">
+        <span class="code-lang">API Gateway — Access Log Format</span>
+{
+  <span class="cp">"requestId"</span>:     <span class="cs">"$context.requestId"</span>,
+  <span class="cp">"ip"</span>:            <span class="cs">"$context.identity.sourceIp"</span>,
+  <span class="cp">"requestTime"</span>:   <span class="cs">"$context.requestTime"</span>,
+  <span class="cp">"httpMethod"</span>:    <span class="cs">"$context.httpMethod"</span>,
+  <span class="cp">"routeKey"</span>:      <span class="cs">"$context.routeKey"</span>,
+  <span class="cp">"status"</span>:         <span class="cs">"$context.status"</span>,
+  <span class="cp">"protocol"</span>:       <span class="cs">"$context.protocol"</span>,
+  <span class="cp">"responseLength"</span>: <span class="cs">"$context.responseLength"</span>,
+  <span class="cp">"integrationLatency"</span>: <span class="cs">"$context.integrationLatency"</span>,
+  <span class="cp">"responseLatency"</span>: <span class="cs">"$context.responseLatency"</span>,
+  <span class="cp">"userAgent"</span>:      <span class="cs">"$context.identity.userAgent"</span>
+}
+      </div>
+
+      <p>Access logs go to a CloudWatch Logs Group. You can then use Logs Insights to query them and build dashboards.</p>
+
+      <h3>📊 Other Key API Gateway Metrics</h3>
+      <div class="metrics-grid">
+        <div class="metric-card"><span class="metric-icon">🔢</span><div class="metric-name">Count</div><div class="metric-desc">Total number of API requests in a given period</div></div>
+        <div class="metric-card red-top"><span class="metric-icon">⚠️</span><div class="metric-name">4XXError</div><div class="metric-desc">Client errors (bad request, auth failed, not found). Problem is in the client request.</div></div>
+        <div class="metric-card red-top"><span class="metric-icon">🔴</span><div class="metric-name">5XXError</div><div class="metric-desc">Server errors (Lambda timeout, backend failure). Problem is in your backend.</div></div>
+        <div class="metric-card green-top"><span class="metric-icon">🔒</span><div class="metric-name">ThrottleCount</div><div class="metric-desc">Requests throttled due to rate/burst limits being exceeded.</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="cw-agent.html" class="nav-btn">← Unified CloudWatch Agent</a>
+    <a href="eventbridge.html" class="nav-btn next">Topic 15: Amazon EventBridge →</a>
+  </div>
+</main>
+</body>
+</html>

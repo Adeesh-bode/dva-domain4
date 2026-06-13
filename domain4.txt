@@ -1,0 +1,495 @@
+Domain 4 — Troubleshooting & Optimization
+
+1. Amazon CloudWatch ⭐⭐⭐⭐⭐
+
+This is the MOST emphasized service in Domain 4.
+
+Core Topics
+
+Repeated constantly:
+
+Metrics
+Logs
+Dashboards
+Alarms
+Notifications
+Monitoring KPIs
+Visualization
+CloudWatch Logs Insights
+
+Very heavily emphasized:
+
+Querying logs
+Log analytics
+Troubleshooting
+Performance investigation
+CloudWatch Dashboards
+
+Repeated:
+
+Shared dashboards
+Visualization
+Application monitoring
+CloudWatch Metrics
+
+Repeated:
+
+Custom metrics
+Latency metrics
+Integration latency
+Namespaces
+Dimensions
+CloudWatch Alarms
+
+Repeated:
+
+Threshold notifications
+Quota alerts
+Automated actions
+Embedded Metric Format (EMF)
+
+Strongly emphasized:
+
+Structured logging
+Auto metric extraction
+Lambda/container metrics
+Important API Gateway Metrics
+
+Repeated:
+
+Latency
+IntegrationLatency
+CacheHitCount
+CacheMissCount
+CloudWatch Synthetics
+
+Repeated:
+
+API endpoint monitoring
+Synthetic monitoring
+ServiceLens
+
+Repeated:
+
+End-to-end observability
+
+Amazon CloudWatch
+
+2. AWS X-Ray ⭐⭐⭐⭐⭐
+
+One of the BIGGEST topics in Domain 4.
+
+Core Topics
+
+Repeated heavily:
+
+Distributed tracing
+Service maps
+Trace analysis
+Root cause analysis
+Latency troubleshooting
+Tracing Features
+
+Repeated:
+
+Traces
+Segments
+Annotations
+Inferred segments
+Filter expressions
+Service Maps
+
+Very heavily emphasized:
+
+Visual dependency analysis
+Downstream services
+Bottleneck tracing
+Important Use Cases
+
+Repeated:
+
+Microservices debugging
+API tracing
+SQL query tracing
+HTTP external API tracing
+Elastic Beanstalk Integration
+
+Repeated:
+
+X-Ray daemon
+Active Tracing
+
+Strong emphasis:
+
+Distributed tracing for serverless apps
+Important Exam Theme
+
+Repeated:
+👉 Use annotations for filtering traces
+
+AWS X-Ray
+
+3. Logging & Observability ⭐⭐⭐⭐⭐
+
+Massive conceptual focus.
+
+Core Themes
+
+Repeated:
+
+Structured logging
+Centralized logging
+Trace collection
+Operational visibility
+Important Concepts
+
+Repeated:
+
+User behavior logging
+System state logging
+Anomaly tracking
+Standardized logging
+Lambda Powertools
+
+Mentioned:
+
+Simplified logging utilities
+Important Exam Theme
+
+Repeated:
+👉 Logs + Metrics + Traces together
+
+4. Root Cause Analysis ⭐⭐⭐⭐⭐
+
+One of the strongest conceptual themes.
+
+Key Activities
+
+Repeated:
+
+Debugging code
+Interpreting logs
+Reading traces
+Reviewing metrics
+Finding bottlenecks
+Important Services
+
+Repeated:
+
+CloudWatch
+X-Ray
+Athena
+OpenSearch
+Kinesis
+Major Theme
+
+Repeated:
+👉 Distributed systems troubleshooting
+
+5. AWS CloudTrail ⭐⭐⭐⭐⭐
+
+Very heavily emphasized.
+
+Core Topics
+
+Repeated:
+
+API activity logging
+Compliance logging
+AWS resource access auditing
+Important Use Cases
+
+Repeated:
+
+Tracking API calls
+Compliance
+Security investigations
+Important Scenario
+
+Repeated:
+
+“Log all AWS API calls”
+
+Correct:
+
+CloudTrail
+
+AWS CloudTrail
+
+6. Performance Optimization ⭐⭐⭐⭐⭐
+
+Huge conceptual area.
+
+Main Goals
+
+Repeated:
+
+Reduce latency
+Improve performance
+Optimize memory
+Improve scalability
+Reduce cost
+Optimization Areas
+
+Repeated:
+
+Memory tuning
+Compute tuning
+Profiling
+Caching
+Read scaling
+7. Amazon CodeGuru ⭐⭐⭐⭐⭐
+
+Very emphasized optimization service.
+
+Core Topics
+
+Repeated:
+
+Application profiling
+Code recommendations
+Performance bottlenecks
+Runtime analysis
+Important Features
+
+Repeated:
+
+Visualization
+Performance recommendations
+
+Amazon CodeGuru
+
+8. Lambda Optimization ⭐⭐⭐⭐⭐
+
+Repeated heavily.
+
+Important Features
+
+Repeated:
+
+Reserved concurrency
+Provisioned concurrency
+Burst concurrency
+Lambda Power Tuning
+
+Repeated:
+
+Memory optimization
+Performance benchmarking
+Automated testing
+Important Theme
+
+Repeated:
+👉 Balance cost vs performance
+
+AWS Lambda
+
+9. SNS + SQS Optimization ⭐⭐⭐⭐
+
+Strong emphasis in optimization.
+
+Topics
+Fanout pattern
+Message filtering
+Subscription filter policies
+Event routing optimization
+Important SNS Feature
+
+Repeated:
+
+Message filter policies
+Important Architecture Pattern
+
+Repeated:
+👉 SNS + SQS fanout
+
+Amazon SNS
+Amazon SQS
+
+10. CloudFront ⭐⭐⭐⭐
+
+Very emphasized for optimization.
+
+Topics
+Edge caching
+Low latency delivery
+Request-header-based caching
+Static content optimization
+Important Practice Question
+
+Repeated:
+
+S3 throttling reduction
+CloudFront TTL caching
+Important Exam Pattern
+
+Repeated:
+👉 CloudFront reduces S3 load
+
+Amazon CloudFront
+
+11. DynamoDB Optimization ⭐⭐⭐⭐
+
+Repeated several times.
+
+Topics
+DynamoDB Streams
+Capturing modifications
+Event-driven processing
+Data consistency
+Important Use Case
+
+Repeated:
+
+Missing updates/events
+
+Correct:
+
+DynamoDB Streams
+
+Amazon DynamoDB
+
+12. OpenSearch / Athena / Kinesis ⭐⭐⭐⭐
+
+Repeated as log analytics tools.
+
+OpenSearch
+
+Used for:
+
+Log search
+Visualization
+Analytics
+Athena
+
+Used for:
+
+Querying logs/data
+Kinesis
+
+Used for:
+
+Real-time ingestion
+Streaming analytics
+
+Amazon OpenSearch Service
+Amazon Athena
+Amazon Kinesis
+
+13. Unified CloudWatch Agent ⭐⭐⭐⭐
+
+Repeated in practice question.
+
+Topics
+On-prem log collection
+Ubuntu support
+Local file monitoring
+Important Practice Question Pattern
+
+Repeated:
+
+On-premises monitoring requires:
+Unified CloudWatch Agent
+IAM user credentials
+
+NOT:
+
+IAM roles
+14. API Gateway Monitoring ⭐⭐⭐⭐
+
+Strongly emphasized.
+
+Topics
+API latency
+Integration latency
+Cache hit/miss metrics
+Monitoring API responsiveness
+Important Metrics
+
+Repeated:
+
+Latency
+IntegrationLatency
+
+Amazon API Gateway
+
+15. EventBridge ⭐⭐⭐
+
+Mentioned in automation/alerting.
+
+Topics
+Automated remediation
+Scheduled monitoring workflows
+Event-driven alerts
+
+Amazon EventBridge
+
+16. VPC Flow Logs ⭐⭐⭐
+
+Repeated as troubleshooting aid.
+
+Topics
+Network visibility
+Traffic analysis
+Security troubleshooting
+
+Amazon VPC
+
+17. ElastiCache ⭐⭐⭐
+
+Repeated in optimization scenarios.
+
+Topics
+Read query optimization
+RDS performance improvement
+Cache frequently accessed data
+
+Amazon ElastiCache
+
+18. Compute Optimizer ⭐⭐⭐
+
+Repeated enough to matter.
+
+Topics
+Resource optimization
+EC2 recommendations
+Lambda memory recommendations
+EBS optimization
+
+AWS Compute Optimizer
+
+19. EMR ⭐⭐⭐
+
+Mentioned in large-scale processing optimization.
+
+Topics
+Big data processing
+S3 integration
+
+Amazon EMR
+
+
+must cover below as well
+
+(Most Emphasized Services, Topics & Subtopics)
+
+This domain heavily emphasizes:
+
+Observability
+Monitoring
+Tracing
+Root cause analysis
+Performance optimization
+CloudWatch
+X-Ray
+Logging & metrics
+Application optimization
+
+The exam focus is strongly:
+
+identifying bottlenecks
+interpreting metrics/logs/traces
+troubleshooting deployments
+distributed tracing
+performance tuning
+caching/scaling optimization

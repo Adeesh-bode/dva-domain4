@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon CodeGuru | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html" class="active"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 7</div>
+    <div class="topic-badge">⭐⭐⭐⭐⭐ ML-Powered Code Intelligence</div>
+    <h1>🤖 Amazon CodeGuru</h1>
+    <p class="hero-desc">CodeGuru uses machine learning to analyze your code and your running application. It finds performance bottlenecks, identifies expensive code paths, and recommends specific fixes — automatically.</p>
+    <span class="importance-tag">🔑 Covers: CodeGuru Reviewer · CodeGuru Profiler · Application Profiling · Performance Bottlenecks · Recommendations</span>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2><span class="h2-icon">🤖</span> What is Amazon CodeGuru?</h2>
+      <p>CodeGuru is an ML-powered developer tool with two distinct services:</p>
+
+      <div class="grid-2">
+        <div class="grid-item blue">
+          <h4>🔍 CodeGuru Reviewer</h4>
+          <p><strong>Analyzes code BEFORE it runs.</strong> Integrates with GitHub, CodeCommit, Bitbucket. Reviews pull requests and comments on code that looks problematic: security vulnerabilities, resource leaks, concurrency issues, AWS best practice violations.</p>
+          <p><em>Think of it as an automatic expert code review on every pull request.</em></p>
+        </div>
+        <div class="grid-item orange">
+          <h4>📊 CodeGuru Profiler</h4>
+          <p><strong>Analyzes code WHILE it runs.</strong> Instruments your running application (on EC2, Lambda, ECS, or on-premises) and collects CPU and memory usage data. Shows which lines of code are consuming the most resources.</p>
+          <p><em>Think of it as a continuous performance X-ray of your live application.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">📊</span> CodeGuru Profiler — Deep Dive</h2>
+      <p>The Profiler is more relevant for Domain 4 (Troubleshooting &amp; Optimization). Here's how it works:</p>
+
+      <h3>🔧 How Profiler Works — Under the Hood</h3>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Instrumentation</h4>
+            <p>You add the CodeGuru Profiler agent (library) to your application. For Lambda, there's a special layer. The agent runs alongside your code and samples its execution.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Sampling</h4>
+            <p>The agent periodically (every few milliseconds) takes a snapshot of the call stack — which functions are currently executing. Over time, this reveals which functions are called most frequently and consume the most CPU time.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Aggregation</h4>
+            <p>Samples are aggregated into a "profiling group" and uploaded to the CodeGuru service. This happens asynchronously with very low overhead (&lt;1% CPU).</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Analysis and Visualization</h4>
+            <p>CodeGuru visualizes the data as a <strong>flame graph</strong> (also called a call graph). The wider a bar, the more time is spent in that function. You can see at a glance where your CPU time goes.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h4>Recommendations</h4>
+            <p>CodeGuru provides specific, actionable recommendations. Example: "Function processOrders() on line 47 of OrderService.java is consuming 68% of CPU time. Consider caching the result of the database query on line 52."</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>🔥 Flame Graphs — Reading Performance Data</h3>
+      <div class="term-def">
+        <div class="term-name">Flame Graph</div>
+        <div class="term-meaning">A visualization where the x-axis represents time (CPU usage) and each row represents a function in the call stack. The bottom row is the entry point, rows above are functions called by it. <strong>Wider = more CPU time spent there.</strong> Wide functions at the top of the stack are the actual "hot spots" consuming your CPU. Named "flame" because the visualization often looks like flames.</div>
+      </div>
+
+      <h3>📊 What Profiler Identifies</h3>
+      <div class="grid-2">
+        <div class="grid-item orange">
+          <h4>💰 Expensive Code</h4>
+          <p>Lines or functions that consume disproportionate CPU time. Often found to be: inefficient algorithms (O(n²) where O(n) would work), excessive object creation in loops, redundant database calls.</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>🔄 Redundant Work</h4>
+          <p>Code that repeatedly computes the same result. Example: calling the same database query inside a loop 100 times instead of calling it once and caching the result.</p>
+        </div>
+        <div class="grid-item green">
+          <h4>⏱️ Wait Time</h4>
+          <p>Time spent waiting for I/O (database calls, network calls, disk reads). Helps identify whether your bottleneck is CPU-bound or I/O-bound (different optimization strategies for each).</p>
+        </div>
+        <div class="grid-item purple">
+          <h4>📉 Anomalies</h4>
+          <p>Detects when CPU usage suddenly increases over time — might indicate a memory leak causing garbage collection pressure, or a gradual performance regression.</p>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        CodeGuru Profiler = "identify performance bottlenecks in running code" = "find expensive code paths" = "which function is using the most CPU". It's the answer for code-level performance investigation, not infrastructure-level (for infrastructure, use Compute Optimizer).
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">🔍</span> CodeGuru Reviewer — Smart Code Reviews</h2>
+      <p>Reviewer integrates with your source code repositories and reviews code on pull requests (PRs). It uses ML trained on thousands of open source repositories and Amazon's own code to spot issues.</p>
+
+      <h3>Types of Issues Reviewer Finds</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Category</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td><strong>AWS Best Practices</strong></td><td>Not closing S3 connections, incorrect SDK usage, missing retry logic</td></tr>
+            <tr><td><strong>Resource Leaks</strong></td><td>Unclosed database connections, streams not closed in finally blocks</td></tr>
+            <tr><td><strong>Security</strong></td><td>Hardcoded credentials, insecure random number generation, potential injection flaws</td></tr>
+            <tr><td><strong>Concurrency</strong></td><td>Race conditions, thread safety issues, deadlock risks</td></tr>
+            <tr><td><strong>Input Validation</strong></td><td>Missing null checks, unvalidated user input</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout example">
+        <div class="callout-title">📌 Example CodeGuru Reviewer Finding</div>
+        <strong>Code:</strong> <code>AmazonDynamoDB client = AmazonDynamoDBClientBuilder.standard().build();</code> (inside a Lambda handler function)<br><br>
+        <strong>Reviewer comment:</strong> "This creates a new DynamoDB client on every invocation. Move the client initialization to module level so it's reused across warm invocations. This reduces latency by ~50ms per call."<br><br>
+        <strong>Why this matters:</strong> Creating SDK clients is expensive. In Lambda, module-level variables persist across warm invocations.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">🔗</span> CodeGuru Integrations</h2>
+      <div class="grid-3">
+        <div class="grid-item blue"><h4>Source Control</h4><p>GitHub, GitHub Enterprise, GitLab, Bitbucket, AWS CodeCommit — Reviewer analyzes PRs automatically</p></div>
+        <div class="grid-item orange"><h4>Languages</h4><p>Java and Python (Profiler). Java and Python (Reviewer). More languages via community extensions.</p></div>
+        <div class="grid-item green"><h4>Compute</h4><p>Profiler works on EC2, Lambda (via layer), ECS, EKS, Fargate, and even on-premises JVMs.</p></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="performance.html" class="nav-btn">← Performance Optimization</a>
+    <a href="lambda-opt.html" class="nav-btn next">Topic 8: Lambda Optimization →</a>
+  </div>
+</main>
+</body>
+</html>

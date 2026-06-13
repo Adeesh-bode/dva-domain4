@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unified CloudWatch Agent | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html" class="active"><span class="topic-name">13. Unified CloudWatch Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 13</div>
+    <div class="topic-badge">⭐⭐⭐⭐ On-Premises Monitoring Critical</div>
+    <h1>🖥️ Unified CloudWatch Agent</h1>
+    <p class="hero-desc">The Unified CloudWatch Agent is software you install on EC2 instances or on-premises servers to collect additional system-level metrics and log files, then send them to CloudWatch.</p>
+    <span class="importance-tag">🔑 Covers: What the Agent Collects · EC2 vs On-Prem · IAM Credentials for On-Prem · Configuration</span>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2><span class="h2-icon">🤔</span> Why Do We Need the CloudWatch Agent?</h2>
+      <p>CloudWatch automatically collects basic EC2 metrics: <strong>CPU utilization, disk I/O, network I/O</strong>. But it does NOT collect:</p>
+      <ul>
+        <li>Memory utilization (RAM usage)</li>
+        <li>Disk space used/free</li>
+        <li>Process-level metrics</li>
+        <li>Log files from the OS or applications</li>
+        <li>Any data from on-premises servers (not AWS at all)</li>
+      </ul>
+      <p>To get these, you install the <strong>Unified CloudWatch Agent</strong> on the server. The agent runs as a service and continuously collects these metrics/logs, then sends them to CloudWatch.</p>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Top Exam Pattern</div>
+        <strong>Scenario:</strong> "You need to monitor memory usage or disk space on EC2 instances in CloudWatch."<br>
+        <strong>Answer:</strong> Install and configure the <strong>Unified CloudWatch Agent</strong> on the EC2 instances. These metrics are NOT available from CloudWatch without the agent.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">📊</span> What the Agent Collects</h2>
+      <div class="grid-2">
+        <div class="grid-item orange">
+          <h4>📊 Additional Metrics</h4>
+          <ul>
+            <li>Memory utilization (%)</li>
+            <li>Memory used/available (bytes)</li>
+            <li>Disk space used/free (per partition)</li>
+            <li>Disk I/O per disk</li>
+            <li>Number of running processes</li>
+            <li>CPU per core/state</li>
+            <li>Network packets/sec</li>
+            <li>Swap space usage</li>
+          </ul>
+        </div>
+        <div class="grid-item blue">
+          <h4>📝 Log Files</h4>
+          <ul>
+            <li>Any log file on the server (specify path in config)</li>
+            <li>Windows Event Logs</li>
+            <li>Linux syslog, auth.log</li>
+            <li>Application log files (Apache, Nginx, custom)</li>
+            <li>All logs sent to CloudWatch Logs (to a log group you specify)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">🏢</span> On-Premises — The Crucial IAM Difference</h2>
+      <p>This is the most tested aspect of the CloudWatch Agent. The setup is different for EC2 vs on-premises.</p>
+
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h4>🖥️ CloudWatch Agent on EC2</h4>
+          <ul>
+            <li>EC2 instance has an instance profile (IAM role)</li>
+            <li>The agent uses the <strong>IAM role</strong> automatically via the EC2 metadata service</li>
+            <li>No credentials stored on the server</li>
+            <li>Just attach a role with CloudWatch permissions to the EC2 instance</li>
+            <li>Policy needed: <code>CloudWatchAgentServerPolicy</code></li>
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h4>🏢 CloudWatch Agent on On-Premises Servers</h4>
+          <ul>
+            <li>On-prem servers are NOT on AWS — no metadata service!</li>
+            <li>Cannot use IAM roles</li>
+            <li>Must create an <strong>IAM user</strong> with programmatic access</li>
+            <li>Store IAM user's Access Key ID and Secret Access Key on the server</li>
+            <li>Agent uses these credentials to authenticate to CloudWatch</li>
+            <li>OR use AWS SSM Agent with hybrid activations (more secure)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Critical Exam Distinction — IAM Role vs IAM User for On-Prem</div>
+        For on-premises servers monitoring with CloudWatch Agent:<br>
+        ✅ <strong>IAM User</strong> with access key credentials → CORRECT<br>
+        ❌ <strong>IAM Role</strong> → WRONG (IAM roles work via AWS metadata service, which on-prem servers don't have access to)<br><br>
+        This exact scenario (Ubuntu on-prem server needing CloudWatch monitoring) appears in exam practice questions with "IAM role" as a wrong answer trap.
+      </div>
+
+      <h3>⚙️ Agent Configuration File</h3>
+      <p>The agent is configured with a JSON file that specifies what to collect:</p>
+      <div class="code-block">
+        <span class="code-lang">JSON — CloudWatch Agent Config (simplified)</span>
+{
+  <span class="cp">"metrics"</span>: {
+    <span class="cp">"metrics_collected"</span>: {
+      <span class="cp">"mem"</span>: {                         <span class="cm">// Memory metrics</span>
+        <span class="cp">"measurement"</span>: [<span class="cs">"mem_used_percent"</span>]
+      },
+      <span class="cp">"disk"</span>: {                        <span class="cm">// Disk metrics</span>
+        <span class="cp">"measurement"</span>: [<span class="cs">"used_percent"</span>],
+        <span class="cp">"resources"</span>: [<span class="cs">"/"</span>, <span class="cs">"/data"</span>]   <span class="cm">// which partitions</span>
+      },
+      <span class="cp">"cpu"</span>: {                          <span class="cm">// CPU metrics (per core)</span>
+        <span class="cp">"measurement"</span>: [<span class="cs">"cpu_usage_idle"</span>, <span class="cs">"cpu_usage_user"</span>],
+        <span class="cp">"totalcpu"</span>: <span class="ck">true</span>
+      }
+    },
+    <span class="cp">"append_dimensions"</span>: {           <span class="cm">// Add custom dimensions</span>
+      <span class="cp">"InstanceId"</span>: <span class="cs">"${aws:InstanceId}"</span>
+    }
+  },
+  <span class="cp">"logs"</span>: {
+    <span class="cp">"logs_collected"</span>: {
+      <span class="cp">"files"</span>: {
+        <span class="cp">"collect_list"</span>: [{
+          <span class="cp">"file_path"</span>: <span class="cs">"/var/log/myapp/app.log"</span>,
+          <span class="cp">"log_group_name"</span>: <span class="cs">"/myapp/production"</span>,
+          <span class="cp">"log_stream_name"</span>: <span class="cs">"{instance_id}"</span>
+        }]
+      }
+    }
+  }
+}
+      </div>
+
+      <h3>💡 Using SSM Parameter Store for Config Distribution</h3>
+      <p>Instead of storing the config file on each server manually, store it in <strong>AWS Systems Manager Parameter Store</strong>. The agent can fetch its config from SSM automatically. This makes it easy to update config for hundreds of servers at once.</p>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="opensearch-athena-kinesis.html" class="nav-btn">← OpenSearch/Athena/Kinesis</a>
+    <a href="apigw-monitoring.html" class="nav-btn next">Topic 14: API Gateway Monitoring →</a>
+  </div>
+</main>
+</body>
+</html>

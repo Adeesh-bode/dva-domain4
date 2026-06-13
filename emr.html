@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon EMR | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html" class="active"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 19</div>
+    <div class="topic-badge">⭐⭐⭐ Big Data Processing</div>
+    <h1>🐘 Amazon EMR</h1>
+    <p class="hero-desc">Amazon EMR (Elastic MapReduce) is a managed big data platform that runs Apache Spark, Hadoop, HBase, Presto, and other frameworks for processing massive datasets. It's the AWS service for large-scale data processing and analytics.</p>
+    <span class="importance-tag">🔑 Covers: EMR Basics · Apache Spark/Hadoop · S3 Integration · Use Cases · Cost Optimization</span>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2><span class="h2-icon">🐘</span> What is Amazon EMR?</h2>
+      <div class="term-def">
+        <div class="term-name">Amazon EMR (Elastic MapReduce)</div>
+        <div class="term-meaning">A cloud big data platform that simplifies running open-source big data frameworks like Apache Spark, Hadoop, HBase, Presto, and Hive on AWS. EMR provisions and manages the cluster of EC2 instances for you. You provide the code and data (usually in S3), and EMR runs your processing jobs. Used for transforming, analyzing, and processing terabytes to petabytes of data.</div>
+      </div>
+
+      <h3>🔧 Core Frameworks EMR Supports</h3>
+      <div class="grid-3">
+        <div class="grid-item orange">
+          <h4>⚡ Apache Spark</h4>
+          <p>The most popular big data processing engine. In-memory processing makes it 100x faster than Hadoop MapReduce for iterative algorithms. Used for: ETL, machine learning (MLlib), graph processing, streaming (Spark Streaming).</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>🐘 Apache Hadoop MapReduce</h4>
+          <p>The original big data framework. Processes data in two phases: Map (transform each record) and Reduce (aggregate results). Disk-based processing — slower than Spark but handles datasets larger than memory.</p>
+        </div>
+        <div class="grid-item green">
+          <h4>🔍 Apache Hive / Presto</h4>
+          <p>SQL-like query interfaces on top of big data. Hive translates SQL to MapReduce/Spark jobs. Presto is a fast SQL query engine for interactive analytics on large datasets in S3.</p>
+        </div>
+      </div>
+
+      <h3>🏗️ EMR Cluster Architecture</h3>
+      <div class="arch-diagram">
+        <div class="arch-label">EMR Cluster — Three Node Types</div>
+        <div class="arch-row">
+          <div class="arch-box">
+            <span class="arch-icon">👑</span>
+            <span class="arch-name">Master Node</span>
+            <span class="arch-desc">Manages cluster, tracks job status, coordinates work. One per cluster. Run resource manager (YARN). EC2 instance you SSH into.</span>
+          </div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ distributes work ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box">
+            <span class="arch-icon">⚙️</span>
+            <span class="arch-name">Core Nodes</span>
+            <span class="arch-desc">Run tasks AND store data (HDFS). If a core node fails, data might be lost. At least one required.</span>
+          </div>
+          <div class="arch-box">
+            <span class="arch-icon">🔄</span>
+            <span class="arch-name">Task Nodes</span>
+            <span class="arch-desc">Run tasks only (no HDFS storage). Can use Spot instances (cheap!). Can be added/removed while cluster runs. Optional.</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>📦 S3 Integration — The Key Optimization Pattern</h3>
+      <p>Instead of storing data in HDFS (on EC2 disks), store data in S3. This is the most important EMR optimization pattern for cost:</p>
+      <div class="grid-2">
+        <div class="grid-item orange">
+          <h4>✅ With S3 (Recommended)</h4>
+          <ul>
+            <li>Data persists after cluster terminates</li>
+            <li>No storage cost during idle time</li>
+            <li>Spin up/down clusters as needed</li>
+            <li>Multiple clusters can share the same data</li>
+            <li>S3 scales infinitely</li>
+          </ul>
+        </div>
+        <div class="grid-item blue">
+          <h4>HDFS (Only for temp data)</h4>
+          <ul>
+            <li>Data stored on EC2 disks (lost when cluster stops)</li>
+            <li>Faster for iterative algorithms (data is local)</li>
+            <li>Use HDFS only for intermediate processing results</li>
+            <li>Store final results and source data in S3</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>💰 EMR Cost Optimization</h3>
+      <ul>
+        <li><strong>Spot Instances for Task Nodes:</strong> Task nodes don't store data → safe to use Spot (cheap). Can reduce cost by 70-90%.</li>
+        <li><strong>Transient clusters:</strong> Spin up only when needed, terminate after job completes. No cost when idle.</li>
+        <li><strong>Right-sizing:</strong> Use Compute Optimizer recommendations for EC2 instance types.</li>
+        <li><strong>EMR Serverless:</strong> Newer option — no cluster management, pay only for compute used during job runs.</li>
+      </ul>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        EMR is the answer for: "process terabytes of data with Spark/Hadoop", "run big data analytics jobs", "large-scale ETL processing". For optimization: use S3 for storage + Spot instances for task nodes. Don't confuse with Athena (serverless SQL on S3 — no cluster) or Kinesis Data Analytics (real-time streaming analytics).
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="compute-optimizer.html" class="nav-btn">← Compute Optimizer</a>
+    <a href="quiz.html" class="nav-btn next">🎯 Practice Quiz: 50 Questions →</a>
+  </div>
+</main>
+</body>
+</html>

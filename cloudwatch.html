@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon CloudWatch | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <span class="domain-tag">Domain 4</span>
+    <h2>Troubleshooting &amp; Optimization</h2>
+    <p>AWS Developer Associate</p>
+  </div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html" class="active"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐ Most Emphasized</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS Optimization</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB Optimization</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. Unified CloudWatch Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API Gateway Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 1</div>
+    <div class="topic-badge">⭐⭐⭐⭐⭐ Most Emphasized Topic</div>
+    <h1>☁️ Amazon CloudWatch</h1>
+    <p class="hero-desc">The central monitoring and observability service for AWS. CloudWatch collects metrics, stores logs, creates dashboards, fires alarms, and helps you visualize and understand everything happening in your AWS account.</p>
+    <span class="importance-tag">🔑 Covers: Metrics · Logs · Logs Insights · Dashboards · Alarms · EMF · Synthetics · ServiceLens</span>
+  </div>
+
+  <div class="content">
+
+    <!-- WHAT IS CLOUDWATCH -->
+    <div class="card">
+      <h2><span class="h2-icon">🌐</span> What is Amazon CloudWatch? — The Big Picture</h2>
+      <p>Imagine you have a car. You have a dashboard showing speed, fuel level, engine temperature, and warning lights. <strong>Amazon CloudWatch is that dashboard for your AWS applications.</strong></p>
+      <p>When you run apps on AWS (Lambda, EC2, API Gateway, RDS, etc.), those services automatically send data to CloudWatch. You can also send your own custom data. CloudWatch stores it, lets you visualize it, and alerts you when something goes wrong.</p>
+
+      <!-- BIG PICTURE ARCHITECTURE -->
+      <div class="arch-diagram">
+        <div class="arch-label">CloudWatch Big Picture — Everything flows into it</div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">λ</span><span class="arch-name">Lambda</span><span class="arch-desc">Invocations, Errors, Duration</span></div>
+          <div class="arch-box"><span class="arch-icon">🖥️</span><span class="arch-name">EC2</span><span class="arch-desc">CPU, Network, Disk</span></div>
+          <div class="arch-box"><span class="arch-icon">🚦</span><span class="arch-name">API Gateway</span><span class="arch-desc">Latency, 4XX, 5XX</span></div>
+          <div class="arch-box"><span class="arch-icon">🗄️</span><span class="arch-name">RDS/DynamoDB</span><span class="arch-desc">Connections, Read/Write</span></div>
+          <div class="arch-box"><span class="arch-icon">📦</span><span class="arch-name">Your App Code</span><span class="arch-desc">Custom Metrics</span></div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ Metrics &amp; Logs ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box" style="background:rgba(255,153,0,0.15); border-color: rgba(255,153,0,0.7);">
+            <span class="arch-icon">☁️</span>
+            <span class="arch-name" style="font-size:16px;">Amazon CloudWatch</span>
+            <span class="arch-desc">The Central Hub</span>
+          </div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ Capabilities ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">📊</span><span class="arch-name">Metrics</span><span class="arch-desc">Numbers over time</span></div>
+          <div class="arch-box"><span class="arch-icon">📝</span><span class="arch-name">Logs</span><span class="arch-desc">Text records</span></div>
+          <div class="arch-box"><span class="arch-icon">📈</span><span class="arch-name">Dashboards</span><span class="arch-desc">Visual charts</span></div>
+          <div class="arch-box"><span class="arch-icon">🔔</span><span class="arch-name">Alarms</span><span class="arch-desc">Alert &amp; Act</span></div>
+          <div class="arch-box"><span class="arch-icon">🔍</span><span class="arch-name">Logs Insights</span><span class="arch-desc">Query logs</span></div>
+          <div class="arch-box"><span class="arch-icon">🤖</span><span class="arch-name">Synthetics</span><span class="arch-desc">Test endpoints</span></div>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        CloudWatch is the #1 topic in Domain 4. The exam will test every sub-feature. Don't just know "what CloudWatch is" — know the difference between Metrics, Logs, Logs Insights, Alarms, Synthetics, and EMF. These are different things and the exam tests which one to use when.
+      </div>
+    </div>
+
+    <!-- CLOUDWATCH METRICS -->
+    <div class="card">
+      <h2><span class="h2-icon">📊</span> CloudWatch Metrics — Numbers Over Time</h2>
+      <p>A <strong>metric</strong> is a number that changes over time. It's the most basic unit of monitoring. Examples:</p>
+      <ul>
+        <li>Lambda error count over the last hour: 15 errors</li>
+        <li>EC2 CPU utilization: 73%</li>
+        <li>API Gateway request latency: 230ms average</li>
+        <li>RDS database connections: 150 active connections</li>
+      </ul>
+      <p>AWS services automatically publish metrics to CloudWatch. You never have to do anything — they just appear.</p>
+
+      <h3>🗂️ Key Metric Concepts You MUST Know</h3>
+
+      <div class="term-def">
+        <div class="term-name">Namespace</div>
+        <div class="term-meaning">A container (like a folder) that groups related metrics. AWS services use their own namespaces: <code>AWS/Lambda</code>, <code>AWS/EC2</code>, <code>AWS/ApiGateway</code>, <code>AWS/RDS</code>. Your custom metrics go in a namespace you name, like <code>MyApp/OrderService</code>. Namespaces keep metrics organized and prevent naming collisions.</div>
+      </div>
+
+      <div class="term-def">
+        <div class="term-name">Dimension</div>
+        <div class="term-meaning">A key-value pair that provides extra context (metadata) for a metric. Like a filter. Example: For Lambda metrics, a dimension might be <code>FunctionName=my-order-function</code>. This lets you view metrics for one specific Lambda function instead of all Lambda functions. Without dimensions, you'd only see aggregate data for the entire service.</div>
+      </div>
+
+      <div class="term-def">
+        <div class="term-name">Period</div>
+        <div class="term-meaning">The length of time over which one data point is collected and aggregated. Example: A 1-minute period means CloudWatch calculates one data point every minute (average of all values in that minute). Common periods: 1 sec, 10 sec, 30 sec, 1 min, 5 min.</div>
+      </div>
+
+      <div class="term-def">
+        <div class="term-name">Statistics</div>
+        <div class="term-meaning">How to aggregate multiple values within a period into a single number. Options: <strong>Average</strong> (typical value), <strong>Sum</strong> (total), <strong>Minimum</strong>, <strong>Maximum</strong>, <strong>SampleCount</strong> (how many data points), <strong>p90/p95/p99</strong> (percentiles — 99% of requests were faster than this). Percentiles are very useful for latency!</div>
+      </div>
+
+      <div class="term-def">
+        <div class="term-name">Resolution</div>
+        <div class="term-meaning">How granular (detailed) the metric is. <strong>Standard Resolution</strong> = minimum 1-minute granularity (default for most AWS services). <strong>High Resolution</strong> = down to 1-second granularity (for custom metrics only, using the <code>StorageResolution: 1</code> parameter).</div>
+      </div>
+
+      <h3>🕐 Metric Retention — How Long Does CloudWatch Keep Data?</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Resolution</th><th>Retention Period</th><th>Example Use</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1-second</strong> (High Resolution)</td><td>3 hours</td><td>Very short-lived detailed view</td></tr>
+            <tr><td><strong>1-minute</strong> (Standard)</td><td>15 days</td><td>Day-to-day monitoring</td></tr>
+            <tr><td><strong>5-minute</strong></td><td>63 days</td><td>Month-long trend analysis</td></tr>
+            <tr><td><strong>1-hour</strong></td><td>15 months</td><td>Long-term capacity planning</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>After a period passes, CloudWatch <strong>automatically rolls up</strong> data to lower resolution. Your 1-minute data from 20 days ago is summarized into 5-minute data.</p>
+
+      <h3>✏️ Custom Metrics — Sending Your Own Data</h3>
+      <p>AWS services send their metrics automatically. But your application code doesn't — you need to send custom metrics yourself. This is how you track business KPIs (Key Performance Indicators) like "orders placed per minute" or "payment failures".</p>
+
+      <h4>Three Ways to Send Custom Metrics:</h4>
+      <div class="grid-3">
+        <div class="grid-item orange">
+          <h4>1. AWS SDK — PutMetricData</h4>
+          <p>Call the CloudWatch API directly from your code. Works anywhere (Lambda, EC2, on-prem). Simple but requires an extra API call during execution.</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>2. Unified CloudWatch Agent</h4>
+          <p>Install an agent on EC2 or on-prem servers. Automatically collects system-level metrics (memory, disk, process count) that AWS doesn't collect by default.</p>
+        </div>
+        <div class="grid-item green">
+          <h4>3. Embedded Metric Format (EMF)</h4>
+          <p>Write structured JSON logs — CloudWatch automatically extracts metrics. Best for Lambda (no extra API calls). Explained in detail later.</p>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <span class="code-lang">Python SDK</span>
+<span class="cm"># Sending a custom metric with AWS SDK (Boto3)</span>
+<span class="ck">import</span> <span class="cv">boto3</span>
+
+<span class="cv">cloudwatch</span> = boto3.<span class="cf">client</span>(<span class="cs">'cloudwatch'</span>)
+
+<span class="cm"># Send a metric: "OrdersPlaced" in namespace "MyApp"</span>
+cloudwatch.<span class="cf">put_metric_data</span>(
+    <span class="cv">Namespace</span>=<span class="cs">'MyApp/OrderService'</span>,
+    <span class="cv">MetricData</span>=[{
+        <span class="cs">'MetricName'</span>: <span class="cs">'OrdersPlaced'</span>,
+        <span class="cs">'Dimensions'</span>: [
+            {<span class="cs">'Name'</span>: <span class="cs">'Environment'</span>, <span class="cs">'Value'</span>: <span class="cs">'Production'</span>},
+            {<span class="cs">'Name'</span>: <span class="cs">'Region'</span>,      <span class="cs">'Value'</span>: <span class="cs">'us-east-1'</span>}
+        ],
+        <span class="cs">'Value'</span>: <span class="cn">1</span>,                  <span class="cm"># value to record</span>
+        <span class="cs">'Unit'</span>: <span class="cs">'Count'</span>,             <span class="cm"># None, Count, Bytes, Seconds, etc.</span>
+        <span class="cs">'StorageResolution'</span>: <span class="cn">60</span>      <span class="cm"># 1 = high-res (1 second), 60 = standard</span>
+    }]
+)
+      </div>
+
+      <h3>📐 Metric Math — Calculations Between Metrics</h3>
+      <p>Sometimes one metric isn't enough. You need to <strong>calculate</strong> something from multiple metrics. For example, error rate = (errors / total requests) × 100. Metric Math lets you do this directly in CloudWatch without writing code.</p>
+      <div class="callout example">
+        <div class="callout-title">📌 Example</div>
+        <strong>Error Rate Alarm:</strong> You want to alarm when Lambda's error rate exceeds 5%.<br>
+        Metric Math: <code>(m1/m2)*100</code> where <code>m1 = Lambda/Errors</code> and <code>m2 = Lambda/Invocations</code>.<br>
+        Create an alarm on this calculated metric. If &gt; 5%, trigger the alarm.
+      </div>
+    </div>
+
+    <!-- CLOUDWATCH LOGS -->
+    <div class="card">
+      <h2><span class="h2-icon">📝</span> CloudWatch Logs — Storing and Searching Text Output</h2>
+      <p>Logs are text records of what your application did. Every time your Lambda function runs, it can print messages. Those messages go to CloudWatch Logs. Without logs, when something breaks you have no idea what happened.</p>
+
+      <div class="callout example">
+        <div class="callout-title">📌 Real Example</div>
+        Your order processing Lambda fails. Without logs, you know it failed but not why. With logs, you see: "ERROR: Payment service returned 503 at 14:32:07 for order #12345". Now you know exactly what broke and when.
+      </div>
+
+      <h3>🗂️ Log Structure — From Groups to Events</h3>
+      <div class="flow-wrap">
+        <div class="flow-title">CloudWatch Logs Hierarchy</div>
+        <div class="flow-row">
+          <div class="flow-box source"><span class="box-icon">📁</span>Log Group<span class="box-label">One per application or service</span></div>
+          <div class="flow-arrow">→ contains</div>
+          <div class="flow-box process"><span class="box-icon">📄</span>Log Stream<span class="box-label">One per instance / invocation session</span></div>
+          <div class="flow-arrow">→ contains</div>
+          <div class="flow-box output"><span class="box-icon">📌</span>Log Events<span class="box-label">Individual log lines with timestamps</span></div>
+        </div>
+      </div>
+
+      <div class="term-def">
+        <div class="term-name">Log Group</div>
+        <div class="term-meaning">A container for logs from the same source. Think of it as a project folder. AWS automatically creates log groups for services like Lambda (e.g., <code>/aws/lambda/my-function</code>) and API Gateway. You set the <strong>retention policy</strong> at the log group level (how long to keep logs). Default: never expire (you pay forever). Best practice: set retention to 7, 30, 90 days etc. to control costs.</div>
+      </div>
+
+      <div class="term-def">
+        <div class="term-name">Log Stream</div>
+        <div class="term-meaning">A sequence of log events from one specific source instance. For Lambda: each Lambda execution environment gets its own log stream (named like <code>2024/01/15/[$LATEST]abc123def456</code>). Multiple invocations in the same environment share the same stream. For EC2: each instance gets its own stream.</div>
+      </div>
+
+      <div class="term-def">
+        <div class="term-name">Log Event</div>
+        <div class="term-meaning">A single log entry — one line of text with a timestamp. This is the most granular unit. Example: <code>2024-01-15T14:32:07Z  ERROR Payment service unavailable</code>.</div>
+      </div>
+
+      <h3>🔍 Metric Filters — Extract Numbers from Log Text</h3>
+      <p>Metric Filters let you search log text for patterns and convert matches into CloudWatch Metrics. This is powerful because many applications log error counts, latency values, etc. as text — and you want to alarm on them.</p>
+
+      <div class="callout example">
+        <div class="callout-title">📌 Example</div>
+        Your application logs lines like: <code>ERROR: payment failed</code>.<br>
+        Create a Metric Filter with pattern <code>ERROR</code> on the log group. Every time CloudWatch sees this pattern, it increments a counter metric called <code>PaymentErrors</code>.<br>
+        Now create a CloudWatch Alarm on <code>PaymentErrors &gt; 10 in 5 minutes</code>.<br>
+        <strong>Result:</strong> You get alerted when payment errors spike, even though you never called PutMetricData.
+      </div>
+
+      <h3>📦 Log Retention — Control Costs</h3>
+      <p>By default, CloudWatch Logs never expire. This can become expensive. Always set retention policies:</p>
+      <div class="grid-4">
+        <div class="grid-item green"><h4>7 Days</h4><p>Dev/test environments</p></div>
+        <div class="grid-item blue"><h4>30 Days</h4><p>Most production apps</p></div>
+        <div class="grid-item orange"><h4>90 Days</h4><p>Security/compliance</p></div>
+        <div class="grid-item red"><h4>1-7 Years</h4><p>Regulatory requirements</p></div>
+      </div>
+      <p>For long-term archival (cheaper), export logs to S3 and use Athena to query them.</p>
+    </div>
+
+    <!-- CLOUDWATCH LOGS INSIGHTS -->
+    <div class="card">
+      <h2><span class="h2-icon">🔍</span> CloudWatch Logs Insights — Query Your Logs Like a Database</h2>
+      <p>CloudWatch Logs Insights is a query tool. Instead of scrolling through thousands of log lines manually, you write a query and it finds what you need in seconds. Think of it like SQL for your logs.</p>
+
+      <div class="callout info">
+        <div class="callout-title">ℹ️ When to Use</div>
+        Use Logs Insights when you need to: find all error messages in the last 24 hours, count how many times an event happened, find slow requests, identify which user caused the most errors, or aggregate log data over time.
+      </div>
+
+      <h3>📝 Query Syntax — Logs Insights Language</h3>
+      <p>The query language uses pipe-separated commands (similar to Unix pipes). Each command filters or transforms the results:</p>
+
+      <div class="code-block">
+        <span class="code-lang">CloudWatch Logs Insights</span>
+<span class="cm"># Basic structure: each line is a command, piped together</span>
+<span class="ck">fields</span> <span class="cv">@timestamp</span>, <span class="cv">@message</span>, <span class="cv">@logStream</span>
+<span class="ck">| filter</span> <span class="cv">@message</span> <span class="ck">like</span> <span class="cs">/ERROR/</span>        <span class="cm"># find lines containing ERROR</span>
+<span class="ck">| sort</span> <span class="cv">@timestamp</span> <span class="ck">desc</span>                <span class="cm"># newest first</span>
+<span class="ck">| limit</span> <span class="cn">50</span>                              <span class="cm"># show first 50 results</span>
+
+<span class="cm"># -------------------------------------------------------</span>
+<span class="cm"># Count errors per minute (useful for trending)</span>
+<span class="ck">filter</span> <span class="cv">@message</span> <span class="ck">like</span> <span class="cs">/ERROR/</span>
+<span class="ck">| stats</span> <span class="cf">count</span>() <span class="ck">as</span> <span class="cv">errorCount</span> <span class="ck">by</span> <span class="cf">bin</span>(<span class="cn">1m</span>)
+
+<span class="cm"># -------------------------------------------------------</span>
+<span class="cm"># Find the slowest requests (latency &gt; 1000ms)</span>
+<span class="ck">filter</span> <span class="cv">duration</span> &gt; <span class="cn">1000</span>
+<span class="ck">| stats</span> <span class="cf">avg</span>(<span class="cv">duration</span>), <span class="cf">max</span>(<span class="cv">duration</span>), <span class="cf">count</span>() <span class="ck">by</span> <span class="cv">requestPath</span>
+<span class="ck">| sort</span> <span class="cf">avg</span>(<span class="cv">duration</span>) <span class="ck">desc</span>
+
+<span class="cm"># -------------------------------------------------------</span>
+<span class="cm"># Top 10 users by request count</span>
+<span class="ck">stats</span> <span class="cf">count</span>() <span class="ck">as</span> <span class="cv">requestCount</span> <span class="ck">by</span> <span class="cv">userId</span>
+<span class="ck">| sort</span> <span class="cv">requestCount</span> <span class="ck">desc</span>
+<span class="ck">| limit</span> <span class="cn">10</span>
+
+<span class="cm"># -------------------------------------------------------</span>
+<span class="cm"># Lambda function — find cold starts</span>
+<span class="ck">filter</span> <span class="cv">@message</span> <span class="ck">like</span> <span class="cs">/Init Duration/</span>
+<span class="ck">| stats</span> <span class="cf">avg</span>(<span class="cv">@initDuration</span>) <span class="ck">by</span> <span class="cv">@logStream</span>
+      </div>
+
+      <h3>📋 Key Logs Insights Commands</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Command</th><th>What it does</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>fields</strong></td><td>Select which fields to show</td><td><code>fields @timestamp, @message</code></td></tr>
+            <tr><td><strong>filter</strong></td><td>Keep only matching lines</td><td><code>filter level = "ERROR"</code></td></tr>
+            <tr><td><strong>stats</strong></td><td>Aggregate (count, avg, sum, min, max)</td><td><code>stats count() by errorType</code></td></tr>
+            <tr><td><strong>sort</strong></td><td>Order results</td><td><code>sort @timestamp desc</code></td></tr>
+            <tr><td><strong>limit</strong></td><td>Limit number of results</td><td><code>limit 100</code></td></tr>
+            <tr><td><strong>parse</strong></td><td>Extract values from log text</td><td><code>parse @message "user=* latency=*" as userId, latency</code></td></tr>
+            <tr><td><strong>like /regex/</strong></td><td>Regex pattern matching</td><td><code>filter @message like /timeout/</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        Logs Insights is the answer when the exam asks about <strong>querying logs</strong>, <strong>log analytics</strong>, or <strong>searching through application logs</strong>. It's different from CloudWatch Metrics (which are numbers, not text). The exam tests this distinction.
+      </div>
+    </div>
+
+    <!-- CLOUDWATCH DASHBOARDS -->
+    <div class="card">
+      <h2><span class="h2-icon">📈</span> CloudWatch Dashboards — Visual Monitoring</h2>
+      <p>Dashboards are visual displays of your CloudWatch data. Think of a mission control room with multiple screens. You can put any metrics or alarms on a dashboard and share it with your team.</p>
+
+      <h3>📊 What Can You Put on a Dashboard?</h3>
+      <div class="grid-3">
+        <div class="grid-item blue"><h4>📉 Line Charts</h4><p>Show metric trends over time. E.g., CPU usage over the last 24 hours.</p></div>
+        <div class="grid-item orange"><h4>📊 Bar Charts</h4><p>Compare values across dimensions. E.g., error count per Lambda function.</p></div>
+        <div class="grid-item green"><h4>🔢 Number Widgets</h4><p>Show the current value of a metric. E.g., "Active DB Connections: 127".</p></div>
+        <div class="grid-item purple"><h4>🔔 Alarm Status</h4><p>Show whether alarms are OK, ALARM, or INSUFFICIENT_DATA.</p></div>
+        <div class="grid-item red"><h4>📝 Text Widgets</h4><p>Add notes, links, or documentation to the dashboard.</p></div>
+        <div class="grid-item orange"><h4>🔍 Logs Insights Query</h4><p>Embed a live Logs Insights query result directly on the dashboard.</p></div>
+      </div>
+
+      <h3>🔗 Sharing Dashboards</h3>
+      <p>CloudWatch Dashboards can be shared outside your AWS account:</p>
+      <ul>
+        <li><strong>Shared Dashboards:</strong> Make a dashboard publicly accessible with a URL. Anyone with the link can view (read-only) without an AWS account. Great for sharing metrics with managers or stakeholders.</li>
+        <li><strong>Account-level sharing:</strong> Share with specific AWS accounts in your organization.</li>
+        <li><strong>Cross-account/Cross-region:</strong> View metrics from multiple accounts and regions in one dashboard.</li>
+      </ul>
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        If a question asks "how do you show CloudWatch metrics to someone without an AWS account" → answer is <strong>Shared Dashboard (public sharing)</strong>. Not IAM user, not cross-account role.
+      </div>
+    </div>
+
+    <!-- CLOUDWATCH ALARMS -->
+    <div class="card">
+      <h2><span class="h2-icon">🔔</span> CloudWatch Alarms — Automated Alerting and Actions</h2>
+      <p>An Alarm monitors a single metric and takes action when that metric crosses a threshold you define. This is how you get notified when something breaks — and even auto-fix it.</p>
+
+      <h3>🚦 The Three Alarm States</h3>
+      <div class="grid-3">
+        <div class="grid-item green">
+          <h4>✅ OK</h4>
+          <p>The metric is within the threshold you defined. Everything is fine.</p>
+          <p><em>Example: CPU is 45%, alarm threshold is &gt; 80%</em></p>
+        </div>
+        <div class="grid-item red">
+          <h4>🚨 ALARM</h4>
+          <p>The metric has exceeded the threshold. Time to act!</p>
+          <p><em>Example: CPU has been &gt; 80% for 5 consecutive minutes</em></p>
+        </div>
+        <div class="grid-item orange">
+          <h4>❓ INSUFFICIENT_DATA</h4>
+          <p>Not enough data points to evaluate. Common for new alarms or metrics that don't fire often.</p>
+          <p><em>Example: Alarm just created, no data yet</em></p>
+        </div>
+      </div>
+
+      <h3>⚙️ Alarm Configuration — Key Settings</h3>
+      <div class="term-def">
+        <div class="term-name">Threshold</div>
+        <div class="term-meaning">The value that triggers the alarm. Example: "CPU &gt; 80%" or "Error count &gt; 100". You choose greater than, less than, or equal to.</div>
+      </div>
+      <div class="term-def">
+        <div class="term-name">Evaluation Period</div>
+        <div class="term-meaning">How many consecutive data points must cross the threshold before the alarm triggers. Example: "3 out of 3 data points" = the threshold must be exceeded 3 times in a row (prevents false alarms from momentary spikes). "1 out of 1" = alarm triggers immediately on first breach.</div>
+      </div>
+      <div class="term-def">
+        <div class="term-name">Period</div>
+        <div class="term-meaning">How long each data point represents. Example: 5-minute period means each data point is the average over 5 minutes. With 3 evaluation periods, the alarm only fires if the threshold is exceeded for 15 continuous minutes.</div>
+      </div>
+
+      <h3>🎬 Alarm Actions — What Happens When Alarm Triggers?</h3>
+      <p>When an alarm goes to ALARM state (or back to OK state), you can automatically:</p>
+      <div class="grid-2">
+        <div class="grid-item orange">
+          <h4>📢 Send SNS Notification</h4>
+          <p>SNS (Simple Notification Service) then delivers the alert to:</p>
+          <ul>
+            <li>Email addresses</li>
+            <li>SMS messages</li>
+            <li>Lambda functions (for automated remediation)</li>
+            <li>SQS queues</li>
+            <li>HTTP endpoints (Slack, PagerDuty, etc.)</li>
+          </ul>
+        </div>
+        <div class="grid-item blue">
+          <h4>📐 Auto Scaling Action</h4>
+          <p>Trigger EC2 Auto Scaling to add or remove instances. Example: CPU &gt; 70% → scale out (add more EC2 instances). CPU &lt; 30% → scale in (remove instances). This is how AWS auto-scaling works behind the scenes.</p>
+        </div>
+        <div class="grid-item green">
+          <h4>🖥️ EC2 Action</h4>
+          <p>Directly act on the EC2 instance: Stop, Terminate, Reboot, or Recover. Example: "If status check fails twice in a row → reboot the instance".</p>
+        </div>
+        <div class="grid-item purple">
+          <h4>🔧 Systems Manager Action</h4>
+          <p>Create an OpsItem in Systems Manager OpsCenter for incident tracking and automated runbooks.</p>
+        </div>
+      </div>
+
+      <h3>🔀 Composite Alarms — AND/OR Logic</h3>
+      <p>A regular alarm watches one metric. A <strong>Composite Alarm</strong> combines multiple alarms using AND/OR logic. This reduces "alarm noise" (getting paged when only one of many metrics spikes).</p>
+
+      <div class="callout example">
+        <div class="callout-title">📌 Real-World Example</div>
+        <strong>Problem:</strong> Your app team gets paged at 3am every time CPU spikes briefly, even if the app is fine.<br>
+        <strong>Solution:</strong> Create a Composite Alarm: <br>
+        Alert ONLY IF (<code>CPU &gt; 80%</code> AND <code>Error Rate &gt; 5%</code> AND <code>Response Time &gt; 2 seconds</code>).<br>
+        Now you only get paged when the application is actually in trouble, not just during a temporary CPU spike from a batch job.
+      </div>
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        When a scenario asks about "reducing alarm noise" or "only alert when multiple conditions are true simultaneously" → answer is <strong>Composite Alarm</strong>.
+      </div>
+    </div>
+
+    <!-- EMBEDDED METRIC FORMAT (EMF) -->
+    <div class="card">
+      <h2><span class="h2-icon">🔢</span> Embedded Metric Format (EMF) — Metrics From Logs</h2>
+      <p>EMF is a way to create CloudWatch Metrics by writing structured JSON logs. You don't call the CloudWatch API directly — instead you write a specially formatted JSON log, and CloudWatch automatically extracts and creates metrics from it.</p>
+
+      <h3>🤔 Why Use EMF Instead of PutMetricData?</h3>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h4>📞 Regular PutMetricData API</h4>
+          <ul>
+            <li>Makes a separate HTTP API call to CloudWatch</li>
+            <li>Adds latency to your Lambda function execution</li>
+            <li>Two separate systems: logs AND metrics</li>
+            <li>Logging and metric publishing are separate operations</li>
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h4>📝 Embedded Metric Format (EMF)</h4>
+          <ul>
+            <li>Just write a JSON log line — no extra API call!</li>
+            <li>CloudWatch processes it asynchronously in background</li>
+            <li>One operation = both a log entry AND a metric</li>
+            <li>Same data is searchable as logs AND graphable as metric</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📋 EMF JSON Format</h3>
+      <div class="code-block">
+        <span class="code-lang">JSON (EMF)</span>
+{
+    <span class="cm">// "_aws" is the required EMF metadata block</span>
+    <span class="cp">"_aws"</span>: {
+        <span class="cp">"Timestamp"</span>: <span class="cn">1574109600000</span>,
+        <span class="cp">"CloudWatchMetrics"</span>: [{
+            <span class="cp">"Namespace"</span>: <span class="cs">"MyApp/OrderService"</span>,
+            <span class="cp">"Dimensions"</span>: [[<span class="cs">"ServiceName"</span>, <span class="cs">"Environment"</span>]],
+            <span class="cp">"Metrics"</span>: [
+                { <span class="cp">"Name"</span>: <span class="cs">"ProcessingTime"</span>, <span class="cp">"Unit"</span>: <span class="cs">"Milliseconds"</span> },
+                { <span class="cp">"Name"</span>: <span class="cs">"OrdersProcessed"</span>, <span class="cp">"Unit"</span>: <span class="cs">"Count"</span> }
+            ]
+        }]
+    },
+    <span class="cm">// Dimension values</span>
+    <span class="cp">"ServiceName"</span>:   <span class="cs">"OrderProcessor"</span>,
+    <span class="cp">"Environment"</span>:    <span class="cs">"Production"</span>,
+    <span class="cm">// Metric values</span>
+    <span class="cp">"ProcessingTime"</span>: <span class="cn">234</span>,
+    <span class="cp">"OrdersProcessed"</span>: <span class="cn">1</span>,
+    <span class="cm">// Any extra data (searchable in logs but not a metric)</span>
+    <span class="cp">"orderId"</span>: <span class="cs">"ORD-12345"</span>,
+    <span class="cp">"userId"</span>:  <span class="cs">"user-789"</span>
+}
+      </div>
+
+      <p>When CloudWatch receives this log, it:</p>
+      <ol>
+        <li>Stores the entire JSON as a log event (searchable with Logs Insights)</li>
+        <li><strong>Automatically extracts</strong> <code>ProcessingTime</code> and <code>OrdersProcessed</code> as CloudWatch Metrics in namespace <code>MyApp/OrderService</code></li>
+      </ol>
+
+      <h3>Lambda Powertools — EMF Made Easy</h3>
+      <p>Writing EMF JSON manually is tedious. <strong>AWS Lambda Powertools</strong> is a library that makes structured logging and EMF very easy with just a few lines of code:</p>
+      <div class="code-block">
+        <span class="code-lang">Python — Lambda Powertools</span>
+<span class="ck">from</span> <span class="cv">aws_lambda_powertools</span> <span class="ck">import</span> <span class="cv">Metrics</span>, <span class="cv">Logger</span>
+<span class="ck">from</span> <span class="cv">aws_lambda_powertools.metrics</span> <span class="ck">import</span> <span class="cv">MetricUnit</span>
+
+<span class="cv">metrics</span> = <span class="cf">Metrics</span>(namespace=<span class="cs">"MyApp"</span>, service=<span class="cs">"OrderService"</span>)
+<span class="cv">logger</span>  = <span class="cf">Logger</span>(service=<span class="cs">"OrderService"</span>)
+
+<span class="cv">@metrics</span>.<span class="cf">log_metrics</span>           <span class="cm"># auto-flushes EMF at end</span>
+<span class="ck">def</span> <span class="cf">lambda_handler</span>(<span class="cv">event</span>, <span class="cv">context</span>):
+    metrics.<span class="cf">add_metric</span>(
+        name=<span class="cs">"OrdersProcessed"</span>,
+        unit=<span class="cv">MetricUnit</span>.Count,
+        value=<span class="cn">1</span>
+    )
+    logger.<span class="cf">info</span>(<span class="cs">"Order processed"</span>, orderId=event[<span class="cs">"orderId"</span>])
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        EMF is the answer when: "Lambda needs to publish metrics WITHOUT making extra API calls" or "combine logging and metrics in one operation". The key benefit is <strong>no additional API calls from Lambda</strong> = lower latency + simpler code.
+      </div>
+    </div>
+
+    <!-- CLOUDWATCH SYNTHETICS -->
+    <div class="card">
+      <h2><span class="h2-icon">🤖</span> CloudWatch Synthetics — Test Your APIs 24/7</h2>
+      <p>CloudWatch Synthetics lets you create <strong>canaries</strong> — automated scripts that run on a schedule and mimic what a real user would do. They test your APIs, websites, and workflows even when no one is actually using them.</p>
+
+      <div class="term-def">
+        <div class="term-name">Canary (in CloudWatch Synthetics)</div>
+        <div class="term-meaning">A script (written in Node.js or Python) that runs on a schedule (every 1 min, 5 min, etc.) and checks if your endpoint is working. Named after the "canary in a coal mine" — it detects problems before your users do. If the canary script fails, CloudWatch raises an alarm.</div>
+      </div>
+
+      <h3>🎯 What Can Canaries Test?</h3>
+      <div class="grid-2">
+        <div class="grid-item blue">
+          <h4>🔗 API Endpoint Monitoring</h4>
+          <p>Make HTTP GET/POST requests to your API. Check the response code (expect 200), check the response body contains expected data, check the response time is below a threshold.</p>
+        </div>
+        <div class="grid-item orange">
+          <h4>🖥️ Website/UI Monitoring</h4>
+          <p>Use headless Chrome to load a web page, click buttons, fill forms (like a login or checkout flow). Check that each step works correctly and within time limits.</p>
+        </div>
+        <div class="grid-item green">
+          <h4>📡 Availability Monitoring</h4>
+          <p>Continuously verify that an endpoint is reachable and responding. Alert the team before users even notice a problem.</p>
+        </div>
+        <div class="grid-item purple">
+          <h4>⏱️ Performance Baselines</h4>
+          <p>Track how long your API takes to respond over time. Detect performance regressions after deployments.</p>
+        </div>
+      </div>
+
+      <h3>📊 What Canaries Produce</h3>
+      <ul>
+        <li><strong>CloudWatch Metrics:</strong> Success rate, response time, failure count</li>
+        <li><strong>CloudWatch Logs:</strong> Detailed execution logs</li>
+        <li><strong>Screenshots:</strong> Visual screenshots of the page state when a test fails</li>
+        <li><strong>Alarms:</strong> Can trigger SNS notifications when canary fails</li>
+      </ul>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        Synthetics is the answer for: "continuously test an API endpoint", "detect issues before users do", "synthetic monitoring", "scheduled API health checks". Don't confuse with CloudWatch Logs Insights (which queries existing logs) or CloudWatch Alarms (which react to metrics).
+      </div>
+    </div>
+
+    <!-- SERVICELENS -->
+    <div class="card">
+      <h2><span class="h2-icon">🔭</span> CloudWatch ServiceLens — End-to-End Observability</h2>
+      <p>ServiceLens is a CloudWatch feature that <strong>combines</strong> CloudWatch metrics/logs/alarms with AWS X-Ray traces. It gives you a complete picture of your application's health in one place.</p>
+
+      <h3>🔗 What ServiceLens Connects</h3>
+      <div class="arch-diagram">
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">📊</span><span class="arch-name">CloudWatch Metrics</span><span class="arch-desc">Performance numbers</span></div>
+          <div class="arch-arrow">+</div>
+          <div class="arch-box"><span class="arch-icon">📝</span><span class="arch-name">CloudWatch Logs</span><span class="arch-desc">Application text output</span></div>
+          <div class="arch-arrow">+</div>
+          <div class="arch-box"><span class="arch-icon">🔍</span><span class="arch-name">X-Ray Traces</span><span class="arch-desc">Request flows</span></div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ All in one place ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box" style="background:rgba(255,153,0,0.15); border-color: rgba(255,153,0,0.7);">
+            <span class="arch-icon">🔭</span>
+            <span class="arch-name" style="font-size:15px;">ServiceLens</span>
+            <span class="arch-desc">End-to-end observability</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>💡 Key ServiceLens Capabilities</h3>
+      <ul>
+        <li><strong>Service Map:</strong> Visual graph of your application services with health indicators</li>
+        <li><strong>Drill down:</strong> Click on an alarm → see the X-Ray trace that caused it</li>
+        <li><strong>Correlated data:</strong> For any time period, see related metrics, logs, AND traces together</li>
+        <li><strong>Anomaly detection:</strong> See which services have unusual patterns</li>
+      </ul>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        ServiceLens = "end-to-end observability" = CloudWatch + X-Ray integrated. It's the answer for "unified view of application health" or "correlate metrics with traces".
+      </div>
+    </div>
+
+    <!-- API GATEWAY METRICS -->
+    <div class="card">
+      <h2><span class="h2-icon">🚦</span> API Gateway Metrics — What to Monitor</h2>
+      <p>API Gateway automatically sends important metrics to CloudWatch. These are tested frequently in the exam.</p>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-icon">⏱️</span>
+          <div class="metric-name">Latency</div>
+          <div class="metric-desc">Total time from request received by API Gateway to response sent back to client. Includes all processing (auth, backend call, response transform).</div>
+        </div>
+        <div class="metric-card blue-top">
+          <span class="metric-icon">🔗</span>
+          <div class="metric-name">IntegrationLatency</div>
+          <div class="metric-desc">Time spent waiting for the backend (Lambda, HTTP, etc.) to respond. Does NOT include API Gateway overhead. If Latency is high but IntegrationLatency is low → bottleneck is inside API Gateway.</div>
+        </div>
+        <div class="metric-card green-top">
+          <span class="metric-icon">✅</span>
+          <div class="metric-name">CacheHitCount</div>
+          <div class="metric-desc">Number of requests served from API Gateway's cache (no backend call made). High hit count = cache is working well = low cost, low latency.</div>
+        </div>
+        <div class="metric-card red-top">
+          <span class="metric-icon">❌</span>
+          <div class="metric-name">CacheMissCount</div>
+          <div class="metric-desc">Number of requests that went to the backend because the response wasn't in cache. High miss count = cache is not helping, check TTL settings.</div>
+        </div>
+        <div class="metric-card orange">
+          <span class="metric-icon">⚠️</span>
+          <div class="metric-name">4XXError</div>
+          <div class="metric-desc">Client-side errors (bad request, unauthorized, not found). Spike in 4XX = clients sending wrong requests or authentication issues.</div>
+        </div>
+        <div class="metric-card red-top">
+          <span class="metric-icon">🔴</span>
+          <div class="metric-name">5XXError</div>
+          <div class="metric-desc">Server-side errors (Lambda errors, timeout, backend failure). Spike in 5XX = backend is broken. Check Lambda logs.</div>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Critical Exam Pattern</div>
+        <strong>Latency is high but IntegrationLatency is low</strong> → The problem is INSIDE API Gateway (not in Lambda/backend). Could be: SSL handshake, request/response transformation, WAF, authorizer latency.<br><br>
+        <strong>Latency is high AND IntegrationLatency is high</strong> → The backend (Lambda, HTTP) is slow. Focus optimization there.
+      </div>
+    </div>
+
+    <!-- CLOUDWATCH KPIs AND MONITORING -->
+    <div class="card">
+      <h2><span class="h2-icon">📋</span> Monitoring KPIs — What to Track in Practice</h2>
+      <p>KPI stands for <strong>Key Performance Indicator</strong> — a specific, measurable number that tells you if your application is meeting its goals. The exam may ask what to monitor for various use cases.</p>
+
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Service</th><th>Key Metrics to Monitor</th><th>What to Alarm On</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Lambda</strong></td><td>Errors, Duration, Throttles, ConcurrentExecutions, IteratorAge (for streams)</td><td>Errors &gt; 0, Duration approaching timeout, Throttles &gt; 0</td></tr>
+            <tr><td><strong>API Gateway</strong></td><td>Latency, IntegrationLatency, 5XXError, 4XXError, CacheHitCount</td><td>5XX rate &gt; 1%, Latency p99 &gt; 5 seconds</td></tr>
+            <tr><td><strong>DynamoDB</strong></td><td>ConsumedReadCapacityUnits, ConsumedWriteCapacityUnits, ThrottledRequests, SuccessfulRequestLatency</td><td>ThrottledRequests &gt; 0, Latency spike</td></tr>
+            <tr><td><strong>SQS</strong></td><td>ApproximateNumberOfMessagesVisible (queue depth), ApproximateAgeOfOldestMessage</td><td>Queue depth growing, messages too old</td></tr>
+            <tr><td><strong>RDS</strong></td><td>DatabaseConnections, CPUUtilization, FreeableMemory, ReadIOPS, WriteIOPS</td><td>Connections near max, CPU &gt; 80%</td></tr>
+            <tr><td><strong>EC2</strong></td><td>CPUUtilization, NetworkIn/Out, StatusCheckFailed</td><td>CPU &gt; 80%, Status check failed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Best Practice</div>
+        For SQS-based architectures, always monitor <strong>ApproximateAgeOfOldestMessage</strong>. If messages are sitting in the queue for hours, your consumers are too slow. Trigger alarms and scale out your consumer Lambda/EC2 fleet when this metric spikes.
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <div class="page-nav">
+    <a href="index.html" class="nav-btn">← Domain Overview</a>
+    <a href="xray.html" class="nav-btn next">Topic 2: AWS X-Ray →</a>
+  </div>
+</main>
+</body>
+</html>

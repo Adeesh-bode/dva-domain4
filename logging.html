@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logging &amp; Observability | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html" class="active"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 3</div>
+    <div class="topic-badge">⭐⭐⭐⭐⭐ Critical Concept</div>
+    <h1>📋 Logging &amp; Observability</h1>
+    <p class="hero-desc">Observability is your ability to understand what is happening inside your application from the outside. It's built on three pillars: Logs, Metrics, and Traces — and how you use them together.</p>
+    <span class="importance-tag">🔑 Covers: 3 Pillars · Structured Logging · Centralized Logging · Lambda Powertools · Anomaly Tracking</span>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2><span class="h2-icon">🔭</span> What is Observability?</h2>
+      <p>Observability is the ability to answer questions about your system's internal state using only the data it outputs (without needing to change or probe the system directly). A system is "observable" if, when something goes wrong, you can figure out why — just from the data it emits.</p>
+
+      <div class="callout example">
+        <div class="callout-title">📌 Real World Analogy</div>
+        A doctor cannot see inside your body directly. But they can observe your temperature, blood pressure, heart rate, and test results — and from these signals, determine what's wrong. Your app is similar: you can't watch every line of code run, but if it emits good metrics, logs, and traces, you can diagnose problems quickly.
+      </div>
+
+      <h3>🏛️ The Three Pillars of Observability</h3>
+      <div class="grid-3">
+        <div class="grid-item orange">
+          <h4>📊 Pillar 1 — Metrics</h4>
+          <p><strong>What:</strong> Numbers aggregated over time.</p>
+          <p><strong>Examples:</strong> Requests/second, error rate %, CPU %, memory MB, latency ms.</p>
+          <p><strong>Good for:</strong> Trending, alerting, capacity planning. Tells you THAT something is wrong.</p>
+          <p><strong>AWS tool:</strong> CloudWatch Metrics</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>📝 Pillar 2 — Logs</h4>
+          <p><strong>What:</strong> Text records of discrete events with timestamps.</p>
+          <p><strong>Examples:</strong> "User login", "Payment failed", "Request processed in 340ms".</p>
+          <p><strong>Good for:</strong> Debugging specific incidents. Tells you WHAT happened and the context.</p>
+          <p><strong>AWS tool:</strong> CloudWatch Logs</p>
+        </div>
+        <div class="grid-item green">
+          <h4>🔗 Pillar 3 — Traces</h4>
+          <p><strong>What:</strong> The path of one request through all services.</p>
+          <p><strong>Examples:</strong> Request went to API Gateway → Lambda → DynamoDB (3.7s bottleneck).</p>
+          <p><strong>Good for:</strong> Distributed systems, finding WHERE a bottleneck is.</p>
+          <p><strong>AWS tool:</strong> AWS X-Ray</p>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip — Logs + Metrics + Traces Together</div>
+        The exam repeatedly emphasizes that you need ALL THREE for proper observability. Metrics alone can't tell you why. Logs alone can't tell you where. Traces alone don't tell you about your whole system's health. Together they give complete visibility.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">📐</span> Structured Logging — Make Logs Machine-Readable</h2>
+      <p>Unstructured logging is when your logs are just random text strings. Structured logging means writing logs in a consistent, machine-parseable format — usually JSON. This makes logs searchable, filterable, and processable by tools like CloudWatch Logs Insights.</p>
+
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h4>❌ Unstructured Log (BAD)</h4>
+          <ul>
+            <li><code>User login successful for john@example.com</code></li>
+            <li><code>ERROR payment failed order 12345 user 789</code></li>
+            <li><code>Request processed in 340ms status 200</code></li>
+          </ul>
+          <p style="margin-top:12px; font-size:13px;">Problems: Hard to parse, inconsistent format, can't easily extract values, hard to search across logs.</p>
+        </div>
+        <div class="compare-col">
+          <h4>✅ Structured Log (GOOD)</h4>
+          <ul>
+            <li><code>{"level":"INFO","event":"login","userId":"john@example.com","timestamp":"2024-01-15T14:32:07Z"}</code></li>
+            <li><code>{"level":"ERROR","event":"payment_failed","orderId":"12345","userId":"789","timestamp":"..."}</code></li>
+            <li><code>{"level":"INFO","event":"request","duration":340,"statusCode":200,"path":"/api/orders"}</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Benefits of Structured Logging</h3>
+      <ul>
+        <li><strong>Queryable:</strong> With CloudWatch Logs Insights, you can query <code>filter userId = "789"</code> and find all log events for that user instantly</li>
+        <li><strong>Consistent:</strong> All team members and all services log the same fields in the same format</li>
+        <li><strong>Machine-readable:</strong> Automated systems can parse and act on log data</li>
+        <li><strong>Metric extraction:</strong> You can use Metric Filters or EMF to automatically extract numbers from structured JSON logs</li>
+      </ul>
+
+      <h3>📋 Standard Log Fields to Always Include</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Field</th><th>Purpose</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><code>timestamp</code></td><td>When it happened (ISO 8601)</td><td><code>"2024-01-15T14:32:07Z"</code></td></tr>
+            <tr><td><code>level</code></td><td>Severity</td><td><code>"INFO"</code>, <code>"WARN"</code>, <code>"ERROR"</code></td></tr>
+            <tr><td><code>service</code></td><td>Which service logged it</td><td><code>"OrderService"</code></td></tr>
+            <tr><td><code>correlationId</code></td><td>Unique ID to trace across services</td><td><code>"req-abc123"</code></td></tr>
+            <tr><td><code>requestId</code></td><td>Lambda/API GW request ID</td><td><code>"a1b2c3d4-..."</code></td></tr>
+            <tr><td><code>message</code></td><td>Human-readable description</td><td><code>"Order processed successfully"</code></td></tr>
+            <tr><td><code>userId</code></td><td>User context</td><td><code>"user-789"</code></td></tr>
+            <tr><td><code>duration</code></td><td>How long the operation took (ms)</td><td><code>340</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">🏢</span> Centralized Logging — One Place for All Logs</h2>
+      <p>When you have 10+ microservices, each writing logs separately, you have a problem: to debug a user's issue, you'd need to search logs in 10 different places. <strong>Centralized logging</strong> means aggregating all logs from all services into one searchable place.</p>
+
+      <div class="arch-diagram">
+        <div class="arch-label">Centralized Logging Architecture</div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">λ</span><span class="arch-name">Lambda</span><span class="arch-desc">Service A logs</span></div>
+          <div class="arch-box"><span class="arch-icon">🖥️</span><span class="arch-name">EC2</span><span class="arch-desc">Service B logs</span></div>
+          <div class="arch-box"><span class="arch-icon">🐳</span><span class="arch-name">ECS</span><span class="arch-desc">Service C logs</span></div>
+          <div class="arch-box"><span class="arch-icon">🏢</span><span class="arch-name">On-Prem</span><span class="arch-desc">Legacy system</span></div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ All logs flow to one place ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box" style="background:rgba(255,153,0,0.15); border-color:rgba(255,153,0,0.7);">
+            <span class="arch-icon">☁️</span>
+            <span class="arch-name">CloudWatch Logs</span>
+            <span class="arch-desc">Centralized log store</span>
+          </div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ Use for analysis ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">🔍</span><span class="arch-name">Logs Insights</span><span class="arch-desc">Query logs</span></div>
+          <div class="arch-box"><span class="arch-icon">📊</span><span class="arch-name">Dashboards</span><span class="arch-desc">Visualize</span></div>
+          <div class="arch-box"><span class="arch-icon">📦</span><span class="arch-name">S3 Export</span><span class="arch-desc">Long-term archive</span></div>
+          <div class="arch-box"><span class="arch-icon">🔎</span><span class="arch-name">OpenSearch</span><span class="arch-desc">Search &amp; visualize</span></div>
+        </div>
+      </div>
+
+      <h3>🔗 Correlation IDs — The Key to Cross-Service Debugging</h3>
+      <p>When a request flows through 5 services and fails at step 4, how do you find all the related log entries across all 5 services? By passing a <strong>Correlation ID</strong> (also called Request ID or Trace ID) through every service call, and including it in every log entry.</p>
+
+      <div class="callout example">
+        <div class="callout-title">📌 Example</div>
+        User places an order. API Gateway generates: <code>correlationId = "REQ-abc123"</code><br>
+        This ID is passed to Lambda → Lambda passes it to DynamoDB calls → Lambda passes it to SES → etc.<br>
+        Every log entry from every service includes <code>"correlationId": "REQ-abc123"</code><br>
+        Now search CloudWatch Logs Insights: <code>filter correlationId = "REQ-abc123"</code><br>
+        You instantly see the complete story of that one order across all 5 services.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">⚡</span> AWS Lambda Powertools — Simplified Observability for Lambda</h2>
+      <p>Lambda Powertools is an open-source library (available for Python, Node.js, Java, .NET) that provides structured logging, distributed tracing (X-Ray), and metrics (EMF) with minimal code. It implements best practices out of the box.</p>
+
+      <h3>🔧 Three Core Utilities</h3>
+      <div class="grid-3">
+        <div class="grid-item orange">
+          <h4>📝 Logger</h4>
+          <p>Structured JSON logging with automatic injection of: Lambda context (function name, request ID, cold start indicator), log level filtering, correlation IDs.</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>📊 Metrics</h4>
+          <p>EMF-based metrics with a simple API. Creates CloudWatch metrics from log writes. No separate API calls. Auto-flushes at end of each Lambda invocation.</p>
+        </div>
+        <div class="grid-item green">
+          <h4>🔍 Tracer</h4>
+          <p>X-Ray tracing with automatic annotation, subsegment creation for AWS SDK calls, and response/error capture. Works with Active Tracing enabled.</p>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <span class="code-lang">Python — Lambda Powertools Complete Example</span>
+<span class="ck">from</span> <span class="cv">aws_lambda_powertools</span> <span class="ck">import</span> <span class="cv">Logger</span>, <span class="cv">Metrics</span>, <span class="cv">Tracer</span>
+<span class="ck">from</span> <span class="cv">aws_lambda_powertools.metrics</span> <span class="ck">import</span> <span class="cv">MetricUnit</span>
+
+<span class="cm"># Initialize once at module level</span>
+<span class="cv">logger</span>  = <span class="cf">Logger</span>(service=<span class="cs">"OrderService"</span>)
+<span class="cv">metrics</span> = <span class="cf">Metrics</span>(namespace=<span class="cs">"MyApp"</span>, service=<span class="cs">"OrderService"</span>)
+<span class="cv">tracer</span>  = <span class="cf">Tracer</span>(service=<span class="cs">"OrderService"</span>)
+
+<span class="cv">@logger</span>.<span class="cf">inject_lambda_context</span>(correlation_id_path=<span class="cs">"headers.X-Correlation-Id"</span>)
+<span class="cv">@tracer</span>.<span class="cf">capture_lambda_handler</span>()   <span class="cm"># auto X-Ray tracing</span>
+<span class="cv">@metrics</span>.<span class="cf">log_metrics</span>()              <span class="cm"># auto EMF flush</span>
+<span class="ck">def</span> <span class="cf">lambda_handler</span>(<span class="cv">event</span>, <span class="cv">context</span>):
+    <span class="cm"># Structured logging — automatically includes requestId, service, etc.</span>
+    logger.<span class="cf">info</span>(<span class="cs">"Processing order"</span>, order_id=event[<span class="cs">"orderId"</span>])
+
+    <span class="cm"># Add a custom metric (EMF — no API call)</span>
+    metrics.<span class="cf">add_metric</span>(name=<span class="cs">"OrdersProcessed"</span>, unit=<span class="cv">MetricUnit</span>.Count, value=<span class="cn">1</span>)
+
+    <span class="cm"># X-Ray annotation</span>
+    tracer.<span class="cf">put_annotation</span>(key=<span class="cs">"orderId"</span>, value=event[<span class="cs">"orderId"</span>])
+
+    <span class="ck">try</span>:
+        result = <span class="cf">process_order</span>(event)
+        logger.<span class="cf">info</span>(<span class="cs">"Order completed"</span>, duration_ms=result[<span class="cs">"duration"</span>])
+        <span class="ck">return</span> {<span class="cs">"statusCode"</span>: <span class="cn">200</span>}
+    <span class="ck">except</span> <span class="cv">Exception</span> <span class="ck">as</span> <span class="cv">e</span>:
+        logger.<span class="cf">error</span>(<span class="cs">"Order failed"</span>, exc_info=<span class="cv">True</span>)  <span class="cm"># auto stack trace</span>
+        metrics.<span class="cf">add_metric</span>(name=<span class="cs">"OrdersFailed"</span>, unit=<span class="cv">MetricUnit</span>.Count, value=<span class="cn">1</span>)
+        <span class="ck">raise</span>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        Lambda Powertools is the answer for: "simplify observability in Lambda", "structured logging with minimal code", "combine logging/metrics/tracing in Lambda". The exam may test this as an alternative to manually writing logs + calling PutMetricData + X-Ray SDK.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">⚠️</span> User Behavior Logging &amp; Anomaly Tracking</h2>
+      <p>Beyond technical metrics, good observability includes logging user behavior and detecting anomalies (unusual patterns that might indicate a bug, attack, or business problem).</p>
+
+      <h3>👤 User Behavior Logging</h3>
+      <p>Log what users do in your application to understand usage patterns and identify issues:</p>
+      <ul>
+        <li>Which features are used most? (product analytics)</li>
+        <li>Where do users drop off in the checkout flow? (funnel analysis)</li>
+        <li>Which users are generating the most errors? (identify problematic clients)</li>
+        <li>What did a specific user do right before they reported a bug? (reproduce issues)</li>
+      </ul>
+
+      <h3>🔍 Anomaly Detection</h3>
+      <p>CloudWatch has <strong>Anomaly Detection</strong> — a machine learning feature that learns the normal patterns of a metric and automatically alerts when values deviate from the expected range.</p>
+      <ul>
+        <li>Learns seasonal patterns (traffic spikes on Mondays, low traffic at 3am)</li>
+        <li>Automatically adjusts expected range based on historical data</li>
+        <li>You don't need to set hard thresholds — it adapts automatically</li>
+        <li>Use case: "Alert me when traffic drops unexpectedly" (even if you don't know what the threshold should be)</li>
+      </ul>
+
+      <h3>📊 System State Logging</h3>
+      <p>Log system state at important transitions — not just errors:</p>
+      <ul>
+        <li>Application startup/shutdown</li>
+        <li>Configuration changes</li>
+        <li>Database connection pool state</li>
+        <li>Cache hit/miss rates</li>
+        <li>Queue depths</li>
+      </ul>
+      <p>This data helps you understand <strong>why</strong> a spike occurred — was it a deployment? A config change? An external event?</p>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="xray.html" class="nav-btn">← AWS X-Ray</a>
+    <a href="root-cause.html" class="nav-btn next">Topic 4: Root Cause Analysis →</a>
+  </div>
+</main>
+</body>
+</html>

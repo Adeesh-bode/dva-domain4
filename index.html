@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain 4 — Troubleshooting &amp; Optimization | AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <span class="domain-tag">Domain 4</span>
+    <h2>Troubleshooting &amp; Optimization</h2>
+    <p>AWS Developer Associate</p>
+  </div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul>
+      <li><a href="index.html" class="active"><span class="topic-name">🏠 Domain Overview</span></a></li>
+    </ul>
+    <div class="nav-section-label">Topics — Critical ⭐⭐⭐⭐⭐</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐ Most Emphasized</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐ Distributed Tracing</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐ 3 Pillars</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐ Debugging</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐ Audit Logs</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐ Tuning</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐ Profiling</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐ Concurrency</span></a></li>
+    </ul>
+    <div class="nav-section-label">Topics — High Priority ⭐⭐⭐⭐</div>
+    <ul>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS Optimization</span><span class="topic-stars">⭐⭐⭐⭐ Fanout</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. Amazon CloudFront</span><span class="topic-stars">⭐⭐⭐⭐ Edge Caching</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB Optimization</span><span class="topic-stars">⭐⭐⭐⭐ Streams</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐ Log Analytics</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. Unified CloudWatch Agent</span><span class="topic-stars">⭐⭐⭐⭐ On-Prem</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API Gateway Monitoring</span><span class="topic-stars">⭐⭐⭐⭐ Metrics</span></a></li>
+    </ul>
+    <div class="nav-section-label">Topics — Important ⭐⭐⭐</div>
+    <ul>
+      <li><a href="eventbridge.html"><span class="topic-name">15. Amazon EventBridge</span><span class="topic-stars">⭐⭐⭐ Automation</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐ Network</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. Amazon ElastiCache</span><span class="topic-stars">⭐⭐⭐ Caching</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐ Recommendations</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐ Big Data</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn">
+    <a href="quiz.html">🎯 Practice Quiz — 50 Questions</a>
+  </div>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main-content">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="topic-badge">AWS Developer Associate — DVA-C02</div>
+    <h1>Domain 4 — Troubleshooting &amp; Optimization</h1>
+    <p class="hero-desc">Learn to monitor, debug, trace, and optimize AWS applications. This domain covers observability tools, root cause analysis, and performance tuning across all AWS services.</p>
+    <span class="importance-tag">📊 18-22% of Exam Weight &nbsp;|&nbsp; 19 Key Topics &nbsp;|&nbsp; 50 Practice Questions</span>
+  </div>
+
+  <div class="content">
+
+    <!-- WHAT THIS DOMAIN TESTS -->
+    <div class="card">
+      <h2><span class="h2-icon">🗺️</span> What Does Domain 4 Actually Test?</h2>
+      <p>Domain 4 is all about answering the question: <strong>"Something is wrong — how do you find it and fix it?"</strong> It also covers: <strong>"Everything is working — how do you make it faster and cheaper?"</strong></p>
+
+      <p>The exam will give you scenarios like:</p>
+      <ul>
+        <li>Your API is returning errors — which tools do you use to find why?</li>
+        <li>Your Lambda function is slow — what do you check and what do you change?</li>
+        <li>A user says the app is down — but AWS Console shows everything is green. How do you investigate?</li>
+        <li>Your RDS database is overloaded with read queries — what is the fix?</li>
+        <li>Someone deleted an S3 bucket at 3am — how do you find out who did it?</li>
+      </ul>
+
+      <!-- BIG PICTURE FLOW -->
+      <div class="flow-wrap">
+        <div class="flow-title">🔍 The Troubleshooting &amp; Optimization Loop</div>
+        <div class="flow-row">
+          <div class="flow-box source"><span class="box-icon">📱</span>Application Running<span class="box-label">EC2, Lambda, ECS...</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">📊</span>Emit Signals<span class="box-label">Metrics, Logs, Traces</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">👁️</span>Observe<span class="box-label">CloudWatch, X-Ray</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">🔔</span>Alert<span class="box-label">Alarms, SNS</span></div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-box output"><span class="box-icon">⚡</span>Optimize<span class="box-label">Cache, Tune, Scale</span></div>
+          <div class="flow-arrow">←</div>
+          <div class="flow-box process"><span class="box-icon">🛠️</span>Fix<span class="box-label">Code, Config, Arch</span></div>
+          <div class="flow-arrow">←</div>
+          <div class="flow-box process"><span class="box-icon">🔬</span>Root Cause<span class="box-label">Traces, Logs, Metrics</span></div>
+          <div class="flow-arrow">←</div>
+          <div class="flow-box process"><span class="box-icon">🚨</span>Investigate<span class="box-label">Dashboards, Insights</span></div>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Focus</div>
+        The exam heavily tests: (1) knowing WHICH tool to use for WHICH problem, (2) reading CloudWatch metrics/X-Ray traces to identify bottlenecks, (3) picking the RIGHT optimization strategy (cache vs scale vs tune).
+      </div>
+    </div>
+
+    <!-- THREE PILLARS OF OBSERVABILITY -->
+    <div class="card">
+      <h2><span class="h2-icon">🔭</span> The 3 Pillars of Observability — Core Framework</h2>
+      <p>Before diving into individual services, understand this core concept. Every monitoring/troubleshooting question in the exam fits into one of these three pillars:</p>
+
+      <div class="grid-3">
+        <div class="grid-item orange">
+          <h4>📊 Metrics</h4>
+          <p><strong>Numbers that change over time.</strong> Examples: CPU usage (80%), requests per second (1000 RPS), error rate (2%), latency (200ms).</p>
+          <p><strong>AWS Tool:</strong> CloudWatch Metrics</p>
+          <p><strong>Use for:</strong> Spotting trends, setting alarms, capacity planning.</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>📝 Logs</h4>
+          <p><strong>Text records of what happened.</strong> Examples: "ERROR: DB connection failed", "User login successful", "Request processed in 450ms".</p>
+          <p><strong>AWS Tool:</strong> CloudWatch Logs</p>
+          <p><strong>Use for:</strong> Debugging specific errors, understanding context, auditing.</p>
+        </div>
+        <div class="grid-item green">
+          <h4>🔗 Traces</h4>
+          <p><strong>The journey of one request through multiple services.</strong> Example: One API call going through API Gateway → Lambda → DynamoDB → SES.</p>
+          <p><strong>AWS Tool:</strong> AWS X-Ray</p>
+          <p><strong>Use for:</strong> Finding bottlenecks in distributed systems, latency analysis.</p>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <div class="callout-title">ℹ️ Why All Three Together?</div>
+        Metrics tell you <strong>something is wrong</strong>. Logs tell you <strong>what happened</strong>. Traces tell you <strong>where it slowed down</strong>. You need all three to fully troubleshoot modern applications. The exam tests this "Logs + Metrics + Traces together" concept repeatedly.
+      </div>
+    </div>
+
+    <!-- 19 TOPICS OVERVIEW -->
+    <div class="card">
+      <h2><span class="h2-icon">📚</span> All 19 Topics at a Glance</h2>
+      <p>Click any topic to go to its detailed notes page. Importance ratings reflect how often the topic appears in exam questions:</p>
+
+      <div class="topic-grid">
+        <a href="cloudwatch.html" class="topic-card five-star">
+          <div class="tc-num">Topic 01</div>
+          <div class="tc-title">☁️ Amazon CloudWatch</div>
+          <div class="tc-stars">⭐⭐⭐⭐⭐ Most Emphasized</div>
+          <div class="tc-desc">Metrics, Logs, Dashboards, Alarms, Logs Insights, Synthetics, ServiceLens, EMF — the central monitoring hub for all AWS services.</div>
+        </a>
+        <a href="xray.html" class="topic-card five-star">
+          <div class="tc-num">Topic 02</div>
+          <div class="tc-title">🔍 AWS X-Ray</div>
+          <div class="tc-stars">⭐⭐⭐⭐⭐ Critical</div>
+          <div class="tc-desc">Distributed tracing, service maps, trace analysis, annotations, sampling rules — the tool for finding bottlenecks in microservices.</div>
+        </a>
+        <a href="logging.html" class="topic-card five-star">
+          <div class="tc-num">Topic 03</div>
+          <div class="tc-title">📋 Logging &amp; Observability</div>
+          <div class="tc-stars">⭐⭐⭐⭐⭐ Critical</div>
+          <div class="tc-desc">Structured logging, centralized logging, Lambda Powertools, the three pillars of observability working together.</div>
+        </a>
+        <a href="root-cause.html" class="topic-card five-star">
+          <div class="tc-num">Topic 04</div>
+          <div class="tc-title">🔬 Root Cause Analysis</div>
+          <div class="tc-stars">⭐⭐⭐⭐⭐ Critical</div>
+          <div class="tc-desc">Debugging methodology, using CloudWatch + X-Ray + Athena together, distributed systems troubleshooting patterns.</div>
+        </a>
+        <a href="cloudtrail.html" class="topic-card five-star">
+          <div class="tc-num">Topic 05</div>
+          <div class="tc-title">📜 AWS CloudTrail</div>
+          <div class="tc-stars">⭐⭐⭐⭐⭐ Critical</div>
+          <div class="tc-desc">API activity logging, compliance auditing, tracking who did what and when across your entire AWS account.</div>
+        </a>
+        <a href="performance.html" class="topic-card five-star">
+          <div class="tc-num">Topic 06</div>
+          <div class="tc-title">⚡ Performance Optimization</div>
+          <div class="tc-stars">⭐⭐⭐⭐⭐ Critical</div>
+          <div class="tc-desc">Latency reduction, memory tuning, compute optimization, caching strategies, read scaling techniques.</div>
+        </a>
+        <a href="codeguru.html" class="topic-card five-star">
+          <div class="tc-num">Topic 07</div>
+          <div class="tc-title">🤖 Amazon CodeGuru</div>
+          <div class="tc-stars">⭐⭐⭐⭐⭐ Critical</div>
+          <div class="tc-desc">Application profiling, code recommendations, performance bottleneck detection, runtime analysis.</div>
+        </a>
+        <a href="lambda-opt.html" class="topic-card five-star">
+          <div class="tc-num">Topic 08</div>
+          <div class="tc-title">λ Lambda Optimization</div>
+          <div class="tc-stars">⭐⭐⭐⭐⭐ Critical</div>
+          <div class="tc-desc">Reserved concurrency, provisioned concurrency, burst concurrency, Lambda Power Tuning, cold starts, memory optimization.</div>
+        </a>
+        <a href="sns-sqs.html" class="topic-card four-star">
+          <div class="tc-num">Topic 09</div>
+          <div class="tc-title">📨 SNS + SQS Optimization</div>
+          <div class="tc-stars">⭐⭐⭐⭐ High Priority</div>
+          <div class="tc-desc">Fanout pattern, message filtering, subscription filter policies, optimizing event routing for complex architectures.</div>
+        </a>
+        <a href="cloudfront.html" class="topic-card four-star">
+          <div class="tc-num">Topic 10</div>
+          <div class="tc-title">🌐 Amazon CloudFront</div>
+          <div class="tc-stars">⭐⭐⭐⭐ High Priority</div>
+          <div class="tc-desc">Edge caching, low-latency delivery, TTL configuration, reducing S3 throttling, static content optimization.</div>
+        </a>
+        <a href="dynamodb-opt.html" class="topic-card four-star">
+          <div class="tc-num">Topic 11</div>
+          <div class="tc-title">🗄️ DynamoDB Optimization</div>
+          <div class="tc-stars">⭐⭐⭐⭐ High Priority</div>
+          <div class="tc-desc">DynamoDB Streams, capturing item modifications, event-driven processing, data consistency patterns.</div>
+        </a>
+        <a href="opensearch-athena-kinesis.html" class="topic-card four-star">
+          <div class="tc-num">Topic 12</div>
+          <div class="tc-title">🔎 OpenSearch / Athena / Kinesis</div>
+          <div class="tc-stars">⭐⭐⭐⭐ High Priority</div>
+          <div class="tc-desc">Log analytics tools: OpenSearch for search &amp; visualization, Athena for SQL on S3, Kinesis for real-time streaming.</div>
+        </a>
+        <a href="cw-agent.html" class="topic-card four-star">
+          <div class="tc-num">Topic 13</div>
+          <div class="tc-title">🖥️ Unified CloudWatch Agent</div>
+          <div class="tc-stars">⭐⭐⭐⭐ High Priority</div>
+          <div class="tc-desc">Collecting logs and metrics from on-premises servers and EC2 instances, configuration, IAM credentials for on-prem.</div>
+        </a>
+        <a href="apigw-monitoring.html" class="topic-card four-star">
+          <div class="tc-num">Topic 14</div>
+          <div class="tc-title">🚦 API Gateway Monitoring</div>
+          <div class="tc-stars">⭐⭐⭐⭐ High Priority</div>
+          <div class="tc-desc">Latency vs IntegrationLatency, CacheHitCount, CacheMissCount, access logs, monitoring API responsiveness.</div>
+        </a>
+        <a href="eventbridge.html" class="topic-card three-star">
+          <div class="tc-num">Topic 15</div>
+          <div class="tc-title">🎯 Amazon EventBridge</div>
+          <div class="tc-stars">⭐⭐⭐ Important</div>
+          <div class="tc-desc">Automated remediation, scheduled workflows, event-driven alerts and automated responses to AWS events.</div>
+        </a>
+        <a href="vpc-flow.html" class="topic-card three-star">
+          <div class="tc-num">Topic 16</div>
+          <div class="tc-title">🌊 VPC Flow Logs</div>
+          <div class="tc-stars">⭐⭐⭐ Important</div>
+          <div class="tc-desc">Network traffic visibility, troubleshooting connectivity issues, security group analysis, traffic patterns.</div>
+        </a>
+        <a href="elasticache.html" class="topic-card three-star">
+          <div class="tc-num">Topic 17</div>
+          <div class="tc-title">🚀 Amazon ElastiCache</div>
+          <div class="tc-stars">⭐⭐⭐ Important</div>
+          <div class="tc-desc">Redis and Memcached, caching strategies (lazy loading, write-through), improving database read performance.</div>
+        </a>
+        <a href="compute-optimizer.html" class="topic-card three-star">
+          <div class="tc-num">Topic 18</div>
+          <div class="tc-title">💡 AWS Compute Optimizer</div>
+          <div class="tc-stars">⭐⭐⭐ Important</div>
+          <div class="tc-desc">Resource recommendations for EC2, Lambda, EBS, Auto Scaling Groups — right-size your resources to cut cost and boost performance.</div>
+        </a>
+        <a href="emr.html" class="topic-card three-star">
+          <div class="tc-num">Topic 19</div>
+          <div class="tc-title">🐘 Amazon EMR</div>
+          <div class="tc-stars">⭐⭐⭐ Important</div>
+          <div class="tc-desc">Big data processing, Spark/Hadoop clusters, S3 integration for large-scale data processing and analytics.</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- KEY EXAM PATTERNS -->
+    <div class="card">
+      <h2><span class="h2-icon">🎯</span> Key Exam Patterns — What Questions Look Like</h2>
+      <p>The exam does not ask you to memorize APIs. It gives you <strong>real-world scenarios</strong> and asks which service or approach to use. Here are the most common patterns:</p>
+
+      <h3>Pattern 1 — "Log all AWS API calls"</h3>
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        Whenever a question asks about tracking <strong>who made an AWS API call</strong>, <strong>compliance audit logs</strong>, or <strong>finding who changed/deleted a resource</strong> → Answer is always <strong>AWS CloudTrail</strong>.
+      </div>
+
+      <h3>Pattern 2 — "Find a bottleneck in microservices"</h3>
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        Questions about <strong>distributed tracing</strong>, <strong>latency between services</strong>, <strong>which downstream service is slow</strong>, <strong>service maps</strong> → Answer is always <strong>AWS X-Ray</strong>.
+      </div>
+
+      <h3>Pattern 3 — "Monitor application metrics and alert"</h3>
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        Questions about <strong>dashboards</strong>, <strong>alarms</strong>, <strong>custom metrics</strong>, <strong>querying logs</strong>, <strong>monitoring KPIs</strong> → Answer is <strong>Amazon CloudWatch</strong>.
+      </div>
+
+      <h3>Pattern 4 — "Application is slow — Lambda cold starts"</h3>
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        When latency-sensitive Lambda functions have inconsistent response times (first call is slow) → Answer is <strong>Provisioned Concurrency</strong>. When you want to find the optimal memory setting → <strong>Lambda Power Tuning</strong>.
+      </div>
+
+      <h3>Pattern 5 — "On-premises server logs to CloudWatch"</h3>
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        On-prem servers cannot use IAM roles (no AWS metadata service). They need <strong>IAM user credentials</strong> + the <strong>Unified CloudWatch Agent</strong>. Not IAM roles — that's the common wrong answer.
+      </div>
+
+      <h3>Pattern 6 — "S3 throttling — too many requests"</h3>
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        When S3 is getting throttled due to many requests for the same objects → Add <strong>CloudFront</strong> in front. CloudFront caches S3 responses at the edge, reducing requests that hit S3.
+      </div>
+    </div>
+
+    <!-- DOMAIN SERVICES QUICK REFERENCE -->
+    <div class="card">
+      <h2><span class="h2-icon">🗂️</span> Quick Reference — Right Tool for the Job</h2>
+
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead>
+            <tr><th>Problem/Need</th><th>Right Tool</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Track API calls / find who deleted resource</td><td><strong>AWS CloudTrail</strong></td><td>Logs every AWS API call with actor &amp; timestamp</td></tr>
+            <tr><td>Monitor CPU, memory, request count</td><td><strong>CloudWatch Metrics</strong></td><td>Numerical time-series data</td></tr>
+            <tr><td>Search application error messages</td><td><strong>CloudWatch Logs / Logs Insights</strong></td><td>Store and query log text</td></tr>
+            <tr><td>Find which microservice is causing latency</td><td><strong>AWS X-Ray</strong></td><td>Distributed tracing + service maps</td></tr>
+            <tr><td>Get alerted when error rate &gt; 5%</td><td><strong>CloudWatch Alarm + SNS</strong></td><td>Threshold-based alerting</td></tr>
+            <tr><td>Test API endpoint every 5 minutes</td><td><strong>CloudWatch Synthetics</strong></td><td>Scheduled canary scripts</td></tr>
+            <tr><td>Profile which code line uses most CPU</td><td><strong>Amazon CodeGuru Profiler</strong></td><td>Runtime performance profiling</td></tr>
+            <tr><td>Eliminate Lambda cold starts</td><td><strong>Provisioned Concurrency</strong></td><td>Pre-warms Lambda environments</td></tr>
+            <tr><td>Find optimal Lambda memory setting</td><td><strong>Lambda Power Tuning</strong></td><td>Tests multiple memory configs</td></tr>
+            <tr><td>Cache database reads</td><td><strong>ElastiCache (Redis/Memcached)</strong></td><td>In-memory caching layer</td></tr>
+            <tr><td>Reduce S3 load / serve globally fast</td><td><strong>CloudFront</strong></td><td>Edge caching CDN</td></tr>
+            <tr><td>Query 1TB of logs in S3 with SQL</td><td><strong>Amazon Athena</strong></td><td>Serverless SQL on S3</td></tr>
+            <tr><td>Search and visualize logs</td><td><strong>Amazon OpenSearch</strong></td><td>Full-text search + Kibana dashboards</td></tr>
+            <tr><td>Real-time streaming data ingestion</td><td><strong>Amazon Kinesis</strong></td><td>High-throughput real-time streams</td></tr>
+            <tr><td>Collect logs from on-prem servers</td><td><strong>Unified CloudWatch Agent + IAM User</strong></td><td>Agent + credentials for non-AWS servers</td></tr>
+            <tr><td>React to DynamoDB table changes</td><td><strong>DynamoDB Streams + Lambda</strong></td><td>Event-driven change processing</td></tr>
+            <tr><td>Right-size EC2 / Lambda resources</td><td><strong>AWS Compute Optimizer</strong></td><td>ML-powered recommendations</td></tr>
+            <tr><td>Route messages to specific SQS queues</td><td><strong>SNS Subscription Filter Policies</strong></td><td>Filter by message attributes</td></tr>
+            <tr><td>Troubleshoot network connectivity</td><td><strong>VPC Flow Logs</strong></td><td>IP traffic accept/reject records</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- HOW TO USE THESE NOTES -->
+    <div class="card">
+      <h2><span class="h2-icon">📖</span> How to Use These Notes</h2>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Start with the ⭐⭐⭐⭐⭐ topics</h4>
+            <p>CloudWatch and X-Ray together make up the biggest chunk of Domain 4. Cover these first. They also appear in other domains.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Learn the flow diagrams</h4>
+            <p>Each topic has flow diagrams showing how data moves. Understanding these flows helps you answer scenario questions without memorizing every detail.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Pay attention to Exam Tip callouts</h4>
+            <p>Orange callout boxes (🎯 Exam Tip) highlight things the exam specifically tests. These are the "gotcha" moments that separate pass from fail.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Do the 50-question practice quiz last</h4>
+            <p>After reading all topics, take the quiz. The quiz covers all 19 topics with scenario-based questions — the same style as the real exam.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- PAGE NAV -->
+  <div class="page-nav">
+    <span style="color: #999; font-size: 14px;">Start with Topic 1 →</span>
+    <a href="cloudwatch.html" class="nav-btn next">Topic 1: Amazon CloudWatch ⭐⭐⭐⭐⭐ →</a>
+  </div>
+
+</main>
+</body>
+</html>

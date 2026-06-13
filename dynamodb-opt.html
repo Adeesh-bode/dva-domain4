@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DynamoDB Optimization | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html" class="active"><span class="topic-name">11. DynamoDB Optimization</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 11</div>
+    <div class="topic-badge">⭐⭐⭐⭐ High Priority</div>
+    <h1>🗄️ DynamoDB Optimization</h1>
+    <p class="hero-desc">DynamoDB is AWS's fully managed NoSQL database. For optimization in Domain 4, the key topic is DynamoDB Streams — which captures every change to your table in real time and enables powerful event-driven patterns.</p>
+    <span class="importance-tag">🔑 Covers: DynamoDB Streams · Event-Driven Processing · Data Consistency · Change Capture</span>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2><span class="h2-icon">🌊</span> DynamoDB Streams — Capture Every Change</h2>
+      <p>DynamoDB Streams is a feature that captures a time-ordered sequence of every item-level modification (insert, update, delete) that happens in a DynamoDB table. Each change creates a "stream record" that describes what changed.</p>
+
+      <div class="term-def">
+        <div class="term-name">DynamoDB Streams</div>
+        <div class="term-meaning">A time-ordered log of every write operation on your DynamoDB table. Like a "transaction log" for your database. Stream records contain information about what was changed, and optionally the before/after values of the item. Stream records are retained for 24 hours and consumed by downstream processors (usually Lambda).</div>
+      </div>
+
+      <div class="flow-wrap">
+        <div class="flow-title">DynamoDB Streams — How Data Flows</div>
+        <div class="flow-row">
+          <div class="flow-box source"><span class="box-icon">📝</span>App writes to DynamoDB<span class="box-label">PutItem, UpdateItem, DeleteItem</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">🌊</span>DynamoDB Streams<span class="box-label">Records every change (24hr retention)</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box output"><span class="box-icon">λ</span>Lambda Trigger<span class="box-label">Process each change in real-time</span></div>
+        </div>
+      </div>
+
+      <h3>📋 Stream Record View Types — What Data is Captured</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>View Type</th><th>What's in the stream record</th><th>Use when</th></tr></thead>
+          <tbody>
+            <tr><td><strong>KEYS_ONLY</strong></td><td>Only the key attributes of the modified item</td><td>You just need to know what changed, not the values</td></tr>
+            <tr><td><strong>NEW_IMAGE</strong></td><td>The entire item as it appears AFTER the modification</td><td>You want the current state of changed items</td></tr>
+            <tr><td><strong>OLD_IMAGE</strong></td><td>The entire item as it appeared BEFORE the modification</td><td>You want to know what was deleted/overwritten</td></tr>
+            <tr><td><strong>NEW_AND_OLD_IMAGES</strong></td><td>Both the old and new versions of the item</td><td>You want to compute what changed (diff the before/after)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>🎯 Use Cases for DynamoDB Streams</h3>
+      <div class="grid-2">
+        <div class="grid-item orange">
+          <h4>📧 Downstream Notifications</h4>
+          <p>When a new order is added to DynamoDB → Stream → Lambda → Send confirmation email via SES. Lambda is triggered automatically on every new item.</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>🔍 Search Index Sync</h4>
+          <p>Keep an OpenSearch index in sync with DynamoDB. Every change to DynamoDB → Stream → Lambda → Update OpenSearch. Users can then search DynamoDB data using full-text search.</p>
+        </div>
+        <div class="grid-item green">
+          <h4>📊 Aggregation and Analytics</h4>
+          <p>Compute aggregates as data changes. Example: when items are inserted, update a running total. Maintains a separate "summary table" that's always up to date.</p>
+        </div>
+        <div class="grid-item purple">
+          <h4>🔄 Cross-Region Replication</h4>
+          <p>Stream changes → Lambda → Write to DynamoDB in another region. Keep two tables in sync. (Today, Global Tables do this automatically — but streams enable custom replication logic.)</p>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Critical Exam Pattern</div>
+        <strong>Scenario:</strong> "Events from a DynamoDB table are being missed or users report that notifications are not always sent when table items are updated."<br>
+        <strong>Answer:</strong> Enable <strong>DynamoDB Streams</strong> + Lambda trigger. Streams capture EVERY modification reliably and trigger Lambda for each change. The trigger ensures zero missed events (unlike polling).<br><br>
+        "Missing updates/events" from DynamoDB → the answer is DynamoDB Streams.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">⚡</span> DynamoDB DAX — In-Memory Caching</h2>
+      <div class="term-def">
+        <div class="term-name">DynamoDB Accelerator (DAX)</div>
+        <div class="term-meaning">A fully managed, in-memory cache specifically built for DynamoDB. DAX sits in front of DynamoDB and caches GetItem and Query responses. Without DAX, reads take milliseconds. With DAX, reads take microseconds (100-1000x faster). DAX is DynamoDB-specific — you use the DAX SDK instead of DynamoDB SDK, but the API is compatible.</div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h4>🗄️ DynamoDB Direct (Reads)</h4>
+          <ul>
+            <li>Single-digit milliseconds per read</li>
+            <li>Scales to millions of requests/sec but has cost at scale</li>
+            <li>Every read hits the DynamoDB storage nodes</li>
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h4>⚡ DynamoDB + DAX (Reads)</h4>
+          <ul>
+            <li>Microseconds per cached read</li>
+            <li>Reduces DynamoDB read traffic by 90%+</li>
+            <li>Ideal for read-heavy, repetitive access patterns (gaming leaderboards, product catalog)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Data Consistency with Streams</h3>
+      <p>DynamoDB Streams provides <strong>at-least-once delivery</strong> — each stream record is delivered to consumers at least once. Your Lambda function must be <strong>idempotent</strong> (handle the same record twice without side effects).</p>
+
+      <div class="term-def">
+        <div class="term-name">Idempotent</div>
+        <div class="term-meaning">An operation that produces the same result regardless of how many times it's called with the same input. Example: setting a value to 5 is idempotent (calling it twice still results in 5). Incrementing by 1 is NOT idempotent (calling it twice results in +2). Your Lambda handlers that process stream records should be idempotent to handle duplicate delivery safely.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="cloudfront.html" class="nav-btn">← Amazon CloudFront</a>
+    <a href="opensearch-athena-kinesis.html" class="nav-btn next">Topic 12: OpenSearch / Athena / Kinesis →</a>
+  </div>
+</main>
+</body>
+</html>

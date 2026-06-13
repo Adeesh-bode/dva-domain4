@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VPC Flow Logs | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html" class="active"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 16</div>
+    <div class="topic-badge">⭐⭐⭐ Network Troubleshooting</div>
+    <h1>🌊 VPC Flow Logs</h1>
+    <p class="hero-desc">VPC Flow Logs capture information about IP traffic going to and from network interfaces in your VPC. They're the primary tool for troubleshooting network connectivity issues in AWS.</p>
+    <span class="importance-tag">🔑 Covers: What Flow Logs Capture · Log Format · Network Troubleshooting · Security Analysis</span>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2><span class="h2-icon">🌊</span> What are VPC Flow Logs?</h2>
+      <div class="term-def">
+        <div class="term-name">VPC Flow Logs</div>
+        <div class="term-meaning">A feature that captures metadata about IP traffic flowing through your VPC network interfaces. For every connection attempt, it records: source IP, destination IP, source port, destination port, protocol, bytes transferred, packets, and whether the traffic was ACCEPTED or REJECTED. Think of it like a security camera for your network — it records all traffic at the IP level.</div>
+      </div>
+
+      <h3>📊 Flow Log Record Format</h3>
+      <div class="code-block">
+        <span class="code-lang">VPC Flow Log Record</span>
+<span class="cm"># Fields: version accountid interfaceid srcaddr dstaddr srcport dstport protocol packets bytes start end action logstatus</span>
+2 123456789012 eni-abc12345 10.0.1.5 10.0.2.10 49322 443 6 10 4800 1620000000 1620000060 ACCEPT OK
+2 123456789012 eni-abc12345 10.0.1.5 10.0.3.20 52741 3306 6 0 0 1620000000 1620000060 REJECT OK
+
+<span class="cm"># First record: EC2 instance (10.0.1.5) connected to 10.0.2.10:443 (HTTPS) — ACCEPTED</span>
+<span class="cm"># Second record: EC2 instance tried to connect to 10.0.3.20:3306 (MySQL) — REJECTED by security group/NACL</span>
+      </div>
+
+      <h3>🎯 Key Use Cases</h3>
+      <div class="grid-3">
+        <div class="grid-item orange">
+          <h4>🔧 Connectivity Troubleshooting</h4>
+          <p>"Why can't EC2 instance A reach RDS instance B?" → Look for REJECT records between their IPs. Tells you a security group or NACL is blocking the traffic.</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>🔐 Security Analysis</h4>
+          <p>Detect port scanning, unusual connection patterns, data exfiltration (large outbound traffic), access from unexpected IPs.</p>
+        </div>
+        <div class="grid-item green">
+          <h4>📊 Traffic Analysis</h4>
+          <p>Understand traffic patterns, find top talkers, identify bandwidth consumption. Useful for capacity planning and cost optimization.</p>
+        </div>
+      </div>
+
+      <h3>📍 Where to Enable Flow Logs</h3>
+      <ul>
+        <li><strong>VPC level:</strong> Captures traffic for all interfaces in the VPC</li>
+        <li><strong>Subnet level:</strong> Captures traffic for all interfaces in the subnet</li>
+        <li><strong>Network Interface level:</strong> Captures traffic for one specific ENI</li>
+      </ul>
+
+      <h3>💾 Where Do Flow Logs Go?</h3>
+      <ul>
+        <li><strong>CloudWatch Logs:</strong> For real-time analysis with Logs Insights queries</li>
+        <li><strong>S3 bucket:</strong> For long-term storage + Athena SQL queries</li>
+        <li><strong>Kinesis Data Firehose:</strong> For real-time streaming to OpenSearch or other destinations</li>
+      </ul>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        VPC Flow Logs answer NETWORK questions: "Why is EC2 not reaching database?", "Is traffic being blocked?", "What IP addresses are connecting to my server?". They do NOT show the application payload (no HTTP headers, no request body) — just IP-level metadata (source/dest IP, port, protocol, accept/reject). For application-level issues, use CloudWatch Logs.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="eventbridge.html" class="nav-btn">← Amazon EventBridge</a>
+    <a href="elasticache.html" class="nav-btn next">Topic 17: Amazon ElastiCache →</a>
+  </div>
+</main>
+</body>
+</html>

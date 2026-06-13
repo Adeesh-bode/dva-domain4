@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Root Cause Analysis | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html" class="active"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 4</div>
+    <div class="topic-badge">⭐⭐⭐⭐⭐ Strongest Conceptual Theme</div>
+    <h1>🔬 Root Cause Analysis</h1>
+    <p class="hero-desc">Root Cause Analysis (RCA) is the process of finding the actual underlying reason a problem occurred — not just fixing the symptom. In AWS distributed systems, this requires a systematic approach using multiple tools together.</p>
+    <span class="importance-tag">🔑 Covers: RCA Process · Tool Selection · Distributed Debugging · Log/Metric/Trace Analysis</span>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2><span class="h2-icon">🎯</span> What is Root Cause Analysis?</h2>
+      <p>When your application has a problem, there are usually two things happening:</p>
+      <ul>
+        <li><strong>Symptom:</strong> What users see — "The checkout button doesn't work" or "API returns 500"</li>
+        <li><strong>Root Cause:</strong> The actual underlying issue — "The DynamoDB table hit its write throughput limit because a batch job ran at the same time as peak traffic"</li>
+      </ul>
+      <p>Fixing the symptom without finding the root cause means the problem will happen again. RCA finds the real reason so you can fix it permanently.</p>
+
+      <h3>🔄 The RCA Process for AWS Applications</h3>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Detect — Know Something is Wrong</h4>
+            <p>CloudWatch Alarm fires → SNS notification → You receive an alert. Or a user reports an issue. Start by confirming the problem is real and understanding its scope (affecting all users? One region? Since when?).</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Triage — Assess Severity and Scope</h4>
+            <p>Check CloudWatch Dashboards. Are error rates spiking? Is latency high? Which services are affected? How many users? This helps prioritize and focus investigation.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Isolate — Narrow Down the Source</h4>
+            <p>Use X-Ray Service Map to see which service in the chain has elevated error rate or latency. This narrows the investigation from "somewhere in my 10 services" to "specifically the DynamoDB calls from OrderLambda".</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Investigate — Read the Evidence</h4>
+            <p>Once isolated, look at specific X-Ray traces for that service. Read the CloudWatch Logs for that time period. Use CloudWatch Logs Insights to search for patterns. Look at the specific error messages.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h4>Identify Root Cause — Find the Why</h4>
+            <p>The logs say "ProvisionedThroughputExceededException". The DynamoDB table is throttling. The root cause is: write capacity too low for peak traffic. Now you can fix it properly (increase capacity or add DAX caching).</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <h4>Fix and Prevent — Resolve and Monitor</h4>
+            <p>Apply the fix. Monitor that the problem is resolved. Update alarms to catch this earlier next time. Document the incident.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">🛠️</span> AWS Tools for Root Cause Analysis</h2>
+
+      <h3>When to Use Which Tool</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Problem Type</th><th>Primary Tool</th><th>How It Helps</th></tr></thead>
+          <tbody>
+            <tr><td>Which service is slow in a multi-service request?</td><td><strong>AWS X-Ray</strong></td><td>Service map + trace timeline shows per-service latency</td></tr>
+            <tr><td>What error message did my application log?</td><td><strong>CloudWatch Logs Insights</strong></td><td>Query log text to find specific error messages</td></tr>
+            <tr><td>When did the problem start? Is it getting better?</td><td><strong>CloudWatch Metrics + Dashboards</strong></td><td>Time-series graphs show trends over time</td></tr>
+            <tr><td>Who made a change to AWS resources that caused the issue?</td><td><strong>AWS CloudTrail</strong></td><td>API activity logs show who did what and when</td></tr>
+            <tr><td>Why can't service A reach service B via network?</td><td><strong>VPC Flow Logs</strong></td><td>Shows ACCEPT/REJECT for each network connection</td></tr>
+            <tr><td>Query 3 months of access logs stored in S3</td><td><strong>Amazon Athena</strong></td><td>Run SQL queries directly on S3 files</td></tr>
+            <tr><td>Full-text search through all logs, with rich UI</td><td><strong>Amazon OpenSearch</strong></td><td>Elasticsearch-based log search and Kibana dashboards</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>🔧 The RCA Toolkit — Used Together</h3>
+      <div class="arch-diagram">
+        <div class="arch-label">RCA Workflow — Using Multiple Tools Together</div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">🔔</span><span class="arch-name">CloudWatch Alarm</span><span class="arch-desc">Step 1: Detect the problem</span></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box"><span class="arch-icon">📊</span><span class="arch-name">CW Metrics</span><span class="arch-desc">Step 2: See the scope</span></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box"><span class="arch-icon">🗺️</span><span class="arch-name">X-Ray Service Map</span><span class="arch-desc">Step 3: Find the service</span></div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">🔍</span><span class="arch-name">X-Ray Trace</span><span class="arch-desc">Step 4: Drill into request</span></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box"><span class="arch-icon">📝</span><span class="arch-name">CW Logs Insights</span><span class="arch-desc">Step 5: Read error details</span></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box"><span class="arch-icon">📜</span><span class="arch-name">CloudTrail</span><span class="arch-desc">Step 6: Check recent changes</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">🌐</span> Distributed Systems Troubleshooting Patterns</h2>
+      <p>Modern apps on AWS are distributed — the same user request touches multiple services. Debugging requires different approaches than single-server debugging.</p>
+
+      <h3>🔑 Pattern 1 — Correlation IDs (Trace Propagation)</h3>
+      <p>The most important pattern: <strong>every log entry from every service for the same user request must share a unique Correlation ID</strong>. This lets you search across all services at once.</p>
+      <div class="callout tip">
+        <div class="callout-title">💡 Implementation Tip</div>
+        Use the X-Ray Trace ID as your correlation ID. Pass it in HTTP headers between services. Include it in every log entry. Then you can search both X-Ray traces and CloudWatch Logs with the same ID.
+      </div>
+
+      <h3>🔑 Pattern 2 — Centralized Log Aggregation</h3>
+      <p>All services log to CloudWatch Logs. Use subscription filters to stream logs to OpenSearch or Kinesis for more advanced analysis. Export to S3 for long-term archival + Athena for SQL queries.</p>
+
+      <h3>🔑 Pattern 3 — Metric-Driven Debugging</h3>
+      <p>When something breaks, first look at metrics to understand the scope and timing. Then use logs and traces for the "why". Don't start debugging individual requests if you don't know the overall picture yet.</p>
+
+      <div class="callout example">
+        <div class="callout-title">📌 Example — Complete RCA Scenario</div>
+        <strong>Alert:</strong> CloudWatch Alarm fires — API 5XX error rate jumped from 0.1% to 15%.<br><br>
+        <strong>Step 1 — Metrics:</strong> CloudWatch dashboard shows: errors started at 14:32, Lambda errors = high, RDS errors = none.<br><br>
+        <strong>Step 2 — X-Ray:</strong> Service Map shows Lambda → DynamoDB has 80% fault rate. Drill into traces: see "ProvisionedThroughputExceededException" in DynamoDB subsegment.<br><br>
+        <strong>Step 3 — Logs:</strong> CloudWatch Logs Insights: <code>filter @message like /Throughput/</code> → confirms it started at exactly 14:32.<br><br>
+        <strong>Step 4 — CloudTrail:</strong> Check what changed at 14:32 → Found: batch import job was triggered at 14:30, consuming all DynamoDB write capacity.<br><br>
+        <strong>Root Cause:</strong> Batch import job and peak user traffic ran simultaneously, exhausting DynamoDB write capacity.<br>
+        <strong>Fix:</strong> Schedule batch jobs during off-peak hours. Switch DynamoDB to on-demand mode or increase WCU.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="logging.html" class="nav-btn">← Logging &amp; Observability</a>
+    <a href="cloudtrail.html" class="nav-btn next">Topic 5: AWS CloudTrail →</a>
+  </div>
+</main>
+</body>
+</html>

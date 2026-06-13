@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS CloudTrail | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html" class="active"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 5</div>
+    <div class="topic-badge">⭐⭐⭐⭐⭐ Critical — "Log all AWS API calls"</div>
+    <h1>📜 AWS CloudTrail</h1>
+    <p class="hero-desc">CloudTrail records every API call made to AWS — who called it, when, from where, and what they changed. It's the audit log for your entire AWS account. Essential for compliance, security investigations, and change tracking.</p>
+    <span class="importance-tag">🔑 Covers: API Activity Logging · Event Types · Compliance · Trails · CloudTrail Insights</span>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2><span class="h2-icon">📜</span> What is CloudTrail? — The AWS Audit Log</h2>
+      <p>Every action in AWS is made through an API call — whether you click in the console, run the CLI, or use the SDK. <strong>CloudTrail records all of these calls.</strong></p>
+
+      <div class="callout example">
+        <div class="callout-title">📌 Analogy</div>
+        Think of CloudTrail as the security camera footage for your AWS account. It records who walked in, what they touched, what they changed, and when. If something goes missing or changes unexpectedly, you rewind the footage (CloudTrail logs) to see what happened.
+      </div>
+
+      <h3>🎯 Key Use Cases</h3>
+      <div class="grid-3">
+        <div class="grid-item orange">
+          <h4>🕵️ Security Investigations</h4>
+          <p>Someone deleted a production database. Who did it? CloudTrail shows: IAM user "john-dev" called DeleteDBInstance at 3am from IP 192.168.1.100.</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>📋 Compliance Auditing</h4>
+          <p>Prove to auditors that access controls work. Show that only authorized users accessed sensitive data. Generate audit reports covering months/years.</p>
+        </div>
+        <div class="grid-item green">
+          <h4>🔧 Change Tracking</h4>
+          <p>App broke after deployment. What changed? CloudTrail shows what Lambda configurations, IAM policies, or security groups were modified and when.</p>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 #1 Exam Rule for CloudTrail</div>
+        If the question mentions ANY of these words: <strong>"API calls", "who deleted/changed", "audit log", "compliance", "security investigation", "track AWS resource access"</strong> → The answer is <strong>AWS CloudTrail</strong>. Not CloudWatch, not X-Ray, not VPC Flow Logs.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">📊</span> CloudTrail Event Types — Three Kinds of Records</h2>
+
+      <div class="grid-3">
+        <div class="grid-item orange">
+          <h4>🔑 Management Events</h4>
+          <p><strong>What:</strong> API calls that configure/manage AWS resources.</p>
+          <p><strong>Examples:</strong> CreateS3Bucket, TerminateInstances, CreateSecurityGroup, UpdateFunction, PutRolePolicy, ConsoleLogin</p>
+          <p><strong>Enabled by default:</strong> YES — free for first trail</p>
+          <p><strong>Also called:</strong> Control plane operations</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>📁 Data Events</h4>
+          <p><strong>What:</strong> API calls that read/write actual data inside resources.</p>
+          <p><strong>Examples:</strong> S3 GetObject, PutObject, DeleteObject; Lambda InvokeFunction; DynamoDB GetItem, PutItem</p>
+          <p><strong>Enabled by default:</strong> NO — must enable explicitly, costs extra</p>
+          <p><strong>Also called:</strong> Data plane operations</p>
+        </div>
+        <div class="grid-item green">
+          <h4>💡 Insights Events</h4>
+          <p><strong>What:</strong> Automatically detected unusual API activity patterns.</p>
+          <p><strong>Examples:</strong> Sudden 100x spike in TerminateInstances calls, unusual IAM API usage pattern, unexpected resource creation bursts</p>
+          <p><strong>Enabled by default:</strong> NO — opt-in feature</p>
+          <p><strong>Use for:</strong> Automatic anomaly detection without setting thresholds</p>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Critical Exam Distinction</div>
+        <strong>Management Events</strong> = "What happened to my AWS infrastructure" (who created/deleted/changed resources)<br>
+        <strong>Data Events</strong> = "What happened to my data" (who read/wrote S3 objects, who invoked Lambda)<br><br>
+        Exam scenario: "Log every time someone reads a file from S3 bucket X" → Enable <strong>S3 Data Events</strong> for that bucket.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">⚙️</span> Trails — Long-Term CloudTrail Storage</h2>
+      <p>By default, CloudTrail shows events for the last <strong>90 days</strong> in the Event History (free, no trail needed). For longer retention, you create a <strong>Trail</strong>.</p>
+
+      <div class="term-def">
+        <div class="term-name">Trail</div>
+        <div class="term-meaning">A configuration that tells CloudTrail to continuously deliver event records to an S3 bucket (and optionally to CloudWatch Logs). A trail is how you get long-term retention beyond 90 days, enable advanced search, and integrate with other tools.</div>
+      </div>
+
+      <h3>📋 Trail Configuration Options</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Setting</th><th>Options</th><th>Recommendation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Scope</strong></td><td>Single region or All regions</td><td>Always use All regions to catch global API calls</td></tr>
+            <tr><td><strong>Storage</strong></td><td>S3 bucket (required)</td><td>Enable S3 server-side encryption (SSE-KMS)</td></tr>
+            <tr><td><strong>CloudWatch Logs</strong></td><td>Optional — send to a CW Log Group</td><td>Enable for real-time alerting on specific API calls</td></tr>
+            <tr><td><strong>SNS Notifications</strong></td><td>Optional — notify on new log files</td><td>Useful for triggering automated processing</td></tr>
+            <tr><td><strong>Log File Validation</strong></td><td>Enable/disable</td><td>Always enable — ensures log files haven't been tampered with</td></tr>
+            <tr><td><strong>Organization Trail</strong></td><td>Apply to all accounts in AWS Org</td><td>Use for multi-account logging from one central trail</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Best Practice — Enable CloudWatch Logs Integration</div>
+        Send CloudTrail events to CloudWatch Logs → Create Metric Filters on specific API calls → Create Alarms that fire when those calls happen.<br>
+        Example alarm: Alert whenever someone calls <code>DeleteTrail</code> or <code>StopLogging</code> — someone might be trying to hide their tracks!
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">📋</span> What a CloudTrail Event Record Looks Like</h2>
+      <p>Each event is a JSON object containing complete details about the API call:</p>
+
+      <div class="code-block">
+        <span class="code-lang">JSON — CloudTrail Event Record (simplified)</span>
+{
+  <span class="cp">"eventVersion"</span>: <span class="cs">"1.08"</span>,
+  <span class="cp">"userIdentity"</span>: {              <span class="cm">// WHO made the call</span>
+    <span class="cp">"type"</span>: <span class="cs">"IAMUser"</span>,
+    <span class="cp">"userName"</span>: <span class="cs">"john-developer"</span>,
+    <span class="cp">"arn"</span>: <span class="cs">"arn:aws:iam::123456789:user/john-developer"</span>
+  },
+  <span class="cp">"eventTime"</span>: <span class="cs">"2024-01-15T03:22:15Z"</span>,    <span class="cm">// WHEN</span>
+  <span class="cp">"eventSource"</span>: <span class="cs">"s3.amazonaws.com"</span>,          <span class="cm">// Which AWS service</span>
+  <span class="cp">"eventName"</span>: <span class="cs">"DeleteBucket"</span>,               <span class="cm">// WHAT was called</span>
+  <span class="cp">"awsRegion"</span>: <span class="cs">"us-east-1"</span>,
+  <span class="cp">"sourceIPAddress"</span>: <span class="cs">"203.0.113.195"</span>,       <span class="cm">// FROM WHERE</span>
+  <span class="cp">"userAgent"</span>: <span class="cs">"aws-cli/2.11.0"</span>,
+  <span class="cp">"requestParameters"</span>: {           <span class="cm">// WHAT parameters</span>
+    <span class="cp">"bucketName"</span>: <span class="cs">"my-production-data"</span>
+  },
+  <span class="cp">"responseElements"</span>: <span class="ck">null</span>,
+  <span class="cp">"errorCode"</span>: <span class="ck">null</span>,               <span class="cm">// if null = success</span>
+  <span class="cp">"errorMessage"</span>: <span class="ck">null</span>
+}
+      </div>
+
+      <p>Every event tells you: <strong>Who? When? What? Where from? Which service? Parameters?</strong></p>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">💡</span> CloudTrail Insights — Automatic Anomaly Detection</h2>
+      <p>CloudTrail Insights watches your <strong>write API call rates</strong> over time and learns what "normal" looks like. When it detects an unusual spike or unusual pattern, it creates an Insights event and notifies you.</p>
+
+      <div class="callout example">
+        <div class="callout-title">📌 Example Scenarios CloudTrail Insights Catches</div>
+        <ul>
+          <li>Normally your account creates 2 EC2 instances per day. Suddenly 200 are created in 10 minutes. (Possible: compromised credentials being used for crypto mining)</li>
+          <li>Normally 0 security groups are deleted per week. Suddenly 50 are deleted. (Possible: automated attack or misconfigured script)</li>
+          <li>IAM CreateAccessKey is called 5x more than normal. (Possible: someone is creating backdoor access keys)</li>
+        </ul>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip — CloudTrail vs CloudWatch</div>
+        <strong>CloudTrail</strong> = records "who made API calls to AWS" (control plane). It's about AWS infrastructure operations.<br>
+        <strong>CloudWatch Logs</strong> = records "what happened inside your application" (application plane).<br>
+        <strong>Do NOT confuse them!</strong> If question asks "track who deleted Lambda function" → CloudTrail. If "track application errors" → CloudWatch Logs.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="root-cause.html" class="nav-btn">← Root Cause Analysis</a>
+    <a href="performance.html" class="nav-btn next">Topic 6: Performance Optimization →</a>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lambda Optimization | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html" class="active"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 8</div>
+    <div class="topic-badge">⭐⭐⭐⭐⭐ Heavily Tested</div>
+    <h1>λ Lambda Optimization</h1>
+    <p class="hero-desc">Lambda has unique optimization knobs — concurrency types, memory settings, cold starts, and automated tuning tools. Understanding these well is essential for both the exam and real-world serverless applications.</p>
+    <span class="importance-tag">🔑 Covers: Cold Starts · Concurrency Types · Provisioned Concurrency · Power Tuning · Memory Optimization</span>
+  </div>
+
+  <div class="content">
+
+    <!-- COLD STARTS -->
+    <div class="card">
+      <h2><span class="h2-icon">❄️</span> Cold Starts — The #1 Lambda Latency Problem</h2>
+      <p>When a Lambda function is invoked, AWS needs to set up an execution environment. If there's an existing warm environment available, the function starts immediately. If not, AWS must create a new one — this is a <strong>cold start</strong>.</p>
+
+      <div class="flow-wrap">
+        <div class="flow-title">Cold Start vs Warm Invocation — What Happens</div>
+        <div class="flow-row">
+          <div class="flow-box source"><span class="box-icon">📨</span>Request Arrives</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">🔍</span>Find warm env?</div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-box output"><span class="box-icon">✅</span>YES — Warm<span class="box-label">Skip to handler — fast!</span></div>
+          <div class="flow-arrow" style="opacity:0.3">|</div>
+          <div class="flow-box source"><span class="box-icon">❌</span>NO — Cold Start</div>
+        </div>
+        <div class="flow-row">
+          <div style="text-align:center; color:#ff9900; padding: 0 10px;"></div>
+          <div class="flow-box process"><span class="box-icon">📥</span>Download code<span class="box-label">50–500ms</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">🔧</span>Init runtime<span class="box-label">Python/Node/Java</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">🏗️</span>Run init code<span class="box-label">Your module-level code</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box output"><span class="box-icon">▶️</span>Run handler</div>
+        </div>
+      </div>
+
+      <h3>⏱️ Cold Start Duration by Runtime</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Runtime</th><th>Typical Cold Start</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Python</td><td>50–300ms</td><td>Fast — interpreted, minimal JVM-like initialization</td></tr>
+            <tr><td>Node.js</td><td>50–300ms</td><td>Fast — similar to Python</td></tr>
+            <tr><td>Java</td><td>500ms–3 seconds</td><td>Slow — JVM startup is heavy. Use GraalVM native image to reduce.</td></tr>
+            <tr><td>.NET (C#)</td><td>400ms–2 seconds</td><td>Moderate — .NET CLR initialization</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>💡 Cold Start Reduction Strategies</h3>
+      <ul>
+        <li><strong>Provisioned Concurrency:</strong> Best solution — pre-initializes environments, zero cold starts (see below)</li>
+        <li><strong>Keep functions warm:</strong> Use EventBridge to ping the function every few minutes (workaround, not recommended for production)</li>
+        <li><strong>Reduce package size:</strong> Smaller deployment packages = faster download = faster cold start</li>
+        <li><strong>Use faster runtimes:</strong> Python/Node instead of Java for latency-sensitive functions</li>
+        <li><strong>Minimize init code:</strong> Move initialization code outside handler when possible (it runs once per environment)</li>
+        <li><strong>Avoid large dependencies:</strong> Only import what you need</li>
+      </ul>
+    </div>
+
+    <!-- CONCURRENCY TYPES -->
+    <div class="card">
+      <h2><span class="h2-icon">🔄</span> Lambda Concurrency — Three Types You Must Know</h2>
+      <p>Concurrency in Lambda means: how many instances of your function are running at the same time. Lambda scales horizontally — each concurrent request gets its own execution environment.</p>
+
+      <div class="term-def">
+        <div class="term-name">Account-Level Concurrency Limit</div>
+        <div class="term-meaning">By default, AWS limits each account to 1,000 concurrent Lambda executions per region. This is shared across ALL Lambda functions in the account. If one function uses all 1,000, other functions get throttled (HTTP 429 TooManyRequests). You can request an increase from AWS.</div>
+      </div>
+
+      <h3>1️⃣ Unreserved Concurrency</h3>
+      <p>The default. A function uses whatever concurrency is available from the shared account pool. No guarantees — if other functions eat up all the concurrency, this function gets throttled.</p>
+
+      <h3>2️⃣ Reserved Concurrency</h3>
+      <div class="term-def">
+        <div class="term-name">Reserved Concurrency</div>
+        <div class="term-meaning">You assign a specific maximum number of concurrent executions to ONE function. This has two effects simultaneously: (1) <strong>Guarantees</strong> that many concurrent executions are ALWAYS available for this function, and (2) <strong>Caps</strong> the function so it can NEVER exceed that number (even if the account has more concurrency available).</div>
+      </div>
+      <div class="callout example">
+        <div class="callout-title">📌 Example</div>
+        You have a critical payment Lambda and a non-critical report Lambda. By default, the report Lambda could consume all 1000 concurrency slots, causing the payment Lambda to throttle.<br><br>
+        Solution: Set Reserved Concurrency = 800 on the payment Lambda (guarantees it always has capacity) and set Reserved Concurrency = 50 on the report Lambda (caps it from consuming too much).<br><br>
+        Result: Payment Lambda always has 800 slots. Report Lambda can use at most 50. Everyone gets their share.
+      </div>
+      <p><strong>Cost:</strong> No extra charge for Reserved Concurrency — you only pay for actual function execution.</p>
+
+      <h3>3️⃣ Provisioned Concurrency</h3>
+      <div class="term-def">
+        <div class="term-name">Provisioned Concurrency</div>
+        <div class="term-meaning">Pre-initializes a specific number of Lambda execution environments. These environments are always running, fully initialized, and ready to handle requests with zero cold start latency. Think of them as Lambda functions that are always "awake" and waiting.</div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h4>✅ Provisioned Concurrency — Good for</h4>
+          <ul>
+            <li>Latency-sensitive applications (API responses, real-time processing)</li>
+            <li>Functions with heavy initialization (Java, loading large ML models)</li>
+            <li>Predictable traffic patterns (enable during business hours, disable at night)</li>
+            <li>When consistent response times are required (user-facing APIs)</li>
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h4>⚠️ Provisioned Concurrency — Watch out</h4>
+          <ul>
+            <li>You pay for provisioned concurrency even when the function isn't invoked</li>
+            <li>Cost = (provisioned count × duration × per-GB-second rate)</li>
+            <li>Not needed for batch jobs, background tasks, or tolerant of occasional latency spikes</li>
+            <li>Use Application Auto Scaling to scale provisioned concurrency up/down with traffic</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Critical Exam Distinction</div>
+        <strong>Reserved Concurrency:</strong> Controls MAX concurrent executions. Used to LIMIT a function or GUARANTEE capacity. NO extra cost. Does NOT prevent cold starts.<br><br>
+        <strong>Provisioned Concurrency:</strong> Pre-warms environments. Used to ELIMINATE cold starts. DOES cost extra (even when idle). Provides consistent low-latency responses.
+      </div>
+    </div>
+
+    <!-- BURST CONCURRENCY -->
+    <div class="card">
+      <h2><span class="h2-icon">💥</span> Burst Concurrency — How Lambda Scales</h2>
+      <p>When traffic suddenly spikes, Lambda needs to scale up quickly. But it can't scale infinitely and instantly — there are limits.</p>
+
+      <div class="term-def">
+        <div class="term-name">Burst Limit</div>
+        <div class="term-meaning">The initial maximum number of concurrent executions Lambda can reach IMMEDIATELY in response to a traffic burst. The burst limit is 3,000 (in most regions). After reaching this burst limit, Lambda can add 500 more concurrent executions per minute until it hits the account concurrency limit.</div>
+      </div>
+
+      <div class="flow-wrap">
+        <div class="flow-title">Lambda Scaling During a Traffic Burst</div>
+        <div class="flow-row">
+          <div class="flow-box source">Normal Traffic<span class="box-label">~50 concurrent</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process">Traffic Spike!<span class="box-label">10,000 requests/sec</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box output">Burst to 3,000<span class="box-label">Immediately</span></div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-box process">+500/minute<span class="box-label">Scale continues</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process">Hits 3,500<span class="box-label">After 1 minute</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box output">Hits account limit<span class="box-label">Throttling begins</span></div>
+        </div>
+      </div>
+
+      <p>If requests come in faster than Lambda can scale, excess requests are <strong>throttled</strong> (return HTTP 429). For synchronous invocations (API Gateway), the caller receives a throttle error immediately. For asynchronous invocations (SQS, SNS), Lambda retries automatically.</p>
+    </div>
+
+    <!-- LAMBDA POWER TUNING -->
+    <div class="card">
+      <h2><span class="h2-icon">⚡</span> Lambda Power Tuning — Find the Optimal Memory</h2>
+      <p>Lambda memory can be set from 128MB to 10,240MB (10GB). More memory = more CPU = faster execution. But more memory = higher per-ms cost. The optimal setting depends on your specific function. <strong>Lambda Power Tuning</strong> finds it for you automatically.</p>
+
+      <h3>🛠️ How Lambda Power Tuning Works</h3>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Deploy Power Tuning Tool</h4>
+            <p>Lambda Power Tuning is an open-source AWS Step Functions state machine. Deploy it to your account (takes 2 minutes via SAM/CloudFormation).</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Run the State Machine</h4>
+            <p>Provide your function ARN and a list of memory sizes to test (e.g., 128, 256, 512, 1024, 2048, 3008 MB). Also provide a sample event payload.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Automated Testing</h4>
+            <p>Power Tuning invokes your function multiple times at each memory configuration. It measures execution time and calculates cost (time × memory price).</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>View Results</h4>
+            <p>Returns a graph showing cost vs performance for each memory setting. You choose: optimize for speed (lowest latency), cost (cheapest), or balanced. Often more memory = faster AND cheaper because the shorter duration more than offsets the higher per-ms cost.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout example">
+        <div class="callout-title">📌 Typical Result</div>
+        <strong>Function tested:</strong> Order processing Lambda<br>
+        <strong>128MB:</strong> Takes 3400ms → costs $0.0000712 per invocation<br>
+        <strong>512MB:</strong> Takes 820ms → costs $0.0000344 per invocation ← cheaper AND faster!<br>
+        <strong>2048MB:</strong> Takes 340ms → costs $0.0000286 per invocation ← fastest and cheapest!<br>
+        <strong>Conclusion:</strong> The 128MB setting is 52% more expensive AND 10x slower. Increasing memory helps both performance and cost.
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        Lambda Power Tuning answers: "how do I find the optimal memory setting for Lambda?" and "how do I balance cost vs performance for Lambda?". It's NOT the same as Provisioned Concurrency (which eliminates cold starts). Power Tuning is about finding the best memory size; Provisioned Concurrency is about eliminating cold starts.
+      </div>
+    </div>
+
+    <!-- MEMORY AND INITIALIZATION BEST PRACTICES -->
+    <div class="card">
+      <h2><span class="h2-icon">💡</span> Lambda Best Practices — Developer Exam Focus</h2>
+
+      <h3>📦 Initialize Outside the Handler</h3>
+      <p>Code at the module level (outside the handler function) runs once when the execution environment is created — not on every invocation. Use this for expensive initialization:</p>
+
+      <div class="code-block">
+        <span class="code-lang">Python — Best Practice</span>
+<span class="ck">import</span> <span class="cv">boto3</span>
+<span class="ck">import</span> <span class="cv">json</span>
+
+<span class="cm"># ✅ GOOD — runs ONCE per execution environment (not every invocation)</span>
+<span class="cv">dynamodb</span> = boto3.<span class="cf">resource</span>(<span class="cs">'dynamodb'</span>)    <span class="cm"># create once, reuse</span>
+<span class="cv">table</span> = dynamodb.<span class="cf">Table</span>(<span class="cs">'OrdersTable'</span>)     <span class="cm"># create once, reuse</span>
+
+<span class="cm"># Load config from SSM Parameter Store once at cold start</span>
+<span class="cv">ssm</span> = boto3.<span class="cf">client</span>(<span class="cs">'ssm'</span>)
+<span class="cv">config</span> = json.<span class="cf">loads</span>(ssm.<span class="cf">get_parameter</span>(
+    Name=<span class="cs">'/myapp/config'</span>
+)[<span class="cs">'Parameter'</span>][<span class="cs">'Value'</span>])
+
+<span class="ck">def</span> <span class="cf">lambda_handler</span>(<span class="cv">event</span>, <span class="cv">context</span>):
+    <span class="cm"># ✅ table and config already initialized — no setup cost here!</span>
+    <span class="cv">response</span> = table.<span class="cf">get_item</span>(Key={<span class="cs">'orderId'</span>: event[<span class="cs">'orderId'</span>]})
+    <span class="ck">return</span> <span class="cv">response</span>
+
+<span class="cm"># ❌ BAD — this creates DynamoDB client on EVERY invocation</span>
+<span class="ck">def</span> <span class="cf">lambda_handler_bad</span>(<span class="cv">event</span>, <span class="cv">context</span>):
+    <span class="cv">dynamodb</span> = boto3.<span class="cf">resource</span>(<span class="cs">'dynamodb'</span>)    <span class="cm"># expensive! runs every time</span>
+    <span class="cv">table</span> = dynamodb.<span class="cf">Table</span>(<span class="cs">'OrdersTable'</span>)
+    <span class="cv">response</span> = table.<span class="cf">get_item</span>(Key={<span class="cs">'orderId'</span>: event[<span class="cs">'orderId'</span>]})
+    <span class="ck">return</span> <span class="cv">response</span>
+      </div>
+
+      <h3>🔑 Key Lambda Optimization Tips</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Optimization</th><th>What to Do</th><th>Benefit</th></tr></thead>
+          <tbody>
+            <tr><td>SDK client initialization</td><td>Move outside handler (module level)</td><td>Reused across invocations → saves 50-200ms</td></tr>
+            <tr><td>Database connections</td><td>Use RDS Proxy for connection pooling</td><td>Prevents connection exhaustion during Lambda scaling</td></tr>
+            <tr><td>Package size</td><td>Only bundle required libraries, use Lambda Layers for common deps</td><td>Faster cold starts (less to download)</td></tr>
+            <tr><td>Memory size</td><td>Use Lambda Power Tuning to find optimal</td><td>Can reduce both cost and latency simultaneously</td></tr>
+            <tr><td>Cold starts (critical workloads)</td><td>Enable Provisioned Concurrency</td><td>Zero cold start latency</td></tr>
+            <tr><td>Timeout</td><td>Set appropriate timeout (not too long)</td><td>Faster failure detection, cost control</td></tr>
+            <tr><td>Concurrent scale protection</td><td>Set Reserved Concurrency limits</td><td>Protects account-wide concurrency pool</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="codeguru.html" class="nav-btn">← Amazon CodeGuru</a>
+    <a href="sns-sqs.html" class="nav-btn next">Topic 9: SNS + SQS Optimization →</a>
+  </div>
+</main>
+</body>
+</html>

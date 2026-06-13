@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNS + SQS Optimization | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html" class="active"><span class="topic-name">9. SNS + SQS Optimization</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 9</div>
+    <div class="topic-badge">⭐⭐⭐⭐ Strong Emphasis in Optimization</div>
+    <h1>📨 SNS + SQS Optimization</h1>
+    <p class="hero-desc">SNS (Simple Notification Service) and SQS (Simple Queue Service) are the backbone of event-driven architectures in AWS. Understanding their combined patterns — especially the fanout pattern and message filtering — is critical for optimization.</p>
+    <span class="importance-tag">🔑 Covers: SNS Basics · SQS Basics · Fanout Pattern · Subscription Filter Policies · Event Routing</span>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2><span class="h2-icon">📣</span> SNS — Simple Notification Service</h2>
+      <div class="term-def">
+        <div class="term-name">Amazon SNS (Simple Notification Service)</div>
+        <div class="term-meaning">A pub/sub (publish/subscribe) messaging service. Publishers send messages to a <strong>Topic</strong>. All subscribers to that topic receive a copy of the message. It's a one-to-many messaging system — one message, many recipients. Think of it like an email mailing list: you send one email, everyone on the list gets it.</div>
+      </div>
+
+      <h3>📋 SNS Key Concepts</h3>
+      <div class="grid-3">
+        <div class="grid-item orange"><h4>📌 Topic</h4><p>A named endpoint that publishers send messages to. Think of it as a "channel". Example: "OrderEvents" topic receives all order-related events.</p></div>
+        <div class="grid-item blue"><h4>📡 Publisher</h4><p>Anyone who sends a message to a topic. Could be: your Lambda function, API Gateway, S3 (on object upload), CloudWatch Alarm, or your application code.</p></div>
+        <div class="grid-item green"><h4>👥 Subscriber</h4><p>Anyone who wants to receive messages from a topic. Types: SQS queue, Lambda function, HTTP/HTTPS endpoint, email, SMS, mobile push. Each gets a COPY of every message.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">📥</span> SQS — Simple Queue Service</h2>
+      <div class="term-def">
+        <div class="term-name">Amazon SQS (Simple Queue Service)</div>
+        <div class="term-meaning">A message queue service. Producers send messages to a Queue. Consumers poll the queue to receive and process messages one at a time. Unlike SNS, a message is processed by ONLY ONE consumer. It's a one-to-one system for reliable, ordered (or unordered) message processing. Think of it like a ticket queue — one person takes one ticket.</div>
+      </div>
+
+      <h3>⚙️ Key SQS Configuration</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Setting</th><th>Purpose</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Visibility Timeout</strong></td><td>How long a message is hidden from other consumers after one consumer picks it up. If the consumer doesn't delete it before timeout, the message reappears.</td><td>30 seconds</td></tr>
+            <tr><td><strong>Message Retention</strong></td><td>How long messages stay in the queue if not processed.</td><td>4 days (max 14 days)</td></tr>
+            <tr><td><strong>Dead Letter Queue (DLQ)</strong></td><td>Where messages go after failing processing N times. Lets you investigate failed messages.</td><td>Not configured</td></tr>
+            <tr><td><strong>Standard Queue</strong></td><td>At-least-once delivery, best-effort ordering, unlimited throughput.</td><td>Default type</td></tr>
+            <tr><td><strong>FIFO Queue</strong></td><td>Exactly-once processing, strict ordering, limited to 3000 msg/sec.</td><td>Optional</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">🌟</span> The SNS + SQS Fanout Pattern — Core Architecture</h2>
+      <p>The <strong>fanout pattern</strong> is when one SNS message is "fanned out" to multiple SQS queues. Each queue has its own consumer processing the message independently. This decouples the publisher from each consumer.</p>
+
+      <div class="arch-diagram">
+        <div class="arch-label">SNS + SQS Fanout Pattern — One Event, Multiple Processors</div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">🛒</span><span class="arch-name">Order Service</span><span class="arch-desc">Publishes "OrderPlaced" event</span></div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ one publish call ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box" style="background:rgba(255,153,0,0.2); border-color:rgba(255,153,0,0.7);">
+            <span class="arch-icon">📣</span>
+            <span class="arch-name">SNS Topic: OrderEvents</span>
+          </div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ copies sent to all subscribers ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">📥</span><span class="arch-name">SQS: Inventory Queue</span><span class="arch-desc">Update stock levels</span></div>
+          <div class="arch-box"><span class="arch-icon">📥</span><span class="arch-name">SQS: Shipping Queue</span><span class="arch-desc">Create shipment</span></div>
+          <div class="arch-box"><span class="arch-icon">📥</span><span class="arch-name">SQS: Analytics Queue</span><span class="arch-desc">Record for reporting</span></div>
+          <div class="arch-box"><span class="arch-icon">📧</span><span class="arch-name">Email/SMS</span><span class="arch-desc">Notify customer</span></div>
+        </div>
+      </div>
+
+      <h3>✅ Why Fanout is Better Than Direct Calls</h3>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h4>❌ Without Fanout (Direct Calls)</h4>
+          <ul>
+            <li>Order service calls inventory service directly</li>
+            <li>Order service calls shipping service directly</li>
+            <li>Order service calls analytics service directly</li>
+            <li>If any downstream service is slow → order service is slow</li>
+            <li>Adding a new subscriber = change order service code</li>
+            <li>Tight coupling between all services</li>
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h4>✅ With SNS + SQS Fanout</h4>
+          <ul>
+            <li>Order service just publishes to SNS — one call</li>
+            <li>SNS delivers to all queues asynchronously</li>
+            <li>If inventory service is slow, order service is unaffected</li>
+            <li>Adding new subscriber = just subscribe a new SQS queue to SNS</li>
+            <li>Loose coupling — services are independent</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">🔽</span> SNS Subscription Filter Policies — Message Routing</h2>
+      <p>By default, ALL subscribers to an SNS topic receive ALL messages. But what if you only want some subscribers to receive certain types of messages? <strong>Subscription filter policies</strong> solve this.</p>
+
+      <div class="term-def">
+        <div class="term-name">Subscription Filter Policy</div>
+        <div class="term-meaning">A JSON policy attached to an SNS subscription that defines which messages the subscriber wants to receive. Messages that don't match the filter are NOT delivered to that subscriber — they're silently dropped. Each subscriber can have its own different filter.</div>
+      </div>
+
+      <div class="callout example">
+        <div class="callout-title">📌 Example</div>
+        You have an SNS topic that receives all order events. You have 3 SQS queues:<br>
+        • <strong>HighValueOrders queue:</strong> Only wants orders where <code>orderValue &gt; 1000</code><br>
+        • <strong>NewCustomerOrders queue:</strong> Only wants orders where <code>customerType = "new"</code><br>
+        • <strong>UrgentOrders queue:</strong> Only wants orders where <code>priority = "urgent"</code><br><br>
+        Without filters, all 3 queues would receive ALL orders and have to filter them in code. With filter policies, SNS does the filtering — each queue only gets what it cares about.
+      </div>
+
+      <div class="code-block">
+        <span class="code-lang">JSON — SNS Filter Policy Examples</span>
+<span class="cm">// Filter: Only receive messages where orderType = "PREMIUM" or "VIP"</span>
+{
+  <span class="cp">"orderType"</span>: [<span class="cs">"PREMIUM"</span>, <span class="cs">"VIP"</span>]
+}
+
+<span class="cm">// Filter: Only receive messages where orderValue is >= 500</span>
+{
+  <span class="cp">"orderValue"</span>: [{<span class="cp">"numeric"</span>: [<span class="cs">"&gt;="</span>, <span class="cn">500</span>]}]
+}
+
+<span class="cm">// Filter: Only receive if region = "US" AND status = "COMPLETED"</span>
+{
+  <span class="cp">"region"</span>: [<span class="cs">"US"</span>],
+  <span class="cp">"status"</span>: [<span class="cs">"COMPLETED"</span>]
+}
+
+<span class="cm">// In the message, these must be MESSAGE ATTRIBUTES (not in body)</span>
+<span class="cm">// Publisher must set them:</span>
+{
+  <span class="cp">"MessageAttributes"</span>: {
+    <span class="cp">"orderType"</span>: { <span class="cp">"DataType"</span>: <span class="cs">"String"</span>, <span class="cp">"StringValue"</span>: <span class="cs">"PREMIUM"</span> },
+    <span class="cp">"orderValue"</span>: { <span class="cp">"DataType"</span>: <span class="cs">"Number"</span>, <span class="cp">"StringValue"</span>: <span class="cs">"750"</span> }
+  }
+}
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        Filter policies filter based on <strong>Message Attributes</strong> (NOT the message body). The publisher must add attributes to their message. The subscriber sets the filter policy in their SNS subscription. When a scenario says "different consumers need different subsets of messages from the same SNS topic" → answer is <strong>Subscription Filter Policies</strong>.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="lambda-opt.html" class="nav-btn">← Lambda Optimization</a>
+    <a href="cloudfront.html" class="nav-btn next">Topic 10: Amazon CloudFront →</a>
+  </div>
+</main>
+</body>
+</html>

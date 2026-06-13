@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Optimization | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html" class="active"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 6</div>
+    <div class="topic-badge">⭐⭐⭐⭐⭐ Huge Conceptual Area</div>
+    <h1>⚡ Performance Optimization</h1>
+    <p class="hero-desc">Performance optimization is about making your application faster, cheaper, and more scalable. It covers reducing latency, tuning memory and compute, using caches effectively, and choosing the right architecture patterns.</p>
+    <span class="importance-tag">🔑 Covers: Latency Reduction · Memory Tuning · Caching · Read Scaling · Profiling · Cost Optimization</span>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2><span class="h2-icon">🎯</span> The Five Goals of Performance Optimization</h2>
+      <div class="grid-3">
+        <div class="grid-item orange"><h4>⚡ Reduce Latency</h4><p>Make responses faster. Users expect API responses in &lt;500ms. Use caching, reduce hops, move compute closer to data.</p></div>
+        <div class="grid-item blue"><h4>📈 Improve Scalability</h4><p>Handle 10x more users without rewriting code. Use serverless, auto-scaling, horizontal scaling, event-driven architectures.</p></div>
+        <div class="grid-item green"><h4>💾 Optimize Memory</h4><p>Right-size memory allocation. Too little = out of memory errors. Too much = wasted cost. Use profiling to find the sweet spot.</p></div>
+        <div class="grid-item red"><h4>💰 Reduce Cost</h4><p>Eliminate waste. Right-size resources. Use spot instances, reserved capacity. Turn off what's not needed.</p></div>
+        <div class="grid-item purple"><h4>🔧 Improve Reliability</h4><p>Remove single points of failure. Use queues, retries, circuit breakers, multi-AZ deployments.</p></div>
+        <div class="grid-item orange"><h4>🔄 Read Scaling</h4><p>For read-heavy workloads: add read replicas (RDS), use caching (ElastiCache/DAX), use CDN (CloudFront).</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">🔑</span> Caching — The Most Powerful Optimization</h2>
+      <p>Caching stores the result of an expensive operation (like a database query) so future requests can get the answer instantly without doing the expensive operation again. It's the single most impactful optimization in most applications.</p>
+
+      <h3>Where to Add Caching in AWS</h3>
+      <div class="arch-diagram">
+        <div class="arch-label">Caching Layers in AWS Architecture</div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">🌐</span><span class="arch-name">CloudFront</span><span class="arch-desc">CDN Edge Cache — closest to user</span></div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ cache miss ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">🚦</span><span class="arch-name">API Gateway Cache</span><span class="arch-desc">Cache API responses at gateway level</span></div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ cache miss ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">λ</span><span class="arch-name">Lambda</span><span class="arch-desc">In-memory cache in execution env (module-level variables)</span></div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ cache miss ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">🚀</span><span class="arch-name">ElastiCache</span><span class="arch-desc">Distributed in-memory cache — milliseconds</span></div>
+          <div class="arch-box"><span class="arch-icon">⚡</span><span class="arch-name">DynamoDB DAX</span><span class="arch-desc">Microsecond reads for DynamoDB</span></div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ cache miss ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">🗄️</span><span class="arch-name">Database (RDS/DynamoDB)</span><span class="arch-desc">Source of truth — milliseconds to seconds</span></div>
+        </div>
+      </div>
+
+      <h3>⏱️ Cache TTL (Time-to-Live)</h3>
+      <div class="term-def">
+        <div class="term-name">TTL (Time-to-Live)</div>
+        <div class="term-meaning">How long a cached item is valid before it must be refreshed from the source. Short TTL = fresher data but more cache misses. Long TTL = stale data risk but better cache hit rate. Choose based on how often the underlying data changes. Example: Product prices change daily → TTL = 1 hour. User profile data changes rarely → TTL = 24 hours.</div>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Caching in Exam Scenarios</div>
+        <strong>S3 getting throttled (503 SlowDown errors):</strong> Add <strong>CloudFront</strong> in front of S3. CloudFront caches S3 responses at the edge.<br>
+        <strong>RDS database overloaded with reads:</strong> Add <strong>ElastiCache</strong> (Redis or Memcached) in front of RDS.<br>
+        <strong>DynamoDB reads too slow:</strong> Add <strong>DynamoDB DAX</strong> (microsecond read latency).<br>
+        <strong>API Gateway backend slow for repeated identical requests:</strong> Enable <strong>API Gateway caching</strong>.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">📊</span> Profiling — Find What to Optimize</h2>
+      <p>Profiling means measuring which parts of your code consume the most resources. You can't optimize effectively if you don't know where the time and memory are actually being spent. Guessing is inefficient — 80% of time is usually spent in 20% of the code.</p>
+
+      <h3>🔧 AWS Profiling Tools</h3>
+      <div class="grid-2">
+        <div class="grid-item blue">
+          <h4>🤖 Amazon CodeGuru Profiler</h4>
+          <p>Continuously profiles your running application in production. Shows flame graphs and identifies expensive code lines. See <a href="codeguru.html">Topic 7: CodeGuru</a> for full details.</p>
+        </div>
+        <div class="grid-item orange">
+          <h4>🔍 AWS X-Ray</h4>
+          <p>Shows which service in a multi-service request takes longest. Identifies subsegments (individual DB calls, HTTP calls) that are slow. Great for distributed system profiling.</p>
+        </div>
+      </div>
+
+      <h3>💾 Memory Optimization</h3>
+      <p>For Lambda especially, memory directly controls compute power (more memory = more CPU). Finding the right memory size requires testing, not guessing:</p>
+      <ul>
+        <li><strong>Too little memory:</strong> Function runs slowly, may timeout, may run out of memory</li>
+        <li><strong>Right amount:</strong> Fast enough, cost-efficient</li>
+        <li><strong>Too much memory:</strong> You pay for unused capacity</li>
+        <li><strong>Lambda Power Tuning:</strong> Automated tool that tests multiple memory configurations and finds the optimal cost/performance balance (see <a href="lambda-opt.html">Topic 8</a>)</li>
+      </ul>
+
+      <h3>🔄 Read Scaling Patterns</h3>
+      <p>When your application is read-heavy (more reads than writes), scale reads independently:</p>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Service</th><th>Read Scaling Option</th><th>Benefit</th></tr></thead>
+          <tbody>
+            <tr><td>RDS</td><td>Read Replicas (up to 15)</td><td>Distribute read queries across multiple DB instances</td></tr>
+            <tr><td>RDS</td><td>ElastiCache in front</td><td>Cache frequent reads in memory — millisecond response</td></tr>
+            <tr><td>DynamoDB</td><td>DynamoDB DAX</td><td>Microsecond read latency, handles millions of reads/sec</td></tr>
+            <tr><td>S3</td><td>CloudFront distribution</td><td>Cache S3 objects at 400+ edge locations globally</td></tr>
+            <tr><td>API Gateway</td><td>Response caching</td><td>Cache API responses for configurable TTL</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Optimization Mindset</div>
+        The optimization order: (1) <strong>Measure first</strong> — use CloudWatch, X-Ray, CodeGuru to find the actual bottleneck. (2) <strong>Optimize the bottleneck</strong> — don't optimize parts that aren't slow. (3) <strong>Measure again</strong> — verify the optimization worked. (4) <strong>Consider cost</strong> — faster is not always worth more expensive.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="cloudtrail.html" class="nav-btn">← AWS CloudTrail</a>
+    <a href="codeguru.html" class="nav-btn next">Topic 7: Amazon CodeGuru →</a>
+  </div>
+</main>
+</body>
+</html>

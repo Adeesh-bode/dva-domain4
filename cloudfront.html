@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon CloudFront | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html" class="active"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 10</div>
+    <div class="topic-badge">⭐⭐⭐⭐ Very Emphasized for Optimization</div>
+    <h1>🌐 Amazon CloudFront</h1>
+    <p class="hero-desc">CloudFront is AWS's Content Delivery Network (CDN). It caches your content at 400+ edge locations worldwide, so users get responses from a nearby server instead of your origin (S3, ALB, API GW). Result: lower latency, less load on your origin, and global performance.</p>
+    <span class="importance-tag">🔑 Covers: Edge Caching · Origins · Cache Behaviors · TTL · S3 Throttle Reduction</span>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2><span class="h2-icon">🌍</span> What is CloudFront and Why Use It?</h2>
+      <div class="term-def">
+        <div class="term-name">CDN (Content Delivery Network)</div>
+        <div class="term-meaning">A network of servers distributed globally. When a user requests content, it's served from the server closest to them (called an "edge location" or "Point of Presence"), not from a centralized data center. This reduces the physical distance data must travel, reducing latency dramatically.</div>
+      </div>
+
+      <div class="flow-wrap">
+        <div class="flow-title">Without CloudFront vs With CloudFront</div>
+        <div class="flow-row">
+          <div class="flow-box source"><span class="box-icon">🇯🇵</span>User in Tokyo</div>
+          <div class="flow-arrow">→ 200ms round trip →</div>
+          <div class="flow-box process"><span class="box-icon">🇺🇸</span>S3 in US-East-1</div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-box source"><span class="box-icon">🇯🇵</span>User in Tokyo</div>
+          <div class="flow-arrow">→ 5ms →</div>
+          <div class="flow-box output"><span class="box-icon">🏙️</span>CloudFront Tokyo Edge<span class="box-label">Cache HIT! Served locally</span></div>
+        </div>
+      </div>
+
+      <h3>🔑 Key CloudFront Components</h3>
+      <div class="grid-3">
+        <div class="grid-item orange"><h4>🏢 Origin</h4><p>The original source of your content. Examples: S3 bucket, ALB, API Gateway, HTTP server, EC2 instance. CloudFront fetches content from origin on cache miss.</p></div>
+        <div class="grid-item blue"><h4>🌐 Edge Location</h4><p>CloudFront's globally distributed servers (~400+). User requests go to the nearest edge location. If content is cached there, it's served immediately (cache hit). If not, CloudFront fetches from origin and caches it (cache miss).</p></div>
+        <div class="grid-item green"><h4>📋 Distribution</h4><p>A CloudFront configuration. Defines: which origin to use, which edge locations are active, cache behaviors, TTL settings, HTTPS, WAF rules, etc.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">⏱️</span> Cache Behaviors and TTL</h2>
+
+      <div class="term-def">
+        <div class="term-name">Cache Behavior</div>
+        <div class="term-meaning">Rules that define HOW CloudFront handles requests for different URL patterns. You can have different cache settings for different paths. Example: /images/* can be cached for 7 days. /api/* bypasses cache completely (TTL=0). /static/* cached for 30 days.</div>
+      </div>
+
+      <div class="term-def">
+        <div class="term-name">TTL (Time-to-Live)</div>
+        <div class="term-meaning">How long CloudFront keeps a cached object before fetching a fresh copy from origin. Set in cache behaviors using Min TTL, Max TTL, and Default TTL. The origin can also control TTL via Cache-Control and Expires HTTP headers in its response.</div>
+      </div>
+
+      <h3>📊 TTL Strategy by Content Type</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Content Type</th><th>Recommended TTL</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Static images, fonts, CSS</td><td>1–30 days</td><td>Rarely changes; long TTL = high cache hit rate</td></tr>
+            <tr><td>JavaScript bundles (versioned)</td><td>1 year</td><td>New deployments use new file names → old cache fine</td></tr>
+            <tr><td>HTML pages</td><td>Minutes to hours</td><td>Content changes periodically</td></tr>
+            <tr><td>API responses (static data)</td><td>Minutes</td><td>Balance freshness vs. caching benefit</td></tr>
+            <tr><td>Dynamic API responses</td><td>0 (no cache)</td><td>Each user gets different personalized data</td></tr>
+            <tr><td>Login/authenticated pages</td><td>0 (no cache)</td><td>Never cache per-user data</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>🔑 Request-Header-Based Caching</h3>
+      <p>CloudFront can cache different versions of the same URL based on request headers. Example: Cache one version for <code>Accept-Language: en</code> and another for <code>Accept-Language: fr</code>. Useful for language-specific content without changing URLs.</p>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Critical Exam Pattern — S3 Throttling</div>
+        <strong>Scenario:</strong> "Your S3 bucket is receiving 503 SlowDown errors under high traffic. Users are repeatedly requesting the same files."<br>
+        <strong>Answer:</strong> Place <strong>CloudFront</strong> in front of S3. CloudFront caches the frequently requested files at edge locations. Repeated requests are served from cache and never hit S3, eliminating throttling.<br><br>
+        This is one of the most repeated exam patterns for CloudFront. The connection is: CloudFront → reduces S3 load → prevents throttling.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">📊</span> CloudFront + S3 — Static Content Optimization</h2>
+      <p>The most common CloudFront use case is serving static content from S3 globally with low latency. Here's how to set it up correctly:</p>
+
+      <div class="grid-2">
+        <div class="grid-item orange">
+          <h4>🔐 Origin Access Control (OAC)</h4>
+          <p>Keep your S3 bucket private. Only CloudFront can access it. Users cannot bypass CloudFront and go directly to S3. This ensures security and that all requests are logged/cached properly.</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>📦 S3 Transfer Acceleration vs CloudFront</h4>
+          <p>S3 Transfer Acceleration speeds up UPLOADS to S3. CloudFront speeds up DOWNLOADS from S3. For distributing content to global users → CloudFront. For users uploading large files to S3 → Transfer Acceleration.</p>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Cache Invalidation</div>
+        When you update content in S3, CloudFront's cached copies are still the old version until TTL expires. To force immediate refresh: create a CloudFront invalidation (forces edge locations to fetch fresh copies from origin). Invalidating <code>/*</code> invalidates all files but costs $0.005 per 1000 paths. Better practice: use versioned file names (bundle.v2.js) so new files bypass old cache automatically.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="sns-sqs.html" class="nav-btn">← SNS + SQS</a>
+    <a href="dynamodb-opt.html" class="nav-btn next">Topic 11: DynamoDB Optimization →</a>
+  </div>
+</main>
+</body>
+</html>

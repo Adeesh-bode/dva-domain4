@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain 4 Practice Quiz — 50 Questions | AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .quiz-hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: #fff; padding: 48px 40px 36px; }
+  .quiz-hero h1 { font-size: 2.2rem; margin: 12px 0 10px; }
+  .quiz-hero p { color: #a0b3c8; font-size: 1.05rem; max-width: 700px; }
+  .quiz-stats { display: flex; gap: 28px; margin-top: 20px; flex-wrap: wrap; }
+  .quiz-stat { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 12px 22px; text-align: center; }
+  .quiz-stat .stat-num { font-size: 1.8rem; font-weight: 700; color: #ff9900; display: block; }
+  .quiz-stat .stat-label { font-size: 0.8rem; color: #8ca0b4; margin-top: 2px; }
+  .quiz-sections-nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 28px 0 18px; }
+  .section-pill { background: var(--bg-light); border: 2px solid var(--border); border-radius: 20px; padding: 6px 16px; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); text-decoration: none; cursor: pointer; transition: all 0.2s; }
+  .section-pill:hover, .section-pill.active { background: var(--aws-orange); border-color: var(--aws-orange); color: #fff; }
+  .quiz-section { margin-bottom: 48px; }
+  .quiz-section-header { background: linear-gradient(90deg, var(--aws-dark) 0%, #1a2a3a 100%); color: #fff; border-radius: 12px 12px 0 0; padding: 18px 28px; display: flex; align-items: center; gap: 14px; }
+  .quiz-section-header h2 { font-size: 1.25rem; margin: 0; color: #fff; }
+  .section-num-badge { background: var(--aws-orange); color: #fff; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+  .section-q-count { margin-left: auto; background: rgba(255,153,0,0.2); color: #ff9900; border-radius: 12px; padding: 4px 12px; font-size: 0.8rem; font-weight: 600; }
+  .questions-container { border: 2px solid var(--border); border-top: none; border-radius: 0 0 12px 12px; padding: 10px 4px; }
+  .question-card { background: var(--card-bg); border-radius: 10px; margin: 12px 16px; padding: 22px 24px; border-left: 4px solid var(--border); transition: border-color 0.2s; }
+  .question-card:hover { border-left-color: var(--aws-orange); }
+  .q-header { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; }
+  .q-num { background: var(--aws-orange); color: #fff; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; margin-top: 1px; }
+  .q-text { font-size: 1rem; font-weight: 600; color: var(--text-primary); line-height: 1.6; }
+  .options-list { list-style: none; padding: 0; margin: 0 0 16px 42px; display: flex; flex-direction: column; gap: 8px; }
+  .options-list li { background: var(--bg-light); border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 0.93rem; color: var(--text-secondary); cursor: default; }
+  .options-list li .opt-letter { font-weight: 700; color: var(--aws-blue); margin-right: 8px; }
+  .show-answer-btn { margin-left: 42px; background: var(--aws-blue); color: #fff; border: none; border-radius: 8px; padding: 8px 20px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .show-answer-btn:hover { background: #005ea3; }
+  .answer-explanation { display: none; margin: 14px 42px 0; background: linear-gradient(135deg, #0d2416 0%, #0a1f0e 100%); border: 1.5px solid #2d5a3d; border-radius: 10px; padding: 16px 18px; }
+  .answer-badge { display: inline-block; background: #27ae60; color: #fff; border-radius: 6px; padding: 3px 12px; font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; }
+  .answer-explanation p { margin: 6px 0 0; color: #a8d5b5; font-size: 0.93rem; line-height: 1.7; }
+  .answer-explanation strong { color: #5ddb8a; }
+  .score-tracker { position: fixed; bottom: 24px; right: 24px; background: var(--aws-dark); color: #fff; border: 2px solid var(--aws-orange); border-radius: 14px; padding: 12px 20px; font-size: 0.88rem; box-shadow: 0 4px 20px rgba(0,0,0,0.4); z-index: 100; min-width: 160px; text-align: center; }
+  .score-tracker .score-label { color: #8ca0b4; font-size: 0.75rem; margin-bottom: 4px; }
+  .score-tracker .score-value { font-size: 1.5rem; font-weight: 700; color: #ff9900; }
+  .reset-btn { display: block; margin: 6px auto 0; background: transparent; border: 1px solid #ff9900; color: #ff9900; border-radius: 6px; padding: 4px 12px; font-size: 0.75rem; cursor: pointer; }
+  .reset-btn:hover { background: rgba(255,153,0,0.15); }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+    <div class="sidebar-quiz-btn active-quiz-btn"><a href="quiz.html" style="color:#232f3e; font-weight:700;">🎯 Practice Quiz — Active</a></div>
+  </nav>
+</aside>
+
+<main class="main-content">
+  <div class="quiz-hero">
+    <div class="breadcrumb" style="color:#8ca0b4;"><a href="index.html" style="color:#ff9900;">Domain 4</a> › Practice Quiz</div>
+    <h1>🎯 Domain 4 Practice Quiz</h1>
+    <p>50 exam-style questions covering all 19 topics in Domain 4 — Troubleshooting &amp; Optimization. Questions are modeled after actual AWS Developer Associate exam style and difficulty.</p>
+    <div class="quiz-stats">
+      <div class="quiz-stat"><span class="stat-num">50</span><span class="stat-label">Total Questions</span></div>
+      <div class="quiz-stat"><span class="stat-num">7</span><span class="stat-label">Topic Sections</span></div>
+      <div class="quiz-stat"><span class="stat-num">⏱️</span><span class="stat-label">Self-Paced</span></div>
+      <div class="quiz-stat"><span class="stat-num">DVA</span><span class="stat-label">Dev Associate Level</span></div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="quiz-sections-nav">
+      <a class="section-pill" href="#section1">1. CloudWatch (Q1–12)</a>
+      <a class="section-pill" href="#section2">2. X-Ray (Q13–22)</a>
+      <a class="section-pill" href="#section3">3. Logging (Q23–27)</a>
+      <a class="section-pill" href="#section4">4. Root Cause (Q28–30)</a>
+      <a class="section-pill" href="#section5">5. CloudTrail (Q31–35)</a>
+      <a class="section-pill" href="#section6">6. Lambda (Q36–42)</a>
+      <a class="section-pill" href="#section7">7. Mixed Topics (Q43–50)</a>
+    </div>
+
+    <!-- ════════════════════════════════════════════
+         SECTION 1: AMAZON CLOUDWATCH — Q1-12
+    ═════════════════════════════════════════════ -->
+    <div class="quiz-section" id="section1">
+      <div class="quiz-section-header">
+        <div class="section-num-badge">1</div>
+        <h2>Amazon CloudWatch</h2>
+        <span class="section-q-count">12 Questions · Q1–Q12</span>
+      </div>
+      <div class="questions-container">
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">1</div><div class="q-text">A developer needs to publish custom Lambda memory usage metrics from inside the function code without adding significant latency to function execution. Which approach should they use?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> PutMetricData API call on each invocation</li>
+            <li><span class="opt-letter">B</span> CloudWatch Agent installed on Lambda</li>
+            <li><span class="opt-letter">C</span> Embed metrics using CloudWatch Embedded Metric Format (EMF) in structured log output</li>
+            <li><span class="opt-letter">D</span> Create a Kinesis stream to collect and batch metrics</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p><strong>EMF (Embedded Metric Format)</strong> lets you write metrics as structured JSON to stdout, which CloudWatch Logs automatically extracts into metrics. There's zero extra API call latency since it piggybacks on the existing log write. PutMetricData (A) adds network latency per call. CloudWatch Agent (B) cannot be installed on serverless Lambda. Kinesis (D) is overly complex.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">2</div><div class="q-text">An API Gateway endpoint shows high overall Latency but low IntegrationLatency metrics. What does this indicate?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> The backend Lambda function is running slowly</li>
+            <li><span class="opt-letter">B</span> The database queries are taking too long</li>
+            <li><span class="opt-letter">C</span> The delay is occurring inside API Gateway itself (authorization, request/response mapping, throttling overhead)</li>
+            <li><span class="opt-letter">D</span> The client network connection is slow</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p><strong>Latency</strong> = total end-to-end time at API Gateway. <strong>IntegrationLatency</strong> = time waiting for the backend response. If Latency is high but IntegrationLatency is low, the overhead = Latency − IntegrationLatency is large, meaning API Gateway itself is adding delay. This points to issues like request validation, Lambda authorizer calls, response mapping templates, or caching operations — all within API Gateway, not the backend.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">3</div><div class="q-text">A developer needs to count how many times the word "ERROR" appears per minute across all Lambda function logs stored in CloudWatch Logs. What is the most efficient approach?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Export logs to S3 and use Athena to query them</li>
+            <li><span class="opt-letter">B</span> Use CloudWatch Logs Insights with a query like: <code>filter @message like /ERROR/ | stats count(*) by bin(1min)</code></li>
+            <li><span class="opt-letter">C</span> Create a CloudWatch Metric Filter on the log group that counts ERROR occurrences</li>
+            <li><span class="opt-letter">D</span> Stream logs to Kinesis Data Analytics for real-time counting</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>CloudWatch Logs Insights</strong> is purpose-built for ad-hoc log analysis — fast, uses a simple query language, and can aggregate by time bins. Option C (Metric Filter) is better for ongoing continuous monitoring (it creates a metric going forward), not for querying existing historical logs. Logs Insights can query existing historical data immediately. Both B and C are valid approaches; for a one-time or ad-hoc count, Logs Insights (B) is more efficient.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">4</div><div class="q-text">A CloudWatch Alarm for an EC2 instance CPU metric was just created. It shows "INSUFFICIENT_DATA" state. What is the most likely reason?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> The EC2 instance is stopped</li>
+            <li><span class="opt-letter">B</span> The alarm threshold is set incorrectly</li>
+            <li><span class="opt-letter">C</span> Not enough data points have been collected yet for the alarm to evaluate its state</li>
+            <li><span class="opt-letter">D</span> CloudWatch does not support CPU alarms for EC2</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p><strong>INSUFFICIENT_DATA</strong> is the initial state of a new alarm — it transitions to OK or ALARM once enough data points exist to evaluate. It can also occur when a metric stops reporting data (e.g., EC2 stopped, but then it would be explicitly INSUFFICIENT_DATA due to missing data). A newly created alarm always starts in INSUFFICIENT_DATA until its evaluation period completes with actual metric values.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">5</div><div class="q-text">A team wants to automatically test their API endpoint availability and response time every 5 minutes and alert when response time exceeds 2 seconds. Which CloudWatch feature should they use?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> CloudWatch Metric Filters on API Gateway logs</li>
+            <li><span class="opt-letter">B</span> CloudWatch Synthetics with a canary script</li>
+            <li><span class="opt-letter">C</span> CloudWatch ServiceLens</li>
+            <li><span class="opt-letter">D</span> CloudWatch Contributor Insights</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>CloudWatch Synthetics</strong> lets you create canaries — scripts that run on a schedule to simulate user transactions (like checking a URL). They call your endpoints, measure response time, check availability, and publish metrics to CloudWatch. You can then set alarms on those metrics. This is the purpose-built solution for proactive endpoint monitoring without real user traffic.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">6</div><div class="q-text">A developer needs to track "number of orders placed" in their e-commerce application and display it in a CloudWatch Dashboard. This metric does not exist in AWS by default. What should they do?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Parse application logs using Lambda and write to DynamoDB, then display in a custom dashboard</li>
+            <li><span class="opt-letter">B</span> Use PutMetricData API to publish a custom metric with a custom namespace (e.g., "MyApp/Orders") and the metric name "OrdersPlaced"</li>
+            <li><span class="opt-letter">C</span> Enable detailed monitoring on EC2 instances to expose custom application metrics</li>
+            <li><span class="opt-letter">D</span> Create an SNS topic that counts incoming messages and expose as a metric</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p>The <strong>PutMetricData API</strong> is how you publish custom application metrics to CloudWatch. You choose a custom namespace (e.g., "MyApp/Orders"), define the metric name ("OrdersPlaced"), and provide a value. Once published, the metric appears in CloudWatch like any built-in metric — you can graph it, create alarms on it, and add it to dashboards.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">7</div><div class="q-text">A critical service has two independent CloudWatch Alarms: one for CPU &gt; 80% and one for memory &gt; 70%. The ops team only wants to get paged when BOTH conditions are true simultaneously. What should they create?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Two separate alarms, each sending to an SNS topic</li>
+            <li><span class="opt-letter">B</span> A CloudWatch Composite Alarm that uses AND logic on both alarms</li>
+            <li><span class="opt-letter">C</span> A Lambda function that checks both metrics every minute</li>
+            <li><span class="opt-letter">D</span> A CloudWatch Metric Math expression combining both metrics</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>CloudWatch Composite Alarms</strong> allow you to combine multiple alarms using AND/OR logic. Create: <code>ALARM("CPU-Alarm") AND ALARM("Memory-Alarm")</code> → the composite alarm fires only when both individual alarms are in ALARM state simultaneously. This reduces alert fatigue (no pages when only one condition is true) and is the exact use case Composite Alarms were built for.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">8</div><div class="q-text">A developer needs a Lambda function to publish custom metrics to CloudWatch without adding latency to the function's response time. The metrics should be derived from log data. Which is the best approach?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Call PutMetricData synchronously at the end of each Lambda execution</li>
+            <li><span class="opt-letter">B</span> Use the CloudWatch Embedded Metric Format (EMF) — print structured JSON with _aws.CloudWatchMetrics to stdout</li>
+            <li><span class="opt-letter">C</span> Create a separate Lambda that polls logs and publishes metrics every minute</li>
+            <li><span class="opt-letter">D</span> Use X-Ray annotations to publish numeric metrics</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>EMF</strong> writes metric values as structured JSON to CloudWatch Logs (stdout). CloudWatch Logs asynchronously extracts these as real metrics — zero added latency to function execution since the log write happens in the background Lambda infrastructure. The function doesn't wait for PutMetricData network round-trips.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">9</div><div class="q-text">A team needs to share a CloudWatch Dashboard with business stakeholders who do not have AWS accounts. How can they do this?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Create IAM users with read-only CloudWatch access for each stakeholder</li>
+            <li><span class="opt-letter">B</span> Share the dashboard publicly or via a shared link using CloudWatch Shared Dashboards</li>
+            <li><span class="opt-letter">C</span> Export dashboard data to a PDF and email it</li>
+            <li><span class="opt-letter">D</span> Create an S3 static website that fetches CloudWatch metrics via SDK</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>CloudWatch Shared Dashboards</strong> generate a public URL (or a URL for specific AWS accounts) that allows people to view dashboard data without needing AWS credentials. The link shows a live, read-only view of the dashboard. This is the proper, low-maintenance solution for sharing metrics with non-technical stakeholders.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">10</div><div class="q-text">An API Gateway has caching enabled. A developer needs to measure how effectively the cache is working — specifically, how many requests are being served from cache vs going to the backend. Which metric shows requests served from cache?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> CacheHitRate (percentage)</li>
+            <li><span class="opt-letter">B</span> IntegrationLatency (lower = cache serving requests)</li>
+            <li><span class="opt-letter">C</span> CacheHitCount (raw number of cache hits)</li>
+            <li><span class="opt-letter">D</span> Count (filtered by cache headers)</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p><strong>CacheHitCount</strong> is the actual CloudWatch metric that counts requests served directly from the API Gateway cache (no backend call made). <strong>CacheMissCount</strong> counts requests that went through to the backend. Cache Hit Rate % = CacheHitCount / (CacheHitCount + CacheMissCount) × 100 — you calculate this using Metric Math, as CacheHitRate itself is not a native metric.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">11</div><div class="q-text">A developer wants to create a CloudWatch Alarm that fires when a Lambda function's error rate exceeds 5%. The function has two metrics: "Errors" and "Invocations". How should they configure this?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Create an alarm on the "Errors" metric threshold &gt; 5</li>
+            <li><span class="opt-letter">B</span> Use CloudWatch Metric Math to create expression <code>m1/m2*100</code> (Errors/Invocations*100) and alarm when this exceeds 5</li>
+            <li><span class="opt-letter">C</span> Create a Lambda function that calculates error rate and calls PutMetricData</li>
+            <li><span class="opt-letter">D</span> Use X-Ray to measure error rates — CloudWatch cannot calculate rates</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>CloudWatch Metric Math</strong> allows creating expressions that combine multiple metrics mathematically. Define m1 = Errors, m2 = Invocations, expression = <code>m1/m2*100</code> (this is your error rate %). Create the alarm on this expression value > 5. This is cleaner and more accurate than alarming on raw error count, which doesn't account for varying traffic volumes.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">12</div><div class="q-text">CloudWatch stores metrics with 1-second resolution (high-resolution metrics). For how long are 1-second resolution data points retained?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> 1 minute</li>
+            <li><span class="opt-letter">B</span> 3 hours</li>
+            <li><span class="opt-letter">C</span> 15 days</li>
+            <li><span class="opt-letter">D</span> 63 days</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p>CloudWatch metric retention by resolution: <strong>1-second (high-res)</strong> → 3 hours, <strong>1-minute</strong> → 15 days, <strong>5-minute</strong> → 63 days, <strong>1-hour</strong> → 15 months (455 days). After the retention period, metrics are automatically aggregated into the next coarser resolution. This is why you can see detailed recent data but only hourly data for older periods.</p></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════
+         SECTION 2: AWS X-RAY — Q13-22
+    ═════════════════════════════════════════════ -->
+    <div class="quiz-section" id="section2">
+      <div class="quiz-section-header">
+        <div class="section-num-badge">2</div>
+        <h2>AWS X-Ray &amp; Distributed Tracing</h2>
+        <span class="section-q-count">10 Questions · Q13–Q22</span>
+      </div>
+      <div class="questions-container">
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">13</div><div class="q-text">What does an X-Ray "Trace" represent?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> A single Lambda function invocation's log output</li>
+            <li><span class="opt-letter">B</span> The complete end-to-end journey of a single request through all services in your application</li>
+            <li><span class="opt-letter">C</span> A performance profile of CPU usage during one execution</li>
+            <li><span class="opt-letter">D</span> A list of all API calls made by an IAM user</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p>An X-Ray <strong>Trace</strong> collects all the segments and subsegments generated by a single request from entry point (API Gateway) through every downstream service (Lambda, DynamoDB, SNS, etc.) until a final response is returned. It's identified by a unique Trace ID that's propagated via the X-Amzn-Trace-Id HTTP header.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">14</div><div class="q-text">A developer wants to search X-Ray traces for all requests made by a specific user (userId). The userId is in the request payload. What must they do to enable filtering by userId in X-Ray?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Store userId in CloudWatch Logs and join with X-Ray traces</li>
+            <li><span class="opt-letter">B</span> Add userId as an X-Ray Annotation and use Filter Expressions to search by annotation value</li>
+            <li><span class="opt-letter">C</span> Add userId as X-Ray Metadata and use the search API</li>
+            <li><span class="opt-letter">D</span> Pass userId in an HTTP header and configure X-Ray to index it automatically</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>Annotations</strong> are key-value pairs added to X-Ray segments that are <em>indexed</em> and therefore searchable via Filter Expressions. To filter by userId, add it as an annotation: <code>putAnnotation("userId", userId)</code>. Then use a Filter Expression: <code>annotation.userId = "user123"</code> to find all traces for that user. Metadata (C) is NOT indexed and cannot be searched.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">15</div><div class="q-text">What is the critical functional difference between X-Ray Annotations and Metadata?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Annotations are for strings only; Metadata supports all data types</li>
+            <li><span class="opt-letter">B</span> Annotations are indexed and searchable via Filter Expressions; Metadata is stored but not indexed</li>
+            <li><span class="opt-letter">C</span> Annotations appear on Service Maps; Metadata appears in trace details</li>
+            <li><span class="opt-letter">D</span> Annotations are limited to 10 per segment; Metadata has no limit</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p>The key distinction: <strong>Annotations</strong> = indexed key-value pairs (searchable). <strong>Metadata</strong> = non-indexed key-value pairs (not searchable, but visible in trace detail). Use Annotations when you need to search/filter traces. Use Metadata for rich contextual data you want to see when inspecting a specific trace but don't need to search across traces (e.g., full request body, user preferences object).</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">16</div><div class="q-text">A developer is debugging why a request is slow across a microservices architecture with 8 services. They want to see the call relationships and identify which service has the highest latency. Which X-Ray feature gives the best overview?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> X-Ray Trace Timeline (Gantt chart view)</li>
+            <li><span class="opt-letter">B</span> CloudWatch Logs Insights query</li>
+            <li><span class="opt-letter">C</span> X-Ray Service Map — shows all services as nodes with latency/error metrics on each connection</li>
+            <li><span class="opt-letter">D</span> CloudWatch ServiceLens (which wraps X-Ray data)</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p>The <strong>X-Ray Service Map</strong> is a visual diagram showing all services as nodes connected by edges. Each node shows average latency, request rate, and error/fault/throttle rates. It gives an instant visual overview of the entire system health and where bottlenecks are. The Trace Timeline (A) shows one specific trace, not the overall system.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">17</div><div class="q-text">What does "Active Tracing" mean when enabled for a Lambda function in X-Ray?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> X-Ray captures every single invocation with 100% sampling rate</li>
+            <li><span class="opt-letter">B</span> Lambda automatically runs the X-Ray daemon and passes the trace context to the function — no manual setup needed</li>
+            <li><span class="opt-letter">C</span> Lambda proactively calls X-Ray to check for trace propagation headers</li>
+            <li><span class="opt-letter">D</span> X-Ray actively monitors Lambda and restarts it if it becomes slow</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p>When <strong>Active Tracing</strong> is enabled on a Lambda function, Lambda automatically: (1) runs the X-Ray daemon as a sidecar, (2) sends a segment for the Lambda service itself, and (3) injects the trace context so the function code can instrument subsegments. This eliminates the need to manually deploy and configure the X-Ray daemon. Without it, you would need to run the daemon yourself and set up trace propagation manually.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">18</div><div class="q-text">In an X-Ray trace, an "Inferred Segment" appears for an S3 service even though S3 is not instrumented with the X-Ray SDK. What is an Inferred Segment?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> A segment created by X-Ray from AWS SDK call timing data — X-Ray creates it for services that don't send their own segments</li>
+            <li><span class="opt-letter">B</span> A segment created by guessing what the service probably did based on logs</li>
+            <li><span class="opt-letter">C</span> A placeholder segment for services that weren't reached during the request</li>
+            <li><span class="opt-letter">D</span> A segment from a service that failed to send its segment due to network error</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: A</span><p>An <strong>Inferred Segment</strong> is automatically created by X-Ray when your code (instrumented with the X-Ray SDK) makes calls to AWS services like S3, DynamoDB, or SNS via the AWS SDK. X-Ray captures the timing of that outbound call and creates a segment representing the downstream service — even though that service never sent its own segment. This gives visibility into downstream service calls without requiring those services to be instrumented.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">19</div><div class="q-text">An application sends thousands of requests per second to X-Ray. The team wants to reduce X-Ray costs while still maintaining visibility. What should they configure?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Disable X-Ray on non-production environments only</li>
+            <li><span class="opt-letter">B</span> Configure X-Ray Sampling Rules to trace only a percentage of requests (e.g., 5% of requests at 10 req/sec reservoir)</li>
+            <li><span class="opt-letter">C</span> Use CloudWatch Synthetics instead of X-Ray to reduce volume</li>
+            <li><span class="opt-letter">D</span> Delete old X-Ray traces using the BatchDeleteTraces API</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>X-Ray Sampling Rules</strong> control what percentage of requests are traced. The default rule captures 5% of requests with a reservoir of 1 req/sec. You can create custom rules by service, URL path, or HTTP method to fine-tune sampling rates. This significantly reduces data ingestion costs while maintaining statistical visibility. You can trace 100% of error responses even while sampling normal traffic.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">20</div><div class="q-text">A developer wants to enable X-Ray tracing for an Elastic Beanstalk web application. What is the correct approach?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Manually install the X-Ray daemon on each EC2 instance in the Beanstalk environment</li>
+            <li><span class="opt-letter">B</span> Enable X-Ray in the Elastic Beanstalk console (or via .ebextensions config) — Beanstalk automatically installs and runs the X-Ray daemon</li>
+            <li><span class="opt-letter">C</span> Deploy X-Ray as a Docker sidecar container alongside the application container</li>
+            <li><span class="opt-letter">D</span> Use environment variables to pass X-Ray daemon IP address to the application</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p>Elastic Beanstalk has native X-Ray integration. In the console, under "Software Configuration", enable X-Ray Daemon. Alternatively, set <code>XRayEnabled: true</code> in the Beanstalk configuration. Beanstalk will automatically install, configure, and run the X-Ray daemon on the underlying EC2 instances. No manual installation required — this is the managed Beanstalk way.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">21</div><div class="q-text">An X-Ray Segment contains multiple Subsegments. What does a Subsegment represent?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> A separate microservice that was called during the request</li>
+            <li><span class="opt-letter">B</span> A granular unit of work WITHIN a segment — like a specific DynamoDB query, HTTP call, or custom code block within a service</li>
+            <li><span class="opt-letter">C</span> A retry attempt after a failed operation</li>
+            <li><span class="opt-letter">D</span> A trace from a previous request used for comparison</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p>Hierarchy: <strong>Trace</strong> → contains Segments (one per service) → contains <strong>Subsegments</strong> (granular breakdown within a service). Example: a Lambda function's Segment might contain subsegments for: DynamoDB GetItem call (20ms), S3 PutObject call (45ms), and a custom code block (5ms). Subsegments let you pinpoint exactly which operation within a service is slow.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">22</div><div class="q-text">A developer wants to find all X-Ray traces for the /api/orders endpoint that took longer than 2 seconds. What should they use?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> CloudWatch Logs Insights to query X-Ray data</li>
+            <li><span class="opt-letter">B</span> X-Ray Analytics with a duration filter</li>
+            <li><span class="opt-letter">C</span> X-Ray Filter Expressions: <code>http.url CONTAINS "/api/orders" AND duration &gt; 2</code></li>
+            <li><span class="opt-letter">D</span> CloudWatch Contributor Insights with X-Ray as data source</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p><strong>X-Ray Filter Expressions</strong> are queries that filter the list of traces. You can filter by URL, duration, HTTP status code, response time, annotations, service name, and more. The expression syntax: <code>http.url CONTAINS "/api/orders" AND duration > 2</code> would return only traces matching that URL that exceeded 2 seconds. Use this in the X-Ray console or via the GetTraceSummaries API.</p></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════
+         SECTION 3: LOGGING & OBSERVABILITY — Q23-27
+    ═════════════════════════════════════════════ -->
+    <div class="quiz-section" id="section3">
+      <div class="quiz-section-header">
+        <div class="section-num-badge">3</div>
+        <h2>Logging &amp; Observability</h2>
+        <span class="section-q-count">5 Questions · Q23–Q27</span>
+      </div>
+      <div class="questions-container">
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">23</div><div class="q-text">Observability is built on three pillars. What are they?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Logs, Alarms, and Dashboards</li>
+            <li><span class="opt-letter">B</span> Metrics, Logs, and Traces</li>
+            <li><span class="opt-letter">C</span> CloudWatch, X-Ray, and CloudTrail</li>
+            <li><span class="opt-letter">D</span> Performance, Availability, and Security</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p>The <strong>three pillars of observability</strong> are: <strong>Metrics</strong> (numerical time-series data — what is happening), <strong>Logs</strong> (timestamped event records — what happened in detail), and <strong>Traces</strong> (request journey across services — where is it slow). AWS: CloudWatch = Metrics + Logs, X-Ray = Traces, CloudTrail = API audit log (a special form of Logs).</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">24</div><div class="q-text">A developer wants to add structured logging, custom metrics, and distributed tracing to a Lambda function with minimal boilerplate code. What should they use?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> AWS SDK for Python (boto3) with manual CloudWatch API calls</li>
+            <li><span class="opt-letter">B</span> AWS Lambda Powertools — provides Logger, Metrics, and Tracer utilities</li>
+            <li><span class="opt-letter">C</span> CloudWatch Agent installed as a Lambda Layer</li>
+            <li><span class="opt-letter">D</span> Custom logging library built on top of Python's logging module</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>AWS Lambda Powertools</strong> (available for Python, TypeScript, Java, .NET) provides three utilities: <strong>Logger</strong> (structured JSON logging with correlation IDs), <strong>Metrics</strong> (EMF-based custom metrics), and <strong>Tracer</strong> (X-Ray tracing with decorators). It's the standard "batteries-included" toolkit for Lambda observability — reduces dozens of lines of instrumentation code to a few decorator annotations.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">25</div><div class="q-text">What is "structured logging" and why is it preferred over unstructured log messages?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Logging only error messages instead of all events</li>
+            <li><span class="opt-letter">B</span> Writing logs in a consistent machine-parseable format (like JSON) with defined fields, making them easily queryable and filterable</li>
+            <li><span class="opt-letter">C</span> Organizing log files into folder structures by date and service</li>
+            <li><span class="opt-letter">D</span> Using log levels (INFO, WARN, ERROR) consistently</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>Structured logging</strong> writes logs as JSON with consistent, defined fields: timestamp, level, service, correlationId, userId, message, etc. Unlike unstructured logs ("Error processing order 123 for user abc"), structured logs let you easily filter, aggregate, and search — e.g., find all logs where userId = "abc" AND level = "ERROR" using CloudWatch Logs Insights or Athena.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">26</div><div class="q-text">A microservices application has 10 services, each writing logs to separate CloudWatch Log Groups. A developer needs to search across all service logs to find all events related to a specific customer's failed request. What approach best solves this?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Use CloudWatch Logs Insights with a cross-log-group query</li>
+            <li><span class="opt-letter">B</span> Log into each service's log group separately and search</li>
+            <li><span class="opt-letter">C</span> Implement centralized logging — all services include a correlationId; aggregate logs into a central log group or OpenSearch; search by correlationId</li>
+            <li><span class="opt-letter">D</span> Use AWS Config to aggregate logs across services</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p><strong>Centralized logging with correlation IDs</strong> is the proper pattern. Each service includes the same correlationId (generated at API Gateway entry, propagated via headers) in its log messages. When searching for a failed request, filter all logs by that correlationId — instantly see the complete timeline across all 10 services. CloudWatch Logs Insights can also query multiple log groups: <code>fields @timestamp | filter correlationId = "abc-123"</code>.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">27</div><div class="q-text">Why is AWS Lambda Powertools Metrics (EMF-based) preferred over calling PutMetricData directly for Lambda functions?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Lambda Powertools is free; PutMetricData is charged per API call</li>
+            <li><span class="opt-letter">B</span> PutMetricData doesn't work inside Lambda</li>
+            <li><span class="opt-letter">C</span> Lambda Powertools automatically groups metrics by service name</li>
+            <li><span class="opt-letter">D</span> EMF writes metrics asynchronously via logs (no added execution latency), while PutMetricData is a synchronous API call that adds network round-trip time to function duration and cost</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: D</span><p>EMF (Embedded Metric Format) writes structured JSON to stdout. CloudWatch picks up metrics from logs asynchronously after the function returns — zero added latency. PutMetricData makes a synchronous HTTPS call to CloudWatch during function execution — this adds network latency (typically 5-50ms) to every invocation, increasing both function duration and cost. For high-volume Lambda functions, this difference is significant.</p></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════
+         SECTION 4: ROOT CAUSE ANALYSIS — Q28-30
+    ═════════════════════════════════════════════ -->
+    <div class="quiz-section" id="section4">
+      <div class="quiz-section-header">
+        <div class="section-num-badge">4</div>
+        <h2>Root Cause Analysis</h2>
+        <span class="section-q-count">3 Questions · Q28–Q30</span>
+      </div>
+      <div class="questions-container">
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">28</div><div class="q-text">An application has a 10-service chain: API Gateway → Lambda A → Lambda B → DynamoDB. Users report slow responses. CloudWatch shows all Lambdas have normal latency. Where should you look next and with which tool?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Check EC2 instance metrics in CloudWatch</li>
+            <li><span class="opt-letter">B</span> Run a CloudTrail query to find recent configuration changes</li>
+            <li><span class="opt-letter">C</span> Use the X-Ray Service Map to visualize end-to-end latency across all services, including DynamoDB calls</li>
+            <li><span class="opt-letter">D</span> Enable VPC Flow Logs to check network traffic</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p>When individual service metrics look normal but the end-to-end request is slow, the bottleneck is often in the <em>communication</em> between services or in a downstream service not instrumented with basic metrics (like DynamoDB read latency, network hops). The <strong>X-Ray Service Map</strong> shows the complete trace timeline with latency at each hop, revealing DynamoDB throttling, slow table reads, or high serialization overhead that wouldn't show up in Lambda duration metrics alone.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">29</div><div class="q-text">A team needs to analyze 3 TB of historical application logs stored in S3 (Apache Combined Log Format) to find error patterns. The analysis is needed once a week. What is the most cost-effective approach?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Load all logs into OpenSearch Service for analysis</li>
+            <li><span class="opt-letter">B</span> Write a Lambda function to parse and aggregate logs</li>
+            <li><span class="opt-letter">C</span> Use Amazon Athena to run SQL queries directly on the S3 logs with no data loading required — pay per query</li>
+            <li><span class="opt-letter">D</span> Spin up an EMR Spark cluster to process the logs</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p><strong>Amazon Athena</strong> is serverless SQL directly on S3 — no cluster, no data loading, no ongoing infrastructure cost. You pay only for the bytes scanned. For weekly ad-hoc queries on 3TB of logs, Athena is far more cost-effective than OpenSearch (which requires persistent cluster costs) or EMR (cluster provisioning time + cost). Define a table schema over the S3 location and query with standard SQL.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">30</div><div class="q-text">What is a "Correlation ID" and why is it essential for root cause analysis in microservices?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> A unique ID used to identify a correlation between two related databases</li>
+            <li><span class="opt-letter">B</span> The X-Ray trace ID used to connect spans</li>
+            <li><span class="opt-letter">C</span> A unique identifier generated at request entry that is propagated through all service calls and included in every log message — enabling you to trace a single request across all services</li>
+            <li><span class="opt-letter">D</span> A CloudWatch metric that correlates CPU and memory usage</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p>A <strong>Correlation ID</strong> (also called request ID or trace ID) is generated when a request enters your system (at API Gateway or the first service), then passed as an HTTP header (X-Correlation-ID) to every downstream service, and included in every log line. When debugging, search for the correlationId across all log groups to see the complete request history across 10 services in chronological order. Without it, connecting related log entries across services is nearly impossible.</p></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════
+         SECTION 5: AWS CLOUDTRAIL — Q31-35
+    ═════════════════════════════════════════════ -->
+    <div class="quiz-section" id="section5">
+      <div class="quiz-section-header">
+        <div class="section-num-badge">5</div>
+        <h2>AWS CloudTrail</h2>
+        <span class="section-q-count">5 Questions · Q31–Q35</span>
+      </div>
+      <div class="questions-container">
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">31</div><div class="q-text">A security team needs to determine which IAM user deleted a production S3 bucket 45 days ago. Where should they look?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> CloudWatch Logs for S3 access logs</li>
+            <li><span class="opt-letter">B</span> X-Ray traces for the S3 deletion event</li>
+            <li><span class="opt-letter">C</span> AWS CloudTrail — search for the DeleteBucket API call with the bucket name to find who made the call</li>
+            <li><span class="opt-letter">D</span> S3 Server Access Logs for the specific bucket</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p><strong>CloudTrail</strong> records all AWS API calls, including who (IAM ARN), when (timestamp), from where (source IP), and what was called (DeleteBucket on which bucket). The default 90-day trail in Event History is searchable. For 45 days ago, the event would still be within the 90-day retention window. Search by event name "DeleteBucket" and resource name to find the exact API call with the caller's identity.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">32</div><div class="q-text">A new CloudTrail trail is created with default settings. Which event types are recorded by default?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> All events: Management Events AND Data Events</li>
+            <li><span class="opt-letter">B</span> Management Events only (create/modify/delete operations on AWS resources)</li>
+            <li><span class="opt-letter">C</span> Data Events only (S3 object access, Lambda invocations)</li>
+            <li><span class="opt-letter">D</span> Insights Events only (anomaly detection)</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p>By default, CloudTrail records <strong>Management Events</strong> only — control plane operations like CreateBucket, TerminateInstances, CreateRole, DeleteTable. <strong>Data Events</strong> (S3 GetObject, PutObject, Lambda InvokeFunction) are NOT enabled by default due to high volume and additional cost. You must explicitly enable them. <strong>Insights Events</strong> (anomaly detection) are also optional and cost extra.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">33</div><div class="q-text">What is the purpose of CloudTrail Insights?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Provides AI-generated summaries of CloudTrail events</li>
+            <li><span class="opt-letter">B</span> Detects unusual patterns of API activity — like a sudden spike in IAM user creation or abnormal EC2 instance launches compared to your baseline</li>
+            <li><span class="opt-letter">C</span> Enables cross-account CloudTrail log aggregation</li>
+            <li><span class="opt-letter">D</span> Shows which IAM policies are most frequently used</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>CloudTrail Insights</strong> analyzes your normal write API call patterns (your "baseline") and generates Insights Events when it detects anomalies. Examples: "S3 DeleteObject calls spiked from 5/min to 500/min" (possible data deletion attack), "IAM CreateUser called 50 times in 1 minute" (possible account compromise). Insights events are additional and help detect security incidents automatically.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">34</div><div class="q-text">By default, how long does CloudTrail retain events in its Event History without configuring a custom trail?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> 30 days</li>
+            <li><span class="opt-letter">B</span> 7 days</li>
+            <li><span class="opt-letter">C</span> 90 days</li>
+            <li><span class="opt-letter">D</span> 1 year (365 days)</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p>CloudTrail's <strong>Event History</strong> retains management events for <strong>90 days</strong> at no additional charge. This is searchable in the AWS Console. For longer retention (compliance requirements often demand 1-7 years), you must create a Trail that delivers logs to an S3 bucket — S3 then provides indefinite storage with lifecycle rules for cost management.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">35</div><div class="q-text">A compliance requirement mandates logging every S3 object download (GetObject) from a specific bucket. By default, CloudTrail doesn't capture these. What must be configured?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Enable S3 server access logging for the bucket</li>
+            <li><span class="opt-letter">B</span> Configure CloudTrail to enable Data Events for the specific S3 bucket (write event selectors to include S3 object-level API operations: GetObject, PutObject, DeleteObject)</li>
+            <li><span class="opt-letter">C</span> Create a Lambda function triggered by S3 events to log to CloudTrail</li>
+            <li><span class="opt-letter">D</span> Use Amazon Macie to track data access patterns</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>S3 Data Events</strong> in CloudTrail specifically capture object-level operations (GetObject, PutObject, DeleteObject, etc.) that are NOT captured by management events. You configure this by creating a Trail and enabling Data Events with an Event Selector pointing to the specific S3 bucket ARN. Note: this increases CloudTrail cost significantly for high-traffic buckets due to high event volume.</p></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════
+         SECTION 6: LAMBDA OPTIMIZATION — Q36-42
+    ═════════════════════════════════════════════ -->
+    <div class="quiz-section" id="section6">
+      <div class="quiz-section-header">
+        <div class="section-num-badge">6</div>
+        <h2>Lambda Optimization &amp; Concurrency</h2>
+        <span class="section-q-count">7 Questions · Q36–Q42</span>
+      </div>
+      <div class="questions-container">
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">36</div><div class="q-text">What does Provisioned Concurrency do for a Lambda function?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Limits the number of concurrent executions to prevent overload</li>
+            <li><span class="opt-letter">B</span> Pre-initializes a specified number of function execution environments so they are always warm — eliminating cold starts for those executions</li>
+            <li><span class="opt-letter">C</span> Distributes Lambda invocations across multiple AWS regions</li>
+            <li><span class="opt-letter">D</span> Allocates dedicated CPU resources to the Lambda function</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>Provisioned Concurrency</strong> pre-warms N execution environments — Lambda runs the init code (module imports, DB connections) for each environment in advance. When a request arrives, it's handled by an already-warm environment with no cold start delay. Billing includes the provisioned capacity even when idle. Use it for latency-sensitive applications with predictable traffic patterns.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">37</div><div class="q-text">What does Reserved Concurrency do for a Lambda function?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Pre-warms execution environments for fast startup</li>
+            <li><span class="opt-letter">B</span> Reduces cold start time by reserving memory resources</li>
+            <li><span class="opt-letter">C</span> Sets the MAXIMUM number of concurrent executions for a function AND guarantees that many executions are always available (subtracted from account pool)</li>
+            <li><span class="opt-letter">D</span> Ensures the function always runs on the same underlying hardware</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p><strong>Reserved Concurrency</strong> does two things simultaneously: (1) <strong>Caps</strong> the function at N concurrent executions (throttles beyond that). (2) <strong>Guarantees</strong> those N slots are always available for this function (the account's other functions can't use those slots). Example: reserve 100 concurrency for Function A → A can have at most 100 concurrent executions, and always has 100 slots available.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">38</div><div class="q-text">A critical payment Lambda function is being throttled because a high-traffic, non-critical report Lambda in the same account is using all 1000 available concurrent executions. What is the correct fix?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Add Provisioned Concurrency to the payment function</li>
+            <li><span class="opt-letter">B</span> Increase the account concurrent execution limit via AWS Support</li>
+            <li><span class="opt-letter">C</span> Set Reserved Concurrency on the report Lambda to cap its maximum concurrent executions — this protects the payment function by limiting report Lambda's usage of the shared pool</li>
+            <li><span class="opt-letter">D</span> Move the payment function to a different AWS region</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p>By setting Reserved Concurrency on the <strong>report Lambda</strong> (e.g., cap at 200), you prevent it from consuming the entire 1000-execution account pool. This leaves enough concurrency available for the payment function from the shared unreserved pool. You could also set Reserved Concurrency on the payment function to guarantee it always has a dedicated slice of concurrency, but capping the greedy function (C) is the cleaner fix.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">39</div><div class="q-text">A team wants to find the optimal memory configuration for a Lambda function that balances execution speed and cost. What tool automates this process?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> AWS Compute Optimizer (analyzes existing CloudWatch data)</li>
+            <li><span class="opt-letter">B</span> AWS Lambda Power Tuning (open-source Step Functions workflow that tests multiple memory configurations and generates a cost/performance analysis)</li>
+            <li><span class="opt-letter">C</span> AWS Trusted Advisor Lambda recommendations</li>
+            <li><span class="opt-letter">D</span> Manually test each memory setting and check CloudWatch duration metrics</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>AWS Lambda Power Tuning</strong> is a Step Functions state machine that automatically invokes your function at multiple memory settings (e.g., 128MB, 256MB, 512MB, 1024MB, 2048MB), measures real execution time and cost for each, then outputs a visualization. You choose the "strategy" (cheapest, fastest, or balanced). This is the standard community tool for Lambda right-sizing (installed via SAR — Serverless Application Repository).</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">40</div><div class="q-text">An API-backed Lambda function has strict p99 latency SLA of 200ms. Cold starts are causing p99 latency to spike to 800ms. What is the best solution?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Increase Lambda memory to maximum (10GB)</li>
+            <li><span class="opt-letter">B</span> Set Reserved Concurrency of 100</li>
+            <li><span class="opt-letter">C</span> Enable Provisioned Concurrency — pre-initialize execution environments so requests are always handled by warm instances</li>
+            <li><span class="opt-letter">D</span> Use Lambda SnapStart (Java only)</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p>For latency-critical APIs where cold starts violate SLAs, <strong>Provisioned Concurrency</strong> is the correct solution — it guarantees pre-warmed execution environments with zero cold start time. More memory (A) reduces cold start duration but doesn't eliminate it. Reserved Concurrency (B) doesn't prevent cold starts. SnapStart (D) is only for Java runtimes and works differently.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">41</div><div class="q-text">A Lambda function is increased from 128MB to 512MB (4x memory). Execution time drops from 800ms to 200ms (4x faster). Considering Lambda pricing (cost = memory × duration), what happened to the cost per invocation?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Cost increased 4x (more memory)</li>
+            <li><span class="opt-letter">B</span> Cost stayed the same (proportional)</li>
+            <li><span class="opt-letter">C</span> Cost stayed approximately the same: 4x memory × ¼ duration = same total GB-seconds</li>
+            <li><span class="opt-letter">D</span> Cost doubled because AWS charges extra for faster execution</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p>Lambda cost = memory (GB) × duration (seconds) = GB-seconds. Original: 0.128 GB × 0.8s = 0.1024 GB-s. New: 0.512 GB × 0.2s = 0.1024 GB-s. Same cost! Often, increasing memory proportionally reduces duration (CPU scales with memory), keeping cost neutral while improving performance. Sometimes you can increase memory significantly, get much better performance, AND reduce cost if duration drops more than proportionally.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">42</div><div class="q-text">What is Lambda "burst concurrency" and what is the initial burst limit in most AWS regions?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Lambda can scale to unlimited concurrency immediately — there is no burst limit</li>
+            <li><span class="opt-letter">B</span> Lambda can burst to 3,000 concurrent executions immediately, then scales by +500 per minute after that, up to the account limit</li>
+            <li><span class="opt-letter">C</span> Lambda increases concurrency by 100 executions per minute from 0</li>
+            <li><span class="opt-letter">D</span> Burst concurrency allows one function to temporarily exceed its Reserved Concurrency limit</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>Lambda burst concurrency</strong>: When traffic suddenly spikes, Lambda can immediately scale to 3,000 concurrent executions (in us-east-1, us-west-2, eu-west-1 — smaller in other regions). After that initial burst, Lambda scales at +500 executions per minute until reaching the account limit (default 1,000). If traffic spikes faster than scaling, requests are throttled (429 error). Design with SQS or retry logic for bursty workloads.</p></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════
+         SECTION 7: MIXED TOPICS — Q43-50
+    ═════════════════════════════════════════════ -->
+    <div class="quiz-section" id="section7">
+      <div class="quiz-section-header">
+        <div class="section-num-badge">7</div>
+        <h2>Performance &amp; Mixed Services</h2>
+        <span class="section-q-count">8 Questions · Q43–Q50</span>
+      </div>
+      <div class="questions-container">
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">43</div><div class="q-text">What is the primary function of Amazon CodeGuru Profiler (as distinct from CodeGuru Reviewer)?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Review pull requests for code quality issues and security vulnerabilities</li>
+            <li><span class="opt-letter">B</span> Identify performance bottlenecks in RUNNING applications by analyzing CPU usage and latency through sampling-based profiling (flame graphs)</li>
+            <li><span class="opt-letter">C</span> Profile Lambda cold start times and recommend memory settings</li>
+            <li><span class="opt-letter">D</span> Monitor EC2 instance CPU profiles and recommend instance type changes</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>CodeGuru Profiler</strong> continuously samples your application's CPU usage at runtime (using agents for Java, Python, Node.js) and builds flame graphs showing which methods consume the most CPU time. It identifies expensive methods, wasteful code paths, and latency bottlenecks in live production or staging environments. <strong>CodeGuru Reviewer</strong> is for static code analysis of source code in PRs (security, best practices). They are complementary tools.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">44</div><div class="q-text">An SNS topic has three SQS queue subscribers. Each queue is for a different service: Orders service (only wants purchase events), Fraud service (only wants high-value transactions &gt;$1000), and Analytics service (wants all events). How should this be implemented?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Create three separate SNS topics, one per service</li>
+            <li><span class="opt-letter">B</span> Have the publisher send different messages to each queue directly (SQS)</li>
+            <li><span class="opt-letter">C</span> Configure SNS Subscription Filter Policies on each SQS subscription — each queue receives only matching messages based on message attributes</li>
+            <li><span class="opt-letter">D</span> Create a Lambda that reads from SNS and routes to appropriate queues</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p><strong>SNS Subscription Filter Policies</strong> are JSON policies attached to each individual SQS queue subscription. When a message is published to SNS with message attributes (e.g., eventType="purchase", amount=1500), SNS evaluates each subscription's filter policy and only delivers the message to matching subscribers. No Lambda routing needed — this is native SNS functionality for the Fanout + Filter pattern.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">45</div><div class="q-text">An S3 bucket serving product images is getting throttled (HTTP 503) because thousands of users are directly accessing objects during a sale event. What is the recommended solution?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Enable S3 Transfer Acceleration</li>
+            <li><span class="opt-letter">B</span> Put Amazon CloudFront in front of S3 — CloudFront distributes requests to edge locations, dramatically reducing load on the S3 origin</li>
+            <li><span class="opt-letter">C</span> Upgrade the S3 bucket to "Intelligent-Tiering" storage class</li>
+            <li><span class="opt-letter">D</span> Increase S3 bucket throughput in the console settings</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>Amazon CloudFront</strong> caches S3 objects at 450+ edge locations worldwide. During a sale event, CloudFront serves cached images from the nearest edge location — most requests never reach the S3 origin. This eliminates S3 throttling (S3 limit is 5,500 GET requests/second per prefix; CloudFront serves millions from cache). CloudFront also reduces latency (users connect to nearby edge) and S3 data transfer costs (only cache misses hit S3).</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">46</div><div class="q-text">What does a DynamoDB Stream capture?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Real-time streaming of DynamoDB table metrics to CloudWatch</li>
+            <li><span class="opt-letter">B</span> A time-ordered, 24-hour changelog of all item-level changes (insert, update, delete) to a DynamoDB table</li>
+            <li><span class="opt-letter">C</span> A replication stream that copies DynamoDB data to another region</li>
+            <li><span class="opt-letter">D</span> A Kinesis stream that captures DynamoDB query logs</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p><strong>DynamoDB Streams</strong> captures a time-ordered sequence of item-level modifications (writes, updates, deletes) in near-real-time. Each stream record contains: what happened (INSERT/MODIFY/REMOVE) and optionally the old image, new image, or both (configured via StreamViewType). Records are retained for 24 hours. Lambda can be configured to trigger on new stream records for event-driven processing (replication, notifications, search indexing).</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">47</div><div class="q-text">Which AWS resources does AWS Compute Optimizer provide right-sizing recommendations for?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> EC2, RDS, S3, Lambda, CloudFront</li>
+            <li><span class="opt-letter">B</span> EC2 instances, Lambda functions, EBS volumes, Auto Scaling Groups, and ECS on Fargate</li>
+            <li><span class="opt-letter">C</span> Lambda, DynamoDB, S3, and SQS only</li>
+            <li><span class="opt-letter">D</span> All AWS services that have configurable compute sizes</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: B</span><p>Compute Optimizer supports exactly 5 resource types: <strong>EC2 instances</strong> (instance type), <strong>EC2 Auto Scaling Groups</strong> (instance type), <strong>EBS volumes</strong> (volume type, IOPS, throughput), <strong>Lambda functions</strong> (memory setting), and <strong>ECS services on Fargate</strong> (CPU/memory). Note: RDS is NOT supported by Compute Optimizer — use Performance Insights for RDS right-sizing.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">48</div><div class="q-text">An RDS MySQL database is experiencing high read latency due to many concurrent read queries from an application. The data being read is mostly static reference data that rarely changes. What is the most effective solution?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Enable Multi-AZ deployment on RDS</li>
+            <li><span class="opt-letter">B</span> Upgrade to a larger RDS instance class</li>
+            <li><span class="opt-letter">C</span> Add Amazon ElastiCache (Redis or Memcached) as a caching layer using the Lazy Loading pattern</li>
+            <li><span class="opt-letter">D</span> Enable RDS Read Replicas</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p><strong>ElastiCache</strong> is the canonical answer for "improve RDS read performance". For static reference data (rarely changes), Lazy Loading works well: first read goes to RDS, result cached in ElastiCache with a long TTL. Subsequent reads (which are the majority) return in sub-millisecond from memory without hitting the database. Read Replicas (D) also help but only shift reads to replica DB — still slower than in-memory cache.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">49</div><div class="q-text">An application needs to ingest 50,000 sensor readings per second in real-time, process them with a Lambda consumer, and retain raw data for 7 days. Which AWS service is most appropriate?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Amazon SQS Standard Queue</li>
+            <li><span class="opt-letter">B</span> Amazon SNS</li>
+            <li><span class="opt-letter">C</span> Amazon Kinesis Data Streams — designed for high-throughput real-time streaming data, supports multiple consumers, and retains data up to 365 days</li>
+            <li><span class="opt-letter">D</span> Amazon DynamoDB with Streams enabled</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p><strong>Kinesis Data Streams</strong> is built for high-throughput, real-time data ingestion at massive scale. Key advantages over SQS: data is ordered within shards, retained for up to 365 days (vs SQS max 14 days), multiple consumers can read the same records independently (replay capability), and designed for streaming data patterns. At 50,000 records/sec, Kinesis with appropriate shard count handles this natively.</p></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header"><div class="q-num">50</div><div class="q-text">A developer is troubleshooting why an EC2 instance in a private subnet cannot communicate with another EC2 instance in a different subnet. The security groups are correctly configured. What should they check next?</div></div>
+          <ul class="options-list">
+            <li><span class="opt-letter">A</span> Check CloudTrail logs for recent security group changes</li>
+            <li><span class="opt-letter">B</span> Enable X-Ray on both EC2 instances to trace the connection</li>
+            <li><span class="opt-letter">C</span> Enable and examine VPC Flow Logs — look for REJECT records between the two IP addresses to identify if a NACL or routing issue is blocking traffic at the network layer</li>
+            <li><span class="opt-letter">D</span> Check CloudWatch Logs for network error messages from the application</li>
+          </ul>
+          <button class="show-answer-btn" onclick="showAnswer(this)">Show Answer</button>
+          <div class="answer-explanation"><span class="answer-badge">✅ Answer: C</span><p><strong>VPC Flow Logs</strong> capture ACCEPT/REJECT decisions at the network interface level. If security groups are fine, the next suspects are: Network ACLs (NACLs — stateless, can block return traffic), routing tables (missing route between subnets), or misconfigured VPC peering. VPC Flow Logs will show REJECT records if traffic is being blocked by NACLs. Check for asymmetric NACL rules (NACLs are stateless; both inbound and outbound rules must be configured).</p></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center; padding: 36px; background: linear-gradient(135deg, #0d2416 0%, #0a1f0e 100%); border: 2px solid #2d5a3d;">
+      <h2 style="color:#5ddb8a; margin-bottom: 12px;">🎉 You've Completed All 50 Questions!</h2>
+      <p style="color:#a8d5b5; margin-bottom: 24px;">Review any answers you're uncertain about by re-reading the topic pages. Focus extra time on ⭐⭐⭐⭐⭐ topics: CloudWatch, X-Ray, Logging, CloudTrail, and Lambda Optimization.</p>
+      <a href="index.html" style="display:inline-block; background:#ff9900; color:#232f3e; border-radius:10px; padding:14px 32px; font-weight:700; text-decoration:none; font-size:1.05rem;">← Back to Domain 4 Overview</a>
+    </div>
+
+  </div>
+</main>
+
+<div class="score-tracker" id="scoreTracker">
+  <div class="score-label">Questions Revealed</div>
+  <div class="score-value" id="revealedCount">0 / 50</div>
+  <button class="reset-btn" onclick="resetAll()">Reset All</button>
+</div>
+
+<script>
+  let revealedCount = 0;
+
+  function showAnswer(btn) {
+    const card = btn.closest('.question-card');
+    const explanation = card.querySelector('.answer-explanation');
+    explanation.style.display = 'block';
+    btn.style.display = 'none';
+    revealedCount++;
+    document.getElementById('revealedCount').textContent = revealedCount + ' / 50';
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.answer-explanation').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.show-answer-btn').forEach(el => el.style.display = 'block');
+    revealedCount = 0;
+    document.getElementById('revealedCount').textContent = '0 / 50';
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>

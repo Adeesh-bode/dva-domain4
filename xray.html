@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS X-Ray | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <span class="domain-tag">Domain 4</span>
+    <h2>Troubleshooting &amp; Optimization</h2>
+    <p>AWS Developer Associate</p>
+  </div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html" class="active"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐ Distributed Tracing</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS Optimization</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB Optimization</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. Unified CloudWatch Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API Gateway Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 2</div>
+    <div class="topic-badge">⭐⭐⭐⭐⭐ One of the Biggest Topics</div>
+    <h1>🔍 AWS X-Ray — Distributed Tracing</h1>
+    <p class="hero-desc">X-Ray shows you the complete journey of every request through your application — across all services, all the way to the database. It's how you find which service is slow, which is failing, and exactly why.</p>
+    <span class="importance-tag">🔑 Covers: Traces · Segments · Annotations · Service Maps · Sampling · Filter Expressions · X-Ray Daemon</span>
+  </div>
+
+  <div class="content">
+
+    <!-- THE PROBLEM X-RAY SOLVES -->
+    <div class="card">
+      <h2><span class="h2-icon">❓</span> The Problem — Why Do We Need X-Ray?</h2>
+      <p>In the old days, you had one server running one application. When it was slow, you checked that server. Simple.</p>
+      <p>Modern applications (microservices, serverless) are <strong>distributed</strong> — a single user request might touch 5-10 different services:</p>
+
+      <div class="flow-wrap">
+        <div class="flow-title">One User API Request — Touches 5 Services</div>
+        <div class="flow-row">
+          <div class="flow-box source"><span class="box-icon">📱</span>User Browser<span class="box-label">Makes API call</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">🚦</span>API Gateway<span class="box-label">Route &amp; auth</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">λ</span>Lambda<span class="box-label">Business logic</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">🗄️</span>DynamoDB<span class="box-label">Read data</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">📧</span>SES<span class="box-label">Send email</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box output"><span class="box-icon">📱</span>User gets response</div>
+        </div>
+      </div>
+
+      <p>The user says: <em>"The API is slow, it takes 4 seconds!"</em></p>
+      <p>Without X-Ray, you'd check each service manually. Is it API Gateway? Lambda? DynamoDB? The email service? With 5+ services, this is extremely time-consuming.</p>
+      <p><strong>With X-Ray:</strong> You see that the DynamoDB query is taking 3.7 seconds. Found it. Fix it.</p>
+
+      <div class="callout info">
+        <div class="callout-title">ℹ️ Distributed Tracing</div>
+        <strong>Distributed tracing</strong> means tracking a single request as it flows through multiple services. Each service adds its timing information. At the end, you have a complete timeline showing exactly how long each step took. X-Ray is AWS's distributed tracing service.
+      </div>
+    </div>
+
+    <!-- CORE CONCEPTS -->
+    <div class="card">
+      <h2><span class="h2-icon">🔤</span> Core X-Ray Concepts — The Building Blocks</h2>
+
+      <div class="term-def">
+        <div class="term-name">Trace</div>
+        <div class="term-meaning">A trace is the complete story of one request — from start to finish, across ALL services. Think of it as a timeline showing every step. A trace contains one or more segments. Each trace has a unique <strong>Trace ID</strong> (like a tracking number for the request). Example: When a user places an order, the entire journey from API Gateway through Lambda to DynamoDB is ONE trace.</div>
+      </div>
+
+      <div class="term-def">
+        <div class="term-name">Segment</div>
+        <div class="term-meaning">A segment is the contribution of ONE service to the trace. Each service that X-Ray instruments creates a segment. A segment records: what the service did, how long it took, whether it succeeded or failed. Example: The Lambda function creates a segment. API Gateway creates a segment. DynamoDB (called by Lambda) creates a subsegment inside Lambda's segment.</div>
+      </div>
+
+      <div class="term-def">
+        <div class="term-name">Subsegment</div>
+        <div class="term-meaning">A breakdown of work WITHIN a segment. When your Lambda calls DynamoDB, that DynamoDB call becomes a subsegment within the Lambda segment. Other subsegments: HTTP calls to external APIs, SQL queries, custom code blocks you want to time. Subsegments give you granular timing within one service — like which specific database query is slow.</div>
+      </div>
+
+      <div class="term-def">
+        <div class="term-name">Inferred Segment</div>
+        <div class="term-meaning">When Service A (which has X-Ray) calls Service B (which does NOT have X-Ray installed), X-Ray creates an "inferred segment" for Service B based on the call data from Service A. You can still see Service B in the service map — it just won't have the same level of detail as a real segment. Example: Your Lambda (with X-Ray) calls an external REST API that doesn't have X-Ray → X-Ray infers timing from Lambda's side.</div>
+      </div>
+
+      <!-- TRACE ANATOMY DIAGRAM -->
+      <div class="arch-diagram">
+        <div class="arch-label">Anatomy of a Single X-Ray Trace</div>
+        <div class="arch-row">
+          <div class="arch-box" style="min-width:700px; text-align:left; padding:20px;">
+            <span class="arch-name">🔍 Trace: ORD-1234 (Total: 4.2 seconds)</span>
+            <div style="margin-top:14px; padding-left:0;">
+              <div style="background:rgba(255,153,0,0.2);border:1px solid rgba(255,153,0,0.5);border-radius:6px;padding:8px 14px;margin-bottom:8px;">
+                <span style="color:#ff9900;font-weight:700;">📦 Segment: API Gateway</span>
+                <span style="color:#aaa;font-size:12px;margin-left:10px;">0ms → 120ms (120ms)</span>
+              </div>
+              <div style="background:rgba(0,115,187,0.2);border:1px solid rgba(0,115,187,0.5);border-radius:6px;padding:8px 14px;margin-bottom:8px;margin-left:20px;">
+                <span style="color:#4db8ff;font-weight:700;">📦 Segment: Lambda Function</span>
+                <span style="color:#aaa;font-size:12px;margin-left:10px;">120ms → 4100ms (3980ms)</span>
+                <div style="margin-top:8px;margin-left:16px;">
+                  <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.2);border-radius:4px;padding:6px 12px;margin-bottom:6px;font-size:12px;">
+                    <span style="color:#aaffaa;">↳ Subsegment: DynamoDB.GetItem</span>
+                    <span style="color:#aaa;margin-left:8px;">3700ms ← BOTTLENECK!</span>
+                  </div>
+                  <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.2);border-radius:4px;padding:6px 12px;font-size:12px;">
+                    <span style="color:#aaffaa;">↳ Subsegment: SES.SendEmail</span>
+                    <span style="color:#aaa;margin-left:8px;">180ms</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p>From this trace, you can immediately see: <strong>DynamoDB.GetItem took 3700ms out of the 4200ms total</strong>. That's the bottleneck. You'd then look at the DynamoDB query — maybe it's doing a full table scan instead of using an index.</p>
+    </div>
+
+    <!-- ANNOTATIONS VS METADATA -->
+    <div class="card">
+      <h2><span class="h2-icon">🏷️</span> Annotations vs Metadata — Critical Difference</h2>
+      <p>You can attach custom data to X-Ray segments. There are two types: Annotations (filterable) and Metadata (not filterable). This distinction is heavily tested.</p>
+
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h4>🏷️ Annotations — Indexed, Filterable</h4>
+          <ul>
+            <li>Simple <strong>key-value pairs</strong> (string, number, boolean)</li>
+            <li>CloudWatch X-Ray <strong>indexes</strong> them — you can use them in filter expressions to search traces</li>
+            <li>Limited: max 50 annotations per trace</li>
+            <li>Use for: data you need to <strong>search/filter on</strong> — userID, orderId, environment, tenantId, feature flag</li>
+            <li>Example: <code>"userId": "user-123"</code></li>
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h4>📋 Metadata — Non-Indexed, Not Filterable</h4>
+          <ul>
+            <li>Can store any <strong>JSON-serializable data</strong> (objects, arrays, complex structures)</li>
+            <li>NOT indexed — you cannot filter traces based on metadata values</li>
+            <li>No limit on size (reasonable amounts)</li>
+            <li>Use for: additional context you want to see when you look at a trace — request body, response data, debug info</li>
+            <li>Example: Full DynamoDB response object</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Key Exam Rule — Annotations for Filtering</div>
+        The exam repeatedly tests this: <strong>If you want to FILTER traces (find traces where userId = "user-123"), you MUST use Annotations.</strong><br>
+        Metadata cannot be filtered. If someone says "I want to search for all traces from tenant X" → add an Annotation, not Metadata.
+      </div>
+
+      <div class="code-block">
+        <span class="code-lang">Python — X-Ray SDK</span>
+<span class="ck">from</span> <span class="cv">aws_xray_sdk.core</span> <span class="ck">import</span> <span class="cv">xray_recorder</span>
+
+<span class="ck">def</span> <span class="cf">process_order</span>(<span class="cv">order_id</span>, <span class="cv">user_id</span>):
+    <span class="cm"># ANNOTATIONS — can filter traces by these values!</span>
+    xray_recorder.<span class="cf">put_annotation</span>(<span class="cs">"orderId"</span>,  <span class="cv">order_id</span>)  <span class="cm"># indexed!</span>
+    xray_recorder.<span class="cf">put_annotation</span>(<span class="cs">"userId"</span>,   <span class="cv">user_id</span>)
+    xray_recorder.<span class="cf">put_annotation</span>(<span class="cs">"environment"</span>, <span class="cs">"production"</span>)
+
+    <span class="cm"># METADATA — stored in trace but NOT filterable</span>
+    xray_recorder.<span class="cf">put_metadata</span>(<span class="cs">"order_details"</span>, {
+        <span class="cs">"items"</span>: [<span class="cs">"widget-1"</span>, <span class="cs">"widget-2"</span>],
+        <span class="cs">"shipping_address"</span>: <span class="cs">"123 Main St..."</span>,
+        <span class="cs">"payment_method"</span>: <span class="cs">"credit_card"</span>
+    })
+      </div>
+    </div>
+
+    <!-- SERVICE MAPS -->
+    <div class="card">
+      <h2><span class="h2-icon">🗺️</span> X-Ray Service Maps — Visual Dependency Analysis</h2>
+      <p>A Service Map is an automatically generated diagram showing all the services in your application and how they connect. Each node (box) shows the service, and the edges (arrows) show calls between them, with health and latency information.</p>
+
+      <h3>📊 What a Service Map Shows</h3>
+      <div class="arch-diagram">
+        <div class="arch-label">Example Service Map — E-commerce Order Processing</div>
+        <div class="arch-row">
+          <div class="arch-box">
+            <span class="arch-icon">🌐</span>
+            <span class="arch-name">API Gateway</span>
+            <span class="arch-desc" style="color:#aaffaa;">OK ✓ | 120ms avg</span>
+          </div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box">
+            <span class="arch-icon">λ</span>
+            <span class="arch-name">Order Lambda</span>
+            <span class="arch-desc" style="color:#aaffaa;">OK ✓ | 3.9s avg ⚠️</span>
+          </div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ ↓ ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box">
+            <span class="arch-icon">🗄️</span>
+            <span class="arch-name">DynamoDB</span>
+            <span class="arch-desc" style="color:#ffaaaa;">3.7s avg 🔴 SLOW</span>
+          </div>
+          <div class="arch-box">
+            <span class="arch-icon">📧</span>
+            <span class="arch-name">SES</span>
+            <span class="arch-desc" style="color:#aaffaa;">OK ✓ | 180ms avg</span>
+          </div>
+          <div class="arch-box">
+            <span class="arch-icon">💳</span>
+            <span class="arch-name">Payment API</span>
+            <span class="arch-desc" style="color:#ffcc00;">Inferred | 800ms</span>
+          </div>
+        </div>
+      </div>
+
+      <p>From this Service Map, you can instantly see:</p>
+      <ul>
+        <li>DynamoDB is the slow node (3.7 seconds average) — highlighted in red/orange</li>
+        <li>Payment API is an "inferred" service (no X-Ray SDK) — shown in different color</li>
+        <li>API Gateway and SES are healthy — shown in green</li>
+      </ul>
+
+      <h3>🎯 Service Map Benefits</h3>
+      <ul>
+        <li><strong>Automatic discovery:</strong> You don't draw the diagram manually — X-Ray discovers service dependencies from actual traffic</li>
+        <li><strong>Health indicators:</strong> Color-coded to show which services are having issues</li>
+        <li><strong>Latency visualization:</strong> Shows average and percentile response times per service</li>
+        <li><strong>Drill down:</strong> Click on a service node to see its traces, then click on a trace to see the full timeline</li>
+      </ul>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        Service Maps answer: "how do I visualize the dependencies between my microservices?" and "how do I find which downstream service is causing the bottleneck?" — answer is X-Ray Service Map.
+      </div>
+    </div>
+
+    <!-- SAMPLING -->
+    <div class="card">
+      <h2><span class="h2-icon">🎲</span> X-Ray Sampling — Cost vs Detail Trade-off</h2>
+      <p>Tracing every single request in a high-traffic application would be expensive (costs money to store traces) and could add latency. <strong>Sampling</strong> means only recording some requests as traces, not all of them.</p>
+
+      <h3>📊 Default Sampling Rule</h3>
+      <p>X-Ray's default rule: <strong>record the first request per second, then 5% of additional requests.</strong></p>
+      <div class="callout example">
+        <div class="callout-title">📌 Example</div>
+        Your API handles 1000 requests per second.<br>
+        Default sampling: Record 1 (first) + 5% of remaining 999 = ~51 traces per second.<br>
+        Instead of storing 1000 traces/sec, you store ~51/sec. Much cheaper, still statistically significant.
+      </div>
+
+      <h3>⚙️ Custom Sampling Rules</h3>
+      <p>You can create custom sampling rules to sample different rates for different types of requests:</p>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Rule Name</th><th>Condition</th><th>Rate</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>HealthCheck</td><td>URL = /health</td><td>0%</td><td>Health check noise is useless</td></tr>
+            <tr><td>PaymentAPI</td><td>URL contains /payment</td><td>100%</td><td>Always trace critical transactions</td></tr>
+            <tr><td>ErrorTracing</td><td>HTTP status = 5XX</td><td>100%</td><td>Always trace errors for debugging</td></tr>
+            <tr><td>Default</td><td>Everything else</td><td>5%</td><td>Statistical sample for normal traffic</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        Sampling rules are the answer when: "you want to trace ALL requests for a specific high-value endpoint but reduce tracing for normal traffic" or "reduce X-Ray costs while keeping important traces".
+      </div>
+    </div>
+
+    <!-- FILTER EXPRESSIONS -->
+    <div class="card">
+      <h2><span class="h2-icon">🔎</span> Filter Expressions — Finding Specific Traces</h2>
+      <p>With thousands of traces, you need to search for specific ones. Filter Expressions are queries you use to find traces that match specific criteria.</p>
+
+      <div class="code-block">
+        <span class="code-lang">X-Ray Filter Expressions</span>
+<span class="cm"># Find traces that took more than 2 seconds</span>
+responsetime > 2
+
+<span class="cm"># Find all failed traces (HTTP 500)</span>
+http.status = 500
+
+<span class="cm"># Find traces for a specific URL path</span>
+http.url CONTAINS "/api/orders"
+
+<span class="cm"># Find traces with an annotation value (MUST be annotation, not metadata!)</span>
+annotation.userId = "user-123"
+annotation.environment = "production"
+
+<span class="cm"># Combine conditions</span>
+http.url CONTAINS "/api/payment" AND responsetime > 1
+
+<span class="cm"># Find traces that have an error or fault</span>
+error = true
+
+<span class="cm"># Find traces for a specific service</span>
+service("OrderLambda") { fault = true }
+
+<span class="cm"># Find traces by annotation AND response time</span>
+annotation.tenantId = "tenant-456" AND responsetime > 5
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        Remember: You can only filter on <strong>Annotations</strong> (not Metadata). If a question asks "filter X-Ray traces by user ID or customer ID" → first you need to add those as <strong>Annotations</strong> in your code, then use a Filter Expression.
+      </div>
+    </div>
+
+    <!-- X-RAY DAEMON -->
+    <div class="card">
+      <h2><span class="h2-icon">⚙️</span> X-Ray Daemon — The Data Collector</h2>
+      <p>The X-Ray SDK in your application doesn't send trace data directly to the X-Ray service. Instead, it sends trace data (UDP on port 2000) to a local <strong>X-Ray Daemon</strong> process, which batches the data and sends it to the X-Ray service.</p>
+
+      <div class="flow-wrap">
+        <div class="flow-title">How X-Ray Data Flows</div>
+        <div class="flow-row">
+          <div class="flow-box source"><span class="box-icon">💻</span>Your App Code<span class="box-label">X-Ray SDK calls</span></div>
+          <div class="flow-arrow">→ UDP:2000</div>
+          <div class="flow-box process"><span class="box-icon">⚙️</span>X-Ray Daemon<span class="box-label">Buffers &amp; batches</span></div>
+          <div class="flow-arrow">→ HTTPS</div>
+          <div class="flow-box output"><span class="box-icon">🔍</span>X-Ray Service<span class="box-label">Stores traces</span></div>
+        </div>
+      </div>
+
+      <h3>📍 Where Does the Daemon Run?</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Platform</th><th>Daemon Setup</th></tr></thead>
+          <tbody>
+            <tr><td><strong>AWS Lambda</strong></td><td>X-Ray daemon runs automatically when you enable Active Tracing. You don't install or manage it.</td></tr>
+            <tr><td><strong>Elastic Beanstalk</strong></td><td>Enable X-Ray in the EB console → daemon is installed automatically. No manual setup needed.</td></tr>
+            <tr><td><strong>EC2 Instance</strong></td><td>You install the daemon manually as a background process. Available as a package for Linux/Windows.</td></tr>
+            <tr><td><strong>ECS Container</strong></td><td>Run as a sidecar container alongside your app container.</td></tr>
+            <tr><td><strong>On-Premises</strong></td><td>Install daemon manually on the server. Needs IAM user credentials (not IAM role, since not on AWS).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>🔑 IAM Permissions for X-Ray Daemon</h3>
+      <p>The daemon needs permission to write to X-Ray. The IAM policy needs:</p>
+      <div class="code-block">
+        <span class="code-lang">IAM Policy</span>
+{
+  <span class="cp">"Effect"</span>: <span class="cs">"Allow"</span>,
+  <span class="cp">"Action"</span>: [
+    <span class="cs">"xray:PutTraceSegments"</span>,     <span class="cm">// Send trace segments</span>
+    <span class="cs">"xray:PutTelemetryRecords"</span>,   <span class="cm">// Send telemetry</span>
+    <span class="cs">"xray:GetSamplingRules"</span>,      <span class="cm">// Get sampling rules</span>
+    <span class="cs">"xray:GetSamplingTargets"</span>
+  ],
+  <span class="cp">"Resource"</span>: <span class="cs">"*"</span>
+}
+      </div>
+    </div>
+
+    <!-- ACTIVE TRACING - LAMBDA -->
+    <div class="card">
+      <h2><span class="h2-icon">λ</span> X-Ray with AWS Lambda — Active Tracing</h2>
+      <p>Lambda has built-in integration with X-Ray through a feature called <strong>Active Tracing</strong>. When enabled, Lambda automatically creates segments and runs the X-Ray daemon — you just need to add the X-Ray SDK to your code.</p>
+
+      <h3>⚡ Enabling Active Tracing</h3>
+      <p>Three ways to enable:</p>
+      <ul>
+        <li><strong>AWS Console:</strong> Lambda function → Configuration → Monitoring → Enable Active Tracing</li>
+        <li><strong>AWS CLI:</strong> <code>aws lambda update-function-configuration --function-name my-fn --tracing-config Mode=Active</code></li>
+        <li><strong>CloudFormation/SAM:</strong> <code>Tracing: Active</code> in the function resource</li>
+      </ul>
+
+      <div class="code-block">
+        <span class="code-lang">SAM Template</span>
+<span class="cv">MyFunction</span>:
+  <span class="cp">Type</span>: AWS::Serverless::Function
+  <span class="cp">Properties</span>:
+    <span class="cp">Tracing</span>: <span class="cs">Active</span>   <span class="cm"># Enable X-Ray Active Tracing</span>
+    <span class="cp">Policies</span>:
+      - <span class="cs">AWSXRayDaemonWriteAccess</span>   <span class="cm"># Required IAM policy</span>
+      </div>
+
+      <h3>📊 What Lambda Automatically Creates in X-Ray</h3>
+      <ul>
+        <li>A <strong>segment</strong> for each Lambda invocation with: cold start duration (if applicable), initialization time, invocation time</li>
+        <li><strong>Subsegments</strong> for each AWS SDK call inside Lambda (DynamoDB, S3, SQS, etc.) — automatically created if you use X-Ray SDK</li>
+        <li><strong>Metadata</strong> about the function: function name, version, memory, request ID</li>
+      </ul>
+
+      <div class="callout info">
+        <div class="callout-title">ℹ️ Passive vs Active Tracing</div>
+        <strong>Active Tracing:</strong> Lambda always creates traces for all invocations (subject to sampling rules). <br>
+        <strong>Passive Tracing:</strong> Lambda only traces if the upstream service already started a trace and passed the trace ID in the request (called "trace propagation"). If there's no incoming trace, Lambda doesn't create one.
+      </div>
+
+      <h3>🔄 Trace Propagation — How Traces Flow Between Services</h3>
+      <p>When one service calls another, it passes the trace ID in a special HTTP header: <code>X-Amzn-Trace-Id</code>. The receiving service picks up this ID and continues the same trace. This is how one trace spans multiple services.</p>
+      <div class="code-block">
+        <span class="code-lang">HTTP Header</span>
+<span class="cm"># This header is automatically added by X-Ray SDK</span>
+<span class="cv">X-Amzn-Trace-Id</span>: Root=1-5e272390-8a7cf1af82c8d8f012345678;Parent=4abc123def456;Sampled=1
+                    <span class="cm">↑ Trace ID               ↑ Parent Segment ID  ↑ 1=sampled, 0=not</span>
+      </div>
+    </div>
+
+    <!-- ELASTIC BEANSTALK INTEGRATION -->
+    <div class="card">
+      <h2><span class="h2-icon">🌱</span> X-Ray with Elastic Beanstalk</h2>
+      <p>Elastic Beanstalk has native X-Ray support. When you enable X-Ray in the Elastic Beanstalk environment, EB automatically installs and configures the X-Ray daemon on all instances.</p>
+
+      <h3>How to Enable</h3>
+      <ul>
+        <li><strong>AWS Console:</strong> Elastic Beanstalk → Environment → Configuration → Software → Enable X-Ray</li>
+        <li><strong>Configuration file:</strong> Add <code>.ebextensions/xray-daemon.config</code> to your app package</li>
+      </ul>
+
+      <div class="code-block">
+        <span class="code-lang">YAML — .ebextensions/xray-daemon.config</span>
+<span class="cv">option_settings</span>:
+  <span class="cv">aws:elasticbeanstalk:xray</span>:
+    <span class="cv">XRayEnabled</span>: <span class="cs">true</span>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        With Elastic Beanstalk + X-Ray: You enable it in the console (or config file) and EB handles everything. You DON'T need to manually install the daemon. This is a key difference from EC2 (where you must install it manually).
+      </div>
+    </div>
+
+    <!-- GROUPS AND INSIGHTS -->
+    <div class="card">
+      <h2><span class="h2-icon">👥</span> X-Ray Groups — Organize Your Traces</h2>
+      <p>X-Ray Groups let you create named collections of traces that match a filter expression. Instead of searching every time, you define a group once and all matching traces are automatically organized in it.</p>
+      <div class="callout example">
+        <div class="callout-title">📌 Example</div>
+        Create a group called "SlowRequests" with filter: <code>responsetime > 2</code>.<br>
+        Now you have a dedicated view of all slow requests, with separate service maps and metrics for just those traces.<br>
+        Create another group "PaymentErrors" with filter: <code>annotation.service = "PaymentService" AND error = true</code>.
+      </div>
+
+      <h3>📊 X-Ray Insights — Anomaly Detection</h3>
+      <p><strong>X-Ray Insights</strong> (not to be confused with Logs Insights) automatically detects when fault rates in your traces spike. It groups related anomalous events into "insights" so you don't have to manually notice the pattern.</p>
+      <ul>
+        <li>Detects sudden increases in error rates, latency spikes</li>
+        <li>Groups related traces that show the same anomaly</li>
+        <li>Can send notifications via SNS</li>
+      </ul>
+    </div>
+
+    <!-- SUMMARY TABLE -->
+    <div class="card">
+      <h2><span class="h2-icon">📋</span> X-Ray Exam Quick Reference</h2>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Scenario / Question</th><th>X-Ray Feature to Use</th></tr></thead>
+          <tbody>
+            <tr><td>Find which service in the chain is slow</td><td><strong>Service Map</strong> — visual latency per node</td></tr>
+            <tr><td>See the detailed timing of one specific request</td><td><strong>Trace Timeline</strong> — drill into one trace</td></tr>
+            <tr><td>Find all traces for a specific user ID</td><td><strong>Annotations + Filter Expression</strong></td></tr>
+            <tr><td>Attach complex JSON data to a trace for debugging</td><td><strong>Metadata</strong> — not filterable but stores rich data</td></tr>
+            <tr><td>Only trace 10% of requests to save cost</td><td><strong>Sampling Rules</strong></td></tr>
+            <tr><td>Always trace payment requests but sample others</td><td><strong>Custom Sampling Rules</strong></td></tr>
+            <tr><td>Integrate X-Ray with Lambda (easiest way)</td><td><strong>Active Tracing</strong> (enable in console)</td></tr>
+            <tr><td>Integrate X-Ray with Elastic Beanstalk</td><td>Enable in EB console — daemon auto-installed</td></tr>
+            <tr><td>Service B doesn't have X-Ray SDK but is in the map</td><td><strong>Inferred Segment</strong> — auto-created by X-Ray</td></tr>
+            <tr><td>How does X-Ray SDK send data to X-Ray service?</td><td>Via <strong>X-Ray Daemon</strong> (UDP port 2000)</td></tr>
+            <tr><td>Find all errors/faults in traces</td><td><strong>Filter Expression:</strong> <code>error = true</code> or <code>fault = true</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <div class="page-nav">
+    <a href="cloudwatch.html" class="nav-btn">← CloudWatch</a>
+    <a href="logging.html" class="nav-btn next">Topic 3: Logging &amp; Observability →</a>
+  </div>
+</main>
+</body>
+</html>

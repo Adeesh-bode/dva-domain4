@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenSearch / Athena / Kinesis | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html" class="active"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 12</div>
+    <div class="topic-badge">⭐⭐⭐⭐ Log Analytics Trio</div>
+    <h1>🔎 OpenSearch · Athena · Kinesis</h1>
+    <p class="hero-desc">Three powerful services for log analytics and data processing. OpenSearch for log search and visualization. Athena for SQL queries on S3. Kinesis for real-time streaming data ingestion. They often work together in log analytics pipelines.</p>
+    <span class="importance-tag">🔑 Covers: OpenSearch Search/Visualization · Athena SQL on S3 · Kinesis Streaming · Pipeline Architecture</span>
+  </div>
+
+  <div class="content">
+
+    <!-- OPENSEARCH -->
+    <div class="card">
+      <h2><span class="h2-icon">🔎</span> Amazon OpenSearch Service — Full-Text Log Search</h2>
+      <div class="term-def">
+        <div class="term-name">Amazon OpenSearch Service (formerly Elasticsearch Service)</div>
+        <div class="term-meaning">A managed service based on the open-source OpenSearch/Elasticsearch engine. Provides powerful full-text search capabilities and the OpenSearch Dashboards (formerly Kibana) visualization tool. You index your documents (logs, records) and can search them with complex queries in milliseconds — even across billions of records.</div>
+      </div>
+
+      <h3>🎯 Key Use Cases</h3>
+      <div class="grid-3">
+        <div class="grid-item orange">
+          <h4>📝 Log Analytics</h4>
+          <p>Ingest application logs. Search across billions of log entries instantly. Create dashboards showing error rates, top endpoints, slow queries. Used as the "E" in ELK Stack (Elasticsearch-Logstash-Kibana).</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>🔍 Application Search</h4>
+          <p>Add full-text search to your application. Users can search products, articles, documents. OpenSearch understands context and relevance — not just exact string matching.</p>
+        </div>
+        <div class="grid-item green">
+          <h4>📊 Visualization</h4>
+          <p>OpenSearch Dashboards (based on Kibana) provides rich visualization: bar charts, pie charts, time-series graphs, heat maps, maps. Create operations dashboards for your team.</p>
+        </div>
+      </div>
+
+      <h3>📥 How to Get Data Into OpenSearch</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Source</th><th>How to Send Data</th></tr></thead>
+          <tbody>
+            <tr><td>CloudWatch Logs</td><td>Subscription Filter → Lambda → OpenSearch OR Kinesis Firehose → OpenSearch</td></tr>
+            <tr><td>S3</td><td>Lambda triggered on S3 event → index to OpenSearch</td></tr>
+            <tr><td>Kinesis Data Streams</td><td>Kinesis → Lambda → OpenSearch OR Kinesis → Firehose → OpenSearch</td></tr>
+            <tr><td>DynamoDB Streams</td><td>DynamoDB Streams → Lambda → OpenSearch (for search over DynamoDB data)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        OpenSearch is the answer for: "full-text search over logs", "search for specific patterns across billions of log entries", "need Kibana-style dashboards", "ELK-style log analysis". CloudWatch Logs Insights is better for ad-hoc queries; OpenSearch is better for ongoing operational dashboards and full-text search.
+      </div>
+    </div>
+
+    <!-- AMAZON ATHENA -->
+    <div class="card">
+      <h2><span class="h2-icon">🦉</span> Amazon Athena — SQL Queries on S3</h2>
+      <div class="term-def">
+        <div class="term-name">Amazon Athena</div>
+        <div class="term-meaning">A serverless query service that lets you run standard SQL queries directly against data stored in Amazon S3. You don't load data into a database — you query it where it sits in S3. Pay per query (per data scanned). Uses a schema-on-read approach: you define the structure when querying, not when storing.</div>
+      </div>
+
+      <h3>🎯 When to Use Athena</h3>
+      <ul>
+        <li>Query <strong>log files stored in S3</strong> — CloudTrail logs, ALB access logs, VPC Flow Logs, S3 access logs</li>
+        <li>Query <strong>large CSV/JSON/Parquet/ORC files</strong> without loading them into a database</li>
+        <li>Run ad-hoc analysis on historical data that's been exported to S3</li>
+        <li>Query <strong>AWS service logs</strong> that automatically go to S3 (CloudTrail, Config, etc.)</li>
+      </ul>
+
+      <div class="callout example">
+        <div class="callout-title">📌 Example — Query CloudTrail Logs with Athena</div>
+        CloudTrail logs are stored in S3 as JSON files. With Athena, you can run:<br><br>
+        <code>SELECT userIdentity.userName, eventName, eventTime, sourceIPAddress</code><br>
+        <code>FROM cloudtrail_logs</code><br>
+        <code>WHERE eventName = 'DeleteBucket' AND eventTime &gt; '2024-01-01'</code><br>
+        <code>ORDER BY eventTime DESC;</code><br><br>
+        This instantly finds all S3 bucket deletions in 2024 — without loading data into any database!
+      </div>
+
+      <h3>💰 Athena Cost Optimization — Use Partitioning and Columnar Formats</h3>
+      <p>Athena charges $5 per TB scanned. To reduce costs:</p>
+      <ul>
+        <li><strong>Partitioning:</strong> Organize S3 data by date/region/etc. Query only the partitions you need. Example: <code>WHERE year='2024' AND month='01'</code> only scans January data.</li>
+        <li><strong>Columnar formats:</strong> Use Parquet or ORC instead of CSV/JSON. Queries only read the columns needed, not the entire file. 10-100x cost reduction for analytical queries.</li>
+        <li><strong>Compression:</strong> Compress data with gzip/snappy. Less data = cheaper scans.</li>
+      </ul>
+    </div>
+
+    <!-- AMAZON KINESIS -->
+    <div class="card">
+      <h2><span class="h2-icon">🌊</span> Amazon Kinesis — Real-Time Streaming</h2>
+      <div class="term-def">
+        <div class="term-name">Amazon Kinesis</div>
+        <div class="term-meaning">A family of services for collecting, processing, and analyzing real-time streaming data. Unlike SQS (which handles discrete messages), Kinesis is designed for continuous, high-throughput data streams — like clickstream data, IoT sensor readings, application metrics, log data. Think of it as a conveyor belt for data.</div>
+      </div>
+
+      <h3>📦 The Kinesis Family — Four Services</h3>
+      <div class="grid-2">
+        <div class="grid-item orange">
+          <h4>🌊 Kinesis Data Streams</h4>
+          <p>The core streaming service. Data producers send records to a stream divided into shards. Consumers (Lambda, Kinesis Data Analytics, custom apps) read from the shards. Data is retained 24 hours to 365 days. Multiple consumers can read the same data independently. <strong>Use for:</strong> custom real-time processing, when you need multiple consumers.</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>🚿 Kinesis Data Firehose</h4>
+          <p>A delivery service that automatically loads streaming data into a destination: S3, Redshift, OpenSearch, Splunk, or HTTP endpoint. No custom code needed for delivery. Can transform data with Lambda. <strong>Use for:</strong> getting streaming data into S3/OpenSearch/Redshift without writing consumer code.</p>
+        </div>
+        <div class="grid-item green">
+          <h4>📊 Kinesis Data Analytics</h4>
+          <p>Run SQL queries or Apache Flink jobs on streaming data in real-time. Example: "What is the average order value in the last 5 minutes?" without storing data first. <strong>Use for:</strong> real-time analytics, anomaly detection, aggregation on live streams.</p>
+        </div>
+        <div class="grid-item purple">
+          <h4>📹 Kinesis Video Streams</h4>
+          <p>Ingests video streams from cameras. Process or store video data. <strong>Use for:</strong> security cameras, live video processing, ML on video frames.</p>
+        </div>
+      </div>
+
+      <h3>🔄 Common Log Analytics Pipeline — The Full Stack</h3>
+      <div class="arch-diagram">
+        <div class="arch-label">Real-World Log Analytics Architecture</div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">📱</span><span class="arch-name">Application</span><span class="arch-desc">Web, mobile, IoT</span></div>
+          <div class="arch-box"><span class="arch-icon">λ</span><span class="arch-name">Lambda</span><span class="arch-desc">Serverless</span></div>
+          <div class="arch-box"><span class="arch-icon">🖥️</span><span class="arch-name">EC2/ECS</span><span class="arch-desc">Servers</span></div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ all emit logs/events ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">🌊</span><span class="arch-name">Kinesis Data Streams</span><span class="arch-desc">Real-time ingestion</span></div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ fan out to multiple consumers ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">🚿</span><span class="arch-name">Kinesis Firehose → S3</span><span class="arch-desc">Long-term storage</span></div>
+          <div class="arch-box"><span class="arch-icon">🔎</span><span class="arch-name">Firehose → OpenSearch</span><span class="arch-desc">Real-time search</span></div>
+          <div class="arch-box"><span class="arch-icon">📊</span><span class="arch-name">Kinesis Analytics</span><span class="arch-desc">Real-time aggregation</span></div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↓ query historical data in S3 ↓</div></div>
+        <div class="arch-row">
+          <div class="arch-box"><span class="arch-icon">🦉</span><span class="arch-name">Athena</span><span class="arch-desc">SQL queries on S3 logs</span></div>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Comparison — Kinesis vs SQS vs SNS</div>
+        <strong>SQS:</strong> Message queue — one consumer processes each message. Decoupling async tasks. Not for high-volume streams.<br>
+        <strong>SNS:</strong> Pub/sub — one message, many subscribers. Notification broadcasting.<br>
+        <strong>Kinesis Data Streams:</strong> Ordered, replayable, multiple consumers, massive throughput. Clickstreams, IoT, logs.<br>
+        <strong>Kinesis Firehose:</strong> Zero-code delivery of streams to S3/OpenSearch/Redshift.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="dynamodb-opt.html" class="nav-btn">← DynamoDB Optimization</a>
+    <a href="cw-agent.html" class="nav-btn next">Topic 13: Unified CloudWatch Agent →</a>
+  </div>
+</main>
+</body>
+</html>

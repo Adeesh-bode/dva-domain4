@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElastiCache | Domain 4 — AWS Dev Associate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html" class="active"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 17</div>
+    <div class="topic-badge">⭐⭐⭐ Important for Read Optimization</div>
+    <h1>🚀 Amazon ElastiCache</h1>
+    <p class="hero-desc">ElastiCache provides fully managed in-memory caching using Redis or Memcached. It dramatically improves read performance by caching frequently accessed data in memory, reducing database load and response times.</p>
+    <span class="importance-tag">🔑 Covers: Redis vs Memcached · Caching Strategies · Lazy Loading · Write-Through · Session Store</span>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2><span class="h2-icon">🚀</span> What is ElastiCache?</h2>
+      <div class="term-def">
+        <div class="term-name">Amazon ElastiCache</div>
+        <div class="term-meaning">A fully managed service that provides in-memory data storage using either Redis or Memcached. "In-memory" means data is stored in RAM (not disk), making reads extremely fast — sub-millisecond vs milliseconds for a database. ElastiCache sits between your application and database, caching frequently read data so the database doesn't get hit for every request.</div>
+      </div>
+
+      <div class="flow-wrap">
+        <div class="flow-title">ElastiCache as a Caching Layer Between App and Database</div>
+        <div class="flow-row">
+          <div class="flow-box source"><span class="box-icon">📱</span>App Request</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">🚀</span>ElastiCache<span class="box-label">Check cache first</span></div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-box output"><span class="box-icon">✅</span>Cache HIT!<span class="box-label">Return in &lt;1ms</span></div>
+          <div style="padding: 0 20px; color:#999;">|</div>
+          <div class="flow-box source"><span class="box-icon">❌</span>Cache MISS<span class="box-label">Not in cache</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box process"><span class="box-icon">🗄️</span>RDS Database<span class="box-label">5-50ms query</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box output"><span class="box-icon">💾</span>Store in cache<span class="box-label">Return to app</span></div>
+        </div>
+      </div>
+
+      <h3>🔴 Redis vs 🟦 Memcached — Which to Choose</h3>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h4>🔴 Redis</h4>
+          <ul>
+            <li>Rich data structures: strings, lists, sets, sorted sets, hashes, bitmaps</li>
+            <li>Persistence: can save data to disk (RDB snapshots, AOF)</li>
+            <li>Replication: Primary + replica nodes for read scaling</li>
+            <li>Multi-AZ with automatic failover</li>
+            <li>Pub/sub messaging support</li>
+            <li>Lua scripting</li>
+            <li>Supports TLS encryption</li>
+            <li>Best for: session stores, leaderboards, real-time analytics, rate limiting, queues</li>
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h4>🟦 Memcached</h4>
+          <ul>
+            <li>Simple key-value storage only (strings)</li>
+            <li>No persistence (data lost on restart)</li>
+            <li>Multi-threaded (can use multiple CPU cores)</li>
+            <li>Horizontal scaling via consistent hashing</li>
+            <li>No replication (simpler architecture)</li>
+            <li>Slightly simpler and faster for basic use cases</li>
+            <li>Best for: simple object caching where you only need put/get, no complex data</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Rule — Redis vs Memcached</div>
+        If the question mentions: <strong>persistence, multi-AZ, replication, failover, complex data types (sorted sets), pub/sub, Lua scripting, or geospatial data</strong> → Use <strong>Redis</strong>.<br>
+        If the question is a simple use case with no special requirements and mentions "multi-threaded" → Memcached is acceptable but Redis works too.<br>
+        When in doubt, Redis is usually the better answer (richer feature set).
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="h2-icon">📐</span> Caching Strategies</h2>
+
+      <h3>1. Lazy Loading (Cache-Aside)</h3>
+      <p>The most common strategy. Load data into cache only when requested (on cache miss).</p>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body"><h4>App requests data from cache</h4><p>Check ElastiCache for the key.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body"><h4>Cache miss → go to database</h4><p>If key not in cache, query the database.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body"><h4>Store result in cache</h4><p>Write the database result to ElastiCache with a TTL, then return to app.</p></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="grid-item green"><h4>✅ Pros</h4><p>Only cache what's actually requested. Cache doesn't fill up with unused data. Easy to implement.</p></div>
+        <div class="grid-item red"><h4>❌ Cons</h4><p>First read always slow (cache miss → DB query → cache write). Cache may be stale if DB is updated without cache invalidation.</p></div>
+      </div>
+
+      <h3 style="margin-top:24px;">2. Write-Through</h3>
+      <p>Every time data is written to the database, also write it to the cache simultaneously.</p>
+      <div class="grid-2">
+        <div class="grid-item green"><h4>✅ Pros</h4><p>Cache is always fresh — no stale data. Read performance is always fast (cache always has data).</p></div>
+        <div class="grid-item red"><h4>❌ Cons</h4><p>Cache fills up with data that might never be read. Write operations are slower (must write to both DB and cache). Cache may be large and expensive.</p></div>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Common Pattern — Combine Both</div>
+        Use Write-Through for frequently written data you know will be read. Use Lazy Loading as the fallback for everything else. This gives fresh data for known hot data and on-demand loading for everything else.
+      </div>
+
+      <h3>Session Store Use Case</h3>
+      <p>ElastiCache Redis is the standard solution for storing user sessions in distributed applications:</p>
+      <ul>
+        <li>User logs in → session data stored in Redis with TTL (e.g., 30 minutes)</li>
+        <li>Any web server can read the session from Redis → enables stateless horizontal scaling</li>
+        <li>When session expires (TTL) or user logs out → delete from Redis</li>
+        <li>Without Redis: users would be logged out if their request hits a different server</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="vpc-flow.html" class="nav-btn">← VPC Flow Logs</a>
+    <a href="compute-optimizer.html" class="nav-btn next">Topic 18: AWS Compute Optimizer →</a>
+  </div>
+</main>
+</body>
+</html>

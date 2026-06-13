@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EventBridge · VPC Flow Logs · ElastiCache · Compute Optimizer · EMR | Domain 4</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><span class="domain-tag">Domain 4</span><h2>Troubleshooting &amp; Optimization</h2><p>AWS Developer Associate</p></div>
+  <nav>
+    <div class="nav-section-label">Home</div>
+    <ul><li><a href="index.html"><span class="topic-name">🏠 Domain Overview</span></a></li></ul>
+    <div class="nav-section-label">Topics</div>
+    <ul>
+      <li><a href="cloudwatch.html"><span class="topic-name">1. Amazon CloudWatch</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="xray.html"><span class="topic-name">2. AWS X-Ray</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="logging.html"><span class="topic-name">3. Logging &amp; Observability</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="root-cause.html"><span class="topic-name">4. Root Cause Analysis</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudtrail.html"><span class="topic-name">5. AWS CloudTrail</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="performance.html"><span class="topic-name">6. Performance Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="codeguru.html"><span class="topic-name">7. Amazon CodeGuru</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="lambda-opt.html"><span class="topic-name">8. Lambda Optimization</span><span class="topic-stars">⭐⭐⭐⭐⭐</span></a></li>
+      <li><a href="sns-sqs.html"><span class="topic-name">9. SNS + SQS</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cloudfront.html"><span class="topic-name">10. CloudFront</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="dynamodb-opt.html"><span class="topic-name">11. DynamoDB</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="opensearch-athena-kinesis.html"><span class="topic-name">12. OpenSearch/Athena/Kinesis</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="cw-agent.html"><span class="topic-name">13. CW Agent</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="apigw-monitoring.html"><span class="topic-name">14. API GW Monitoring</span><span class="topic-stars">⭐⭐⭐⭐</span></a></li>
+      <li><a href="eventbridge.html" class="active"><span class="topic-name">15. EventBridge</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="vpc-flow.html"><span class="topic-name">16. VPC Flow Logs</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="elasticache.html"><span class="topic-name">17. ElastiCache</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="compute-optimizer.html"><span class="topic-name">18. Compute Optimizer</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+      <li><a href="emr.html"><span class="topic-name">19. Amazon EMR</span><span class="topic-stars">⭐⭐⭐</span></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-quiz-btn"><a href="quiz.html">🎯 Practice Quiz — 50 Questions</a></div>
+</aside>
+
+<main class="main-content">
+  <div class="hero">
+    <div class="breadcrumb"><a href="index.html">Domain 4</a> › Topic 15</div>
+    <div class="topic-badge">⭐⭐⭐ Important Topic</div>
+    <h1>🎯 Amazon EventBridge</h1>
+    <p class="hero-desc">EventBridge is a serverless event bus that connects your applications using events. For Domain 4, it's used for automated remediation, scheduled monitoring workflows, and event-driven alerting and responses.</p>
+    <span class="importance-tag">🔑 Covers: Event Bus · Rules · Targets · Scheduled Events · Automated Remediation</span>
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2><span class="h2-icon">🎯</span> What is Amazon EventBridge?</h2>
+      <div class="term-def">
+        <div class="term-name">Amazon EventBridge</div>
+        <div class="term-meaning">A serverless event bus service that routes events from sources (AWS services, your applications, SaaS tools) to targets (Lambda, SQS, SNS, Step Functions, etc.) based on rules you define. Think of it as a smart routing system: "IF this event happens, THEN trigger this action." Previously known as CloudWatch Events (and still uses the same underlying infrastructure).</div>
+      </div>
+
+      <h3>📋 Key EventBridge Concepts</h3>
+      <div class="grid-3">
+        <div class="grid-item orange">
+          <h4>🌊 Event Bus</h4>
+          <p>The channel events flow through. AWS has a default event bus that receives events from all AWS services. You can create custom buses for your own application events.</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>📋 Rule</h4>
+          <p>Defines which events to match and what target to invoke. Rules use event patterns (JSON matching) or schedules (cron/rate expressions) to trigger targets.</p>
+        </div>
+        <div class="grid-item green">
+          <h4>🎯 Target</h4>
+          <p>What gets triggered when a rule matches. Examples: Lambda function, SQS queue, SNS topic, Step Functions, ECS task, CloudWatch Logs.</p>
+        </div>
+      </div>
+
+      <h3>⚙️ Two Types of Rules</h3>
+      <div class="grid-2">
+        <div class="grid-item orange">
+          <h4>📅 Scheduled Rules</h4>
+          <p>Run on a time schedule. Like a cron job in the cloud.</p>
+          <p><strong>Rate expression:</strong> <code>rate(5 minutes)</code>, <code>rate(1 day)</code></p>
+          <p><strong>Cron expression:</strong> <code>cron(0 8 * * ? *)</code> = every day at 8am UTC</p>
+          <p><strong>Use cases:</strong> Daily reports, cleanup jobs, periodic health checks, database backups.</p>
+        </div>
+        <div class="grid-item blue">
+          <h4>📡 Event Pattern Rules</h4>
+          <p>Match specific events from AWS services or your apps.</p>
+          <p><strong>Example:</strong> "When an EC2 instance is terminated" or "When a CodePipeline deployment fails" or "When a DynamoDB table is deleted"</p>
+          <p><strong>Use cases:</strong> Automated responses to AWS events, security alerting, compliance enforcement.</p>
+        </div>
+      </div>
+
+      <h3>🔧 Automated Remediation Examples</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead><tr><th>Event (Trigger)</th><th>Target (Action)</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>CloudWatch Alarm state changes to ALARM</td><td>Lambda function</td><td>Auto-restart a stuck service, scale out resources</td></tr>
+            <tr><td>EC2 instance state changes to "stopped"</td><td>Lambda function</td><td>Alert operations team via Slack/PagerDuty</td></tr>
+            <tr><td>CodePipeline pipeline fails</td><td>SNS topic → Email</td><td>Alert developer of failed deployment</td></tr>
+            <tr><td>S3 bucket policy changes (via CloudTrail)</td><td>Lambda function</td><td>Revert unauthorized policy changes automatically</td></tr>
+            <tr><td>Rate(1 hour)</td><td>Lambda function</td><td>Run hourly health check report</td></tr>
+            <tr><td>IAM user created (via CloudTrail)</td><td>Lambda function</td><td>Enforce tagging, send notification to security team</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout exam">
+        <div class="callout-title">🎯 Exam Tip</div>
+        EventBridge is the answer for: "automated remediation triggered by AWS events", "scheduled Lambda execution", "react to AWS service state changes", "event-driven workflow automation". The key phrase is "event-driven" + "automated response".
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="apigw-monitoring.html" class="nav-btn">← API Gateway Monitoring</a>
+    <a href="vpc-flow.html" class="nav-btn next">Topic 16: VPC Flow Logs →</a>
+  </div>
+</main>
+</body>
+</html>
